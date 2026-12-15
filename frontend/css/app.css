@@ -150,7 +150,7 @@ details.options strong { display: block; font-weight: 700; color: var(--green); 
 .across { margin-bottom: 20px; }
 .empty { border-radius: var(--r); background: var(--mint); padding: 24px; } .empty ol { margin: 12px 0 0; padding-left: 22px; } .empty li { margin: 8px 0; } .empty li::marker { color: var(--green); font-weight: 800; }
 .side { min-width: 0; } .preview { margin-top: 16px; } .preview .map { height: 360px; border-radius: var(--r); } .preview .aside { margin: 8px 0 0; }
-.side > div > .map { height: 440px; border-radius: var(--r); }
+.side > div > .map { height: 490px; border-radius: var(--r); }
 .legend { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 10px 0 0; font-size: 14px; font-weight: 600; } .legend small { font-size: 13px; font-weight: 400; color: var(--soft); }
 .stops-head { margin: 28px 0 8px; } .stops-head h2 { font-size: 22px; } .stops-head .chips { margin-top: 12px; }
 .stops section { margin-top: 24px; } .stops h3 { font-size: 17px; font-weight: 750; padding-bottom: 6px; border-bottom: 2px solid var(--mint2); } .stops h3 small { margin-left: 8px; font-size: 14px; font-weight: 500; color: var(--soft); }
@@ -205,6 +205,12 @@ body .pin .brand img { width: 60px; height: 24px; object-fit: contain; }  /* "bo
 body .leaflet-popup-content-wrapper { border-radius: 16px; box-shadow: var(--lift); color: var(--ink); } body .leaflet-popup-content { margin: 16px; line-height: 1.4; font-size: 15px; }
 body .leaflet-popup-content p { margin: 0; } body .leaflet-container a.leaflet-popup-close-button { width: 44px; height: 44px; line-height: 44px; font-size: 22px; color: var(--soft); }
 .bubble .price { font-size: 26px; color: var(--green); margin-bottom: 6px; } .bubble .meta { font-size: 14px; } .leaflet-container .bubble .primary { color: #fff; width: 100%; margin-top: 4px; }
+
+.bubble { display: flex; flex-direction: column; max-height: 330px; } .bubble-text { overflow-y: auto; margin-right: -10px; padding-right: 10px; min-height: 0; overscroll-behavior: contain; }
+.bubble-foot { position: relative; flex: none; padding-top: 8px; }
+/* Over the end of the text, fading it out. */
+.below { position: absolute; left: 0; right: 0; bottom: calc(100% - 6px); display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 50px; padding: 0; border: 0; background: linear-gradient(rgb(255 255 255 / 0), #fff 62%); color: var(--green); font-size: 14px; font-weight: 650; cursor: pointer; }
+.below[hidden] { display: none; } .below .icon { transform: rotate(90deg); }
 
 /* Text page */
 .prose { max-width: 680px; margin: auto; } .prose h1 { margin-bottom: 12px; } .prose h2 { font-size: 22px; margin: 34px 0 8px; }

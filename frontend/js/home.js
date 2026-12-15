@@ -1,7 +1,7 @@
 // The homepage: a map of every price, grouped by district and then by area.
 import { api, directions, distance, euros, fullName, h, icon, plural, when } from "./util.js";
 import { logo, pinBrand } from "./brands.js";
-import { answer, context, errorBox, fuelField, fuelName, gather, loadLeaflet, MAINLAND, named, placeField, readPlace, SPLIT_ZOOM, startFuel, stationInfo, theFuel, thirds, tiles, unit, writePlace } from "./parts.js";
+import { answer, context, errorBox, followGrowth, fuelField, fuelName, gather, loadLeaflet, MAINLAND, named, placeField, readPlace, SPLIT_ZOOM, startFuel, stationInfo, theFuel, thirds, tiles, unit, writePlace } from "./parts.js";
 
 const RADII = [2, 5, 10, 20];
 const DISTRICT_ZOOM = 8;  // below this, one label per district
@@ -176,7 +176,8 @@ export function home(root, params, setParams) {
   async function select(s) {
     if (!map) return;
     const box = h("div", { class: "bubble" }, h("p", { class: "price" }, euros(s.price), h("small", {}, `/${unit(data.fuel)}`)), h("h3", {}, named(s)), h("p", { class: "meta" }, "A carregar…"));
-    popup = L.popup({ minWidth: 250, maxWidth: 290, maxHeight: 340, offset: [0, -26], autoPanPaddingTopLeft: [16, 66], autoPanPaddingBottomRight: [16, 16] }).setLatLng([s.lat, s.lon]).setContent(box);
+    followGrowth(map, box, 66);
+    popup = L.popup({ minWidth: 250, maxWidth: 290, offset: [0, -26], autoPanPaddingTopLeft: [16, 66], autoPanPaddingBottomRight: [16, 16] }).setLatLng([s.lat, s.lon]).setContent(box);
     if (map.getZoom() < 12) map.setView([s.lat, s.lon], 13, { animate: false });
     popup.openOn(map);
     if (window.innerWidth < 900) mapEl.scrollIntoView({ behavior: "smooth", block: "center" });

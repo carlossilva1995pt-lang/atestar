@@ -196,11 +196,27 @@ export const stationMore = (s, fuel, { tags = [], body, link, action } = {}) => 
   h("div", { class: "tags" }, tags, stationTags(s)), body,
   h("div", { class: "card-foot" }, stationDetails(s, fuel), action, s.lat != null && goThere(s, link))];
 
-/** The contents of a station's bubble on the map. */
-export const stationInfo = (s, fuel, { tags = [], body, link } = {}) => [priceTag(s, fuel), h("h3", {}, named(s)),
-  h("p", { class: "meta" }, [s.locality || s.municipality, s.open_now && "aberto agora"].filter(Boolean).join(", ")),
-  h("p", { class: "meta" }, `Fonte: DGEG. Atualizado ${when(s.updated_at)}.`),
-  h("div", { class: "tags" }, s.on_motorway && h("span", { class: "tag" }, "Autoestrada"), tags, stationTags(s)), body, stationDetails(s, fuel), goThere(s, link)];
+/** The contents of a station's bubble on the map: the text scrolls, the directions button stays. */
+export function stationInfo(s, fuel, { tags = [], body, link } = {}) {
+  const text = h("div", { class: "bubble-text", onscroll: cue }, priceTag(s, fuel), h("h3", {}, named(s)),
+    h("p", { class: "meta" }, [s.locality || s.municipality, s.open_now && "aberto agora"].filter(Boolean).join(", ")),
+    h("p", { class: "meta" }, `Fonte: DGEG. Atualizado ${when(s.updated_at)}.`), body,
+    h("div", { class: "tags" }, s.on_motorway && h("span", { class: "tag" }, "Autoestrada"), tags, stationTags(s)), stationDetails(s, fuel));
+  const below = h("button", { type: "button", class: "below", hidden: true, onclick: () => text.scrollBy({ top: text.clientHeight * .8, behavior: "smooth" }) }, "Ver mais", icon("next"));
+  /** "Ver mais" shows only while there is something further down. */
+  function cue() { below.hidden = text.scrollHeight - text.clientHeight - text.scrollTop < 8; }
+  text.addEventListener("toggle", cue, true);
+  new ResizeObserver(cue).observe(text);
+  return [text, h("div", { class: "bubble-foot" }, below, goThere(s, link))];
+}
+
+/** Opening a section makes the bubble taller: move the map so its top stays in view. */
+export function followGrowth(map, box, room = 12) {
+  box.addEventListener("toggle", () => {
+    const over = box.getBoundingClientRect().top - map.getContainer().getBoundingClientRect().top - 16 - room; // 16: the bubble's own edge
+    if (over < 0) map.panBy([0, over]);
+  }, true);
+}
 
 export function stationCard(s, fuel, { line, tags } = {}) {
   return h("li", { class: "card" },
@@ -286,8 +302,11 @@ export async function tripMap(el, { stations, best, places, line, info }) {
   const path = L.polyline(line, { color: "#0b8043", weight: 5, opacity: .85 }).addTo(map);
   for (const p of places) L.circleMarker([p.lat, p.lon], { radius: 8, color: "#fff", weight: 3, fillColor: "#0b8043", fillOpacity: 1 }).bindTooltip(p.label).addTo(map);
   const layer = L.layerGroup().addTo(map), sorted = [...stations].sort((a, b) => a.price - b.price), limits = thirds(sorted.map((s) => s.price));
-  const open = (s) => L.popup({ minWidth: 250, maxWidth: 290, maxHeight: 300, offset: [0, -26], autoPanPadding: [12, 12] })
-    .setLatLng([s.lat, s.lon]).setContent(h("div", { class: "bubble" }, info(s))).openOn(map);
+  function open(s) {
+    const box = h("div", { class: "bubble" }, info(s));
+    followGrowth(map, box);
+    L.popup({ minWidth: 250, maxWidth: 290, offset: [0, -26], autoPanPadding: [12, 12] }).setLatLng([s.lat, s.lon]).setContent(box).openOn(map);
+  }
   function draw() {
     layer.clearLayers();
     const zoom = map.getZoom(), view = map.getBounds().pad(.15);
