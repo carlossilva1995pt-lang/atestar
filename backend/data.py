@@ -290,6 +290,34 @@ def region_summary(snap, level, region, fuel, now):
     return result
 
 
+# --- map -------------------------------------------------------------------
+
+def price_map(snap, fuel, now):
+    """Every station on the map, kept small: lists instead of objects.
+
+    The averages come from here, so the map and the region screen always agree.
+    """
+    def summary(sellers):
+        prices = [s.prices[fuel].price for s in sellers if not s.prices[fuel].suspect]
+        return dict(average=round(mean(prices), 4) if prices else None,
+                    cheapest=min(prices, default=None), n_stations=len(prices))
+    sellers = snap.by_fuel[fuel]
+    districts = {}
+    for s in sellers:
+        if s.district:
+            districts.setdefault(s.district, []).append(s)
+    rows = []
+    for s in snap.located(fuel)[0]:
+        p = s.prices[fuel]
+        rows.append([s.id, s.name, s.brand, s.municipality, s.district, round(s.lat, 5),
+                     round(s.lon, 5), p.price, int(p.suspect), int(open_now(s.hours, now) is False)])
+    return dict(fuel=fuel, national=summary(sellers),
+                districts=[dict(name=d, **summary(g)) for d, g in sorted(districts.items())],
+                fields=["id", "name", "brand", "municipality", "district", "lat", "lon", "price",
+                        "suspect", "closed"],
+                stations=rows)
+
+
 # --- screen B -------------------------------------------------------------
 
 def within(snap, lat, lon, fuel, radius_km):

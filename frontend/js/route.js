@@ -1,5 +1,5 @@
-import { api, distance, duration, euros, fullName, h, number, store } from "./util.js";
-import { context, drawMap, errorBox, fuelField, fuelName, placeField, readPlace, reveal, sign, startFuel, stationCard, unit, writePlace } from "./parts.js";
+import { api, distance, duration, euros, fullName, h, number, store, when } from "./util.js";
+import { answer, context, drawMap, errorBox, fuelField, fuelName, placeField, readPlace, reveal, startFuel, stationCard, unit, writePlace } from "./parts.js";
 
 const MAX_DETOUR = 10;
 const OPTIONS = {
@@ -35,12 +35,13 @@ export function route(root, params, setParams) {
   const form = h("form", { onsubmit: (e) => { e.preventDefault(); run(true); } }, origin.el, destination.el, fuel.el,
     h("div", { class: "field" }, h("div", { class: "slider-head" }, h("label", { for: "detour" }, "Desvio que aceita"), output), slider),
     h("details", { class: "options wide" }, h("summary", {}, "Litros, consumo, tempo e autonomia"), h("div", { class: "options-grid" }, options)), button);
-  root.append(h("h1", { class: "sr" }, "Onde abastecer no trajeto"));
+  root.append(h("header", { class: "page-head" }, h("h1", {}, "Onde compensa parar na sua viagem?"), h("p", {}, "Diga de onde parte e para onde vai. Comparamos o preço, o tempo do desvio e o que poupa.")));
   if (!context.meta.routing) {
     root.append(h("p", { class: "notice warn" }, "O cálculo de trajetos ainda não está disponível. Entretanto, veja os preços perto de si ou por região."));
     button.disabled = true;
   }
-  root.append(form, results);
+  root.append(h("div", { class: "planner" }, form, results));
+  results.append(h("div", { class: "empty" }, h("h2", {}, "O que vai ver aqui"), h("ol", {}, h("li", {}, "O melhor posto para parar e quanto poupa."), h("li", {}, "O tempo total da paragem: o desvio mais abastecer."), h("li", {}, "As alternativas, num mapa com o seu trajeto."))));
   if (from && to && context.meta.routing) run();
 
   async function run(byHand) {
@@ -73,18 +74,17 @@ export function route(root, params, setParams) {
     if (!best) {
       const hidden = data.n_beyond_detour > 0;
       const limit = set.max_detour_min;
-      results.append(sign(hidden ? `Nenhum posto com ${fuelName(data.fuel)} ${limit === 0 ? "sem desvio" : `com desvio até ${number(limit)} min`}`
+      results.append(answer(null, hidden ? `Nenhum posto com ${fuelName(data.fuel)} ${limit === 0 ? "sem desvio" : `com desvio até ${number(limit)} min`}`
         : set.range_km && data.must_stop ? `Não encontrámos ${fuelName(data.fuel)} dentro da sua autonomia de ${number(set.range_km)} km`
-        : `Não encontrámos ${fuelName(data.fuel)} neste trajeto`,
+        : `Não encontrámos ${fuelName(data.fuel)} neste trajeto`, [],
         hidden && limit < MAX_DETOUR && h("p", {}, "Aumente o desvio que aceita para ver mais postos."),
         h("p", {}, data.must_stop ? "Abasteça antes de partir." : `Viagem de ${duration(data.fastest_min)}, ${number(data.distance_km)} km.`)));
     } else {
       const saves = best.net_saving >= .05;
-      results.append(sign([saves || !best.on_route ? "Abasteça em " : "Nenhum desvio compensa. Abasteça em ", fullName(best), ": ", h("span", { class: "nb" }, `${euros(best.price)}/${unit(data.fuel)}`), ", ", h("span", { class: "nb" }, `+${minutes(best.total_min)} min`),
-        saves && [", poupa ", h("span", { class: "nb" }, `~${euros(best.net_saving, 2)}`)]],
-        h("p", {}, `Paragem de ${minutes(best.total_min)} min = ${best.detour_min} de desvio + ${minutes(best.fill_min)} a abastecer.`, saves && ` Poupança ${versus}.`),
-        h("p", {}, `Caminho mais rápido: ${duration(data.fastest_min)}. Com esta paragem: ${duration(best.trip_min)}.`),
-        h("a", { class: "go", href: mapsLink(a, b, best), target: "_blank", rel: "noopener" }, "Abrir trajeto com paragem")));
+      results.append(answer(saves || !best.on_route ? "Melhor paragem" : "Nenhum desvio compensa. Pare em", fullName(best),
+        [[`${euros(best.price)}/${unit(data.fuel)}`, `Atualizado ${when(best.updated_at)}`], [`+${minutes(best.total_min)} min`, `${best.detour_min} de desvio + ${minutes(best.fill_min)} a abastecer`], saves && [`~${euros(best.net_saving, 2)}`, "Poupança"]],
+        h("p", {}, `Viagem de ${duration(data.fastest_min)}. Com esta paragem, ${duration(best.trip_min)}.`, saves && ` Poupança ${versus}.`),
+        h("a", { class: "primary", href: mapsLink(a, b, best), target: "_blank", rel: "noopener" }, "Abrir trajeto com paragem")));
     }
     if (set.range_km && data.must_stop && best) {
       results.append(h("p", { class: "notice warn" }, `A viagem tem ${number(data.distance_km)} km e a sua autonomia é de ${number(set.range_km)} km, por isso tem de parar. Só mostramos postos que consegue alcançar.`));

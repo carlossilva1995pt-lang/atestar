@@ -1,5 +1,5 @@
 import { api, euros, fold, fullName, h, plural, store, when } from "./util.js";
-import { errorBox, fuelField, fuelName, sign, startFuel, stationCard, theFuel, unit } from "./parts.js";
+import { answer, errorBox, fuelField, fuelName, startFuel, stationCard, theFuel, unit } from "./parts.js";
 
 const KIND = { national: "país", district: "distrito", municipality: "concelho" };
 const title = (r) => (r.level === "national" ? "Portugal continental" : r.region);
@@ -52,7 +52,8 @@ export async function region(root, params, setParams) {
   const where = regionField(find(params.get("nivel"), params.get("regiao")) || find(saved.level, saved.region) || regions[0], run);
   const fuel = fuelField(startFuel(params.get("fuel")), run);
   const results = h("div", { "aria-live": "polite" });
-  root.append(h("form", { onsubmit: (e) => e.preventDefault() }, where.el, fuel.el), results);
+  root.append(h("header", { class: "page-head" }, h("h1", {}, "Compare preços na sua região"), h("p", {}, "Escolha um concelho ou distrito para ver a média, os extremos e as marcas mais baratas.")),
+    h("form", { class: "across", onsubmit: (e) => e.preventDefault() }, where.el, fuel.el), results);
   run();
 
   async function run() {
@@ -73,12 +74,11 @@ export async function region(root, params, setParams) {
     const other = data.counterpart && h("p", {}, `${fuelName(data.counterpart.fuel)}: média de ${euros(data.counterpart.average)} em ${plural(data.counterpart.n_stations, "posto", "postos")}.`.replace(/^./, (c) => c.toUpperCase()));
     const suspect = data.suspect.length > 0 && h("section", { style: "margin-top:24px" }, h("h2", { class: "title" }, "Fora das contas: preços suspeitos"),
       h("ul", { class: "list" }, data.suspect.map((s) => card(s))));
-    if (data.average === null) return [sign(`${place}: não há postos com ${name}`, other), suspect].filter(Boolean);
+    if (data.average === null) return [answer(null, `${place}: não há postos com ${name}`, [], other), suspect].filter(Boolean);
     const { cheapest, most_expensive: dearest } = data;
     const cell = (s, label) => h("td", { "data-label": label }, euros(s.price), h("span", { class: "name" }, s.name));
     return [
-      sign([`${place}: ${theFuel(data.fuel)} custa em média `, h("span", { class: "nb" }, `${euros(data.average)}/${unit(data.fuel)}`)],
-        h("p", {}, `Mais barato: ${fullName(cheapest)}, `, h("b", {}, euros(cheapest.price)), "."), other),
+      answer(`${theFuel(data.fuel)} em`.replace(/^./, (c) => c.toUpperCase()), place, [[`${euros(data.average)}/${unit(data.fuel)}`, "Preço médio"], [euros(cheapest.price), "Mais barato"], [euros(dearest.price), "Mais caro"]], other),
       h("p", { class: "aside" }, `${plural(data.n_stations, "posto", "postos")}. Preços recolhidos da DGEG ${when(data.last_update)}.`),
       h("div", { class: "pair" },
         h("section", {}, h("h2", {}, "Posto mais barato"), h("ul", { class: "list" }, card(cheapest))),

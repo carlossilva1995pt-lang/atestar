@@ -1,5 +1,5 @@
 // Interface pieces used by more than one screen.
-import { api, directions, euros, fullName, h, number, store, when } from "./util.js";
+import { api, directions, euros, fullName, h, icon, number, store, when } from "./util.js";
 
 export const context = { fuels: [], meta: null };
 export const fuelById = (id) => context.fuels.find((f) => f.id === Number(id));
@@ -7,12 +7,25 @@ const UNIT = { litro: "L", kg: "kg", m3: "m³" };
 export const unit = (fuel) => UNIT[fuelById(fuel)?.unit] || "L";
 export const fuelName = (id) => (fuelById(id)?.name || "").toLowerCase().replace("gpl", "GPL").replace("gnc", "GNC").replace("gnl", "GNL");
 
+const QUICK = [[2101, "Gasóleo"], [3201, "Gasolina 95"], [3400, "Gasolina 98"], [1120, "GPL"]];
+const isQuick = (id) => QUICK.some(([q]) => q === id);
+
+/** The four common fuels as buttons, and everything else in a list. */
 export function fuelField(selected, onchange) {
-  const option = (f) => h("option", { value: String(f.id), selected: f.id === Number(selected) }, f.name);
-  const select = h("select", { id: "fuel", name: "fuel", onchange: () => { store.set("fuel", Number(select.value)); onchange(); } },
-    h("optgroup", { label: "Mais usados" }, context.fuels.filter((f) => f.main).map(option)),
-    h("optgroup", { label: "Outros" }, context.fuels.filter((f) => !f.main).map(option)));
-  return { el: h("div", { class: "field" }, h("label", { for: "fuel" }, "Combustível"), select), get value() { return Number(select.value); } };
+  let value = Number(selected);
+  const chips = QUICK.filter(([id]) => fuelById(id)).map(([id, name]) =>
+    h("button", { type: "button", class: "chip", "data-id": String(id), title: fuelById(id).name, onclick: () => pick(id) }, name));
+  const rest = context.fuels.filter((f) => !isQuick(f.id));
+  const select = h("select", { class: "chip", "aria-label": "Outros combustíveis", onchange: () => pick(Number(select.value)) },
+    h("option", { value: "", disabled: true }, "Outros"), rest.map((f) => h("option", { value: String(f.id) }, f.name)));
+  function mark() {
+    chips.forEach((c) => c.setAttribute("aria-pressed", String(Number(c.dataset.id) === value)));
+    select.value = isQuick(value) ? "" : String(value);
+    select.classList.toggle("on", !isQuick(value));
+  }
+  function pick(id) { if (id === value) return; value = id; store.set("fuel", id); mark(); onchange(); }
+  mark();
+  return { el: h("fieldset", { class: "fuel" }, h("legend", {}, "Combustível"), h("div", { class: "chips" }, chips, select)), get value() { return value; } };
 }
 
 /** "o gasóleo simples", "a gasolina 98" */
@@ -24,7 +37,10 @@ export const reveal = (el) => window.innerWidth < 640 && el.scrollIntoView({ beh
 /** The fuel to start with: from the link, the last visit, or plain diesel. */
 export const startFuel = (param) => [param, store.get("fuel"), 2101].map(Number).find(fuelById) ?? context.fuels[0].id;
 
-export const sign = (title, ...rest) => h("section", { class: "sign" }, h("div", {}, h("h1", {}, title), rest));
+/** The answer, first on every screen. `figures` are [value, what it is]. */
+export const answer = (kicker, title, figures = [], ...rest) => h("section", { class: "answer" },
+  kicker && h("p", { class: "kicker" }, kicker), h("h2", {}, title),
+  figures.length > 0 && h("div", { class: "figures" }, figures.filter(Boolean).map(([value, what]) => h("div", {}, h("b", {}, value), h("span", {}, what)))), rest);
 export const errorBox = (error) => h("p", { class: "notice error", role: "alert" }, error.message);
 
 // --- places ---
@@ -44,20 +60,23 @@ function currentPosition() {
 const HERE = "A minha localização";
 
 /** Address box with "use my location". `onpick` runs when a place was chosen by button. */
-export function placeField({ id, label, value, locate = true, onpick }) {
+export function placeField({ id, label, value, locate = true, submit, onpick }) {
   let place = value;
   const input = h("input", { type: "text", id, autocomplete: "off", enterkeyhint: "search", placeholder: "Morada ou localidade",
     oninput: () => { place = null; others.replaceChildren(); } });
   input.value = place?.label || "";
   const others = h("div", { class: "alternatives" });
   const pick = (p) => { place = p; input.value = p.label; others.replaceChildren(); onpick(); };
-  const button = locate && h("button", { type: "button", class: "locate", onclick: async () => {
-    button.disabled = true; button.textContent = "A obter a localização…";
+  async function find() {
+    button.disabled = true; button.lastChild.textContent = "A obter a localização…";
     try { pick({ ...(await currentPosition()), label: HERE }); } catch (e) { others.replaceChildren(h("span", { role: "alert" }, e.message)); }
-    button.disabled = false; button.textContent = "Usar a minha localização";
-  } }, "Usar a minha localização");
+    button.disabled = false; button.lastChild.textContent = "Usar a minha localização";
+  }
+  const button = locate && h("button", { type: "button", class: "link locate", onclick: find }, icon("locate"), h("span", {}, "Usar a minha localização"));
   return {
-    el: h("div", { class: "field" }, h("label", { for: id }, label), input, others, button),
+    el: h("div", { class: "field" }, h("label", { for: id }, label), submit ? h("div", { class: "joined" }, input, h("button", { class: "primary" }, submit)) : input, others, button),
+    locate: find,
+    clear() { place = null; input.value = ""; others.replaceChildren(); },
     /** -> {lat, lon, label}; looks the address up if needed. */
     async resolve() {
       if (place) return place;
@@ -92,27 +111,34 @@ export function stationTags(s) {
   ];
 }
 
-export function stationCard(s, fuel, { line, tags = [], body, link } = {}) {
+function stationDetails(s, fuel) {
   const others = s.fuels.filter((f) => f.id !== fuel);
+  return h("details", {}, h("summary", {}, "Outros preços e horário"),
+    others.length > 0 && h("dl", {}, others.map((f) => [h("dt", {}, fuelById(f.id)?.name), h("dd", {}, euros(f.price), f.suspect && " (suspeito)")])),
+    s.hours && h("dl", {}, Object.entries(DAYS).filter(([k]) => s.hours[k]).map(([k, name]) => [h("dt", {}, name), h("dd", {}, s.hours[k])])),
+    s.services.length > 0 && h("p", {}, s.services.join(", ")),
+    h("p", {}, [s.address, s.locality].filter(Boolean).join(", ")));
+}
+const priceTag = (s, fuel) => h("p", { class: "price" }, euros(s.price), h("small", {}, `/${unit(fuel)}`));
+const goThere = (s, link) => h("a", { class: "primary small", href: link || directions(s), target: "_blank", rel: "noopener" }, "Direções", h("span", { class: "sr" }, ` para ${s.name}`));
+
+/** The contents of a station's bubble on the map. */
+export const stationInfo = (s, fuel) => [priceTag(s, fuel), h("h3", {}, fullName(s)),
+  h("p", { class: "meta" }, [s.locality || s.municipality, s.open_now && "aberto agora"].filter(Boolean).join(", ")),
+  h("p", { class: "meta" }, `Fonte: DGEG. Atualizado ${when(s.updated_at)}.`),
+  h("div", { class: "tags" }, s.on_motorway && h("span", { class: "tag" }, "Autoestrada"), stationTags(s)), stationDetails(s, fuel), goThere(s)];
+
+export function stationCard(s, fuel, { line, tags = [], body, link } = {}) {
   return h("li", { class: "card", id: `posto-${s.id}` },
-    h("div", { class: "card-head" },
-      h("div", { class: "price" }, euros(s.price), h("small", {}, `/${unit(fuel)}`)),
-      h("div", {}, h("h3", {}, fullName(s)), h("p", { class: "meta" }, line), h("p", { class: "meta" }, `Atualizado ${when(s.updated_at)}`))),
-    h("div", { class: "tags" }, tags, stationTags(s)),
-    body,
-    h("div", { class: "card-foot" },
-      h("details", {}, h("summary", {}, "Detalhes"),
-        others.length > 0 && h("dl", {}, others.map((f) => [h("dt", {}, fuelById(f.id)?.name), h("dd", {}, euros(f.price), f.suspect && " (suspeito)")])),
-        s.hours && h("dl", {}, Object.entries(DAYS).filter(([k]) => s.hours[k]).map(([k, name]) => [h("dt", {}, name), h("dd", {}, s.hours[k])])),
-        s.services.length > 0 && h("p", {}, s.services.join(", ")),
-        h("p", {}, [s.address, s.locality].filter(Boolean).join(", "))),
-      s.lat != null && h("a", { href: link || directions(s), target: "_blank", rel: "noopener" }, "Direções", h("span", { class: "sr" }, ` para ${s.name}`))));
+    h("div", { class: "card-head" }, h("div", {}, h("h3", {}, fullName(s)), h("p", { class: "meta" }, line), h("p", { class: "meta" }, `Atualizado ${when(s.updated_at)}`)), priceTag(s, fuel)),
+    h("div", { class: "tags" }, tags, stationTags(s)), body,
+    h("div", { class: "card-foot" }, stationDetails(s, fuel), s.lat != null && goThere(s, link)));
 }
 
 // --- map ---
 
 let leaflet;
-function loadLeaflet() {
+export function loadLeaflet() {
   const load = (tag, props) => new Promise((resolve, reject) => {
     document.head.append(h(tag, { ...props, onload: resolve, onerror: reject }));
   });
@@ -122,6 +148,9 @@ function loadLeaflet() {
   return leaflet;
 }
 
+export const tiles = (L, credit = "") => L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' + credit });
+
 /** Map with price pins. Choosing a pin highlights the station's card. */
 export async function drawMap(el, { stations, best, places = [], line, radiusKm }) {
   let L;
@@ -129,14 +158,12 @@ export async function drawMap(el, { stations, best, places = [], line, radiusKm 
   if (!el.isConnected) return;
   const map = L.map(el, { scrollWheelZoom: false, zoomControl: false });
   L.control.zoom({ zoomInTitle: "Aproximar", zoomOutTitle: "Afastar" }).addTo(map);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' + (line ? ' | © <a href="https://openrouteservice.org">openrouteservice.org</a>, HeiGIT' : ""),
-  }).addTo(map);
+  tiles(L, line ? ' | © <a href="https://openrouteservice.org">openrouteservice.org</a>, HeiGIT' : "").addTo(map);
   const bounds = L.latLngBounds(places.map((p) => [p.lat, p.lon]));
-  if (line) bounds.extend(L.polyline(line, { color: "#0a4a94", weight: 5, opacity: .85 }).addTo(map).getBounds());
+  if (line) bounds.extend(L.polyline(line, { color: "#0b8043", weight: 5, opacity: .85 }).addTo(map).getBounds());
   if (radiusKm) bounds.extend(L.latLng(places[0]).toBounds(radiusKm * 2000));
   for (const p of places) {
-    L.circleMarker([p.lat, p.lon], { radius: 8, color: "#fff", weight: 3, fillColor: "#0a4a94", fillOpacity: 1 }).bindTooltip(p.label).addTo(map);
+    L.circleMarker([p.lat, p.lon], { radius: 8, color: "#fff", weight: 3, fillColor: "#0b8043", fillOpacity: 1 }).bindTooltip(p.label).addTo(map);
   }
   let active;
   const choose = (s, marker) => {
@@ -152,7 +179,7 @@ export async function drawMap(el, { stations, best, places = [], line, radiusKm 
     bounds.extend([s.lat, s.lon]);
     const isBest = s.id === best?.id;
     const marker = L.marker([s.lat, s.lon], {
-      icon: L.divIcon({ className: `pin${isBest ? " best" : ""}`, iconSize: [0, 0], html: `<b>${number(s.price, 3)}</b>` }),
+      icon: L.divIcon({ className: `pin ${isBest ? "low best" : "mid"}`, iconSize: [0, 0], html: h("div", {}, h("b", {}, number(s.price, 3))) }),
       zIndexOffset: isBest ? 1000 : 0, title: `${s.name}, ${euros(s.price)}`, alt: `${s.name}, ${euros(s.price)}`,
     }).on("click keypress", (e) => { if (e.type === "click" || e.originalEvent.key === "Enter") choose(s, marker); }).addTo(map);
   });

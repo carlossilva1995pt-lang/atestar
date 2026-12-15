@@ -14,6 +14,22 @@ export function h(tag, props = {}, ...children) {
   return el;
 }
 
+// Our own drawings, so building them from text is safe.
+const ICONS = {
+  pin: '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>',
+  route: '<circle cx="6" cy="19" r="2.500"/><circle cx="18" cy="5" r="2.500"/><path d="M8.500 19H15a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h6.500"/>',
+  bars: '<path d="M5 20v-7M12 20V5M19 20v-10"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.600 2.300c-.8.400-1.100.900-1.100 1.700M12 16.700v.1"/>',
+  locate: '<circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.500"/>',
+  back: '<path d="M14.500 6 8.500 12l6 6"/>', next: '<path d="m9.500 6 6 6-6 6"/>',
+};
+export function icon(name) {
+  const box = document.createElement("span");
+  box.className = "icon";
+  box.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+  return box;
+}
+
 export class ApiError extends Error {}
 
 export async function api(path, params = {}) {

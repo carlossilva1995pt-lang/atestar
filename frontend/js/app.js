@@ -1,14 +1,14 @@
-// Entry point: loads the basics, then shows the screen named in the address (#/perto?...).
-import { api, h, store, when } from "./util.js";
+// Entry point: loads the basics, then shows the screen named in the address (#/mapa?...).
+import { api, h, icon, store, when } from "./util.js";
 import { context, errorBox } from "./parts.js";
-import { nearby } from "./nearby.js";
+import { home } from "./home.js";
 import { route } from "./route.js";
 import { region } from "./region.js";
 
 const SCREENS = {
-  perto: ["Perto de mim", nearby],
-  trajeto: ["Trajeto", route],
-  regiao: ["Preços por região", region],
+  mapa: ["Mapa de preços", home],
+  trajeto: ["Planear viagem", route],
+  regiao: ["Comparar preços", region],
   "como-funciona": ["Como funciona", about],
 };
 const main = document.getElementById("main");
@@ -19,13 +19,16 @@ function about(root) {
   button.addEventListener("click", () => { store.clear(); button.textContent = "Apagada"; button.disabled = true; });
 }
 
+document.querySelectorAll("nav a").forEach((a) => a.prepend(icon(a.dataset.icon)));
+
 let first = true;
 function show() {
   if (location.hash === "#main") return;
   const [path, query] = location.hash.replace(/^#\/?/, "").split(/\?(.*)/s);
-  const name = path in SCREENS ? path : "perto";
+  const name = path in SCREENS ? path : "mapa"; // old #/perto links land here too
   const [title, screen] = SCREENS[name];
   document.title = `${title} · Atestar`;
+  document.body.dataset.screen = name;
   document.querySelectorAll("nav a").forEach((a) => (a.hash === `#/${name}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   // A fresh container per visit, so late answers from the old screen go nowhere.
   const root = h("div");

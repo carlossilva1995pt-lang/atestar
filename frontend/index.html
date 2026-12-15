@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atestar: combustível mais barato perto de si</title>
-<meta name="description" content="Compare preços de combustível em Portugal continental: perto de si, no seu trajeto e por região. Dados oficiais da DGEG, sem registo.">
-<meta name="theme-color" content="#0a4a94">
+<title>Atestar: mapa dos preços dos combustíveis</title>
+<meta name="description" content="Mapa dos preços de combustível em Portugal continental: perto de si, na sua viagem e por região. Dados oficiais da DGEG, sem registo.">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/app.css">
@@ -14,11 +14,12 @@
 <body>
 <a class="skip" href="#main">Saltar para o conteúdo</a>
 <header class="top">
-  <a class="logo" href="#/perto">Atestar</a>
+  <a class="logo" href="#/mapa"><img src="icon.svg" alt="" width="34" height="34">Atestar</a>
   <nav aria-label="Principal">
-    <a href="#/perto">Perto de mim</a>
-    <a href="#/trajeto">Trajeto</a>
-    <a href="#/regiao">Por região</a>
+    <a href="#/mapa" data-icon="pin">Mapa</a>
+    <a href="#/trajeto" data-icon="route">Viagem</a>
+    <a href="#/regiao" data-icon="bars">Comparar</a>
+    <a href="#/como-funciona" data-icon="help">Ajuda</a>
   </nav>
 </header>
 <p id="delayed" class="notice warn" role="status" hidden></p>
@@ -44,10 +45,14 @@
     <li><strong>Fechado agora:</strong> de acordo com o horário comunicado à DGEG. Os feriados podem ser diferentes.</li>
   </ul>
 
-  <h2>Perto de mim</h2>
+  <h2>O mapa</h2>
+  <p>Ao longe, cada etiqueta mostra o preço médio de um distrito. Ao aproximar, mostra o posto mais barato de cada zona, e o número ao lado (por exemplo, +11) diz quantos outros postos há ali. Toque para os separar.</p>
+  <p>As cores dividem os preços em três partes iguais: o terço mais barato, o do meio e o mais caro. Comparam sempre o que está no mapa com o resto do país: distritos com distritos, zonas com zonas e, de perto, postos com postos.</p>
+
+  <h2>Perto de si</h2>
   <p>Medimos a distância em linha reta entre si e cada posto. Por estrada, o caminho é sempre um pouco maior. A lista vem ordenada por preço e, em caso de empate, por distância.</p>
 
-  <h2>Trajeto</h2>
+  <h2>Viagem</h2>
   <ol>
     <li>Calculamos o caminho mais rápido entre a origem e o destino.</li>
     <li>Procuramos postos até 10 km das autoestradas e até 3 km das outras estradas do percurso.</li>
@@ -61,7 +66,7 @@
   <p class="example">Exemplo: 40 litros a menos 0,10 € por litro são 4,00 €. Um desvio de 5 km gasta cerca de 0,48 € de combustível, por isso poupa 3,52 €. Com 6 minutos de desvio e 5 a abastecer, a paragem demora 11 minutos.</p>
   <p>Os tempos não têm em conta o trânsito. Quando sair da autoestrada pode aumentar a portagem, avisamos, mas não calculamos o valor.</p>
 
-  <h2>Preços por região</h2>
+  <h2>Comparar regiões</h2>
   <p>A média de uma região é a média simples dos preços atuais dos seus postos, e cada posto conta o mesmo. A DGEG publica outra média, ponderada pelos litros vendidos, por isso os valores não coincidem.</p>
   <p>Para o histórico, calculamos também o preço médio de cada dia, ponderado pelo tempo: se um posto vendeu a 1,60 € até ao meio-dia e a 1,50 € depois, o preço do dia é 1,55 €.</p>
 

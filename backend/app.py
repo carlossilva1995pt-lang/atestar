@@ -16,7 +16,7 @@ from fastapi.staticfiles import StaticFiles
 from . import config
 from .cache import RateLimit
 from .data import (COUNTERPART, DATA_DELAYED_AFTER, MAIN_FUELS, Data, RemoteData, nearby, parse_utc,
-                   region_summary, regions)
+                   price_map, region_summary, regions, station_json)
 from .geocode import GeocodeError, Geocoder, in_mainland
 from .planner import MAX_DETOUR_MIN, Planner
 from .routing import NoRoute, OpenRouteService, RoutingBusy, RoutingError
@@ -122,6 +122,19 @@ def create_app(data, geocoder, provider=None, now=lambda: datetime.now(timezone.
             raise error(404, "unknown_region", "Região desconhecida.")
         return dict(**region_summary(snap, level, region, fuel, now()),
                     last_update=snap.run["seen_at"])
+
+    @app.get("/api/map")
+    def station_map(fuel: int):
+        snap = current(fuel)
+        return dict(**price_map(snap, fuel, now()), last_update=snap.run["seen_at"])
+
+    @app.get("/api/station/{station_id}")
+    def station(station_id: int, fuel: int):
+        snap = current(fuel)
+        found = snap.stations.get(station_id)
+        if found is None or fuel not in found.prices:
+            raise error(404, "unknown_station", "Este posto já não vende este combustível.")
+        return station_json(found, fuel, now())
 
     @app.get("/api/nearby")
     def near(fuel: int, lat: float = Query(ge=-90, le=90), lon: float = Query(ge=-180, le=180),

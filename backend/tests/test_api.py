@@ -49,6 +49,37 @@ def test_regions(make_client):
         ("municipality", "Almada", "Setúbal"), ("municipality", "Lisboa", "Lisboa")}
 
 
+def test_map(make_client):
+    """The map's averages must match the region screen's."""
+    client = make_client(FUELS)
+    r = client.get("/api/map", params=dict(fuel=2101)).json()
+    stations = [dict(zip(r["fields"], row)) for row in r["stations"]]
+    assert {s["id"] for s in stations} == {1, 2, 3, 4}  # 5 has no usable position
+    assert stations[0]["price"] == 1.9 and r["last_update"] == "2026-12-15T13:40:35Z"
+    for d in r["districts"]:
+        region = client.get("/api/region-summary", params=dict(
+            level="district", region=d["name"], fuel=2101)).json()
+        assert (d["average"], d["n_stations"], d["cheapest"]) == (
+            region["average"], region["n_stations"], region["cheapest"]["price"])
+    assert (r["national"]["n_stations"], r["national"]["cheapest"]) == (5, 1.7)
+    assert client.get("/api/map", params=dict(fuel=1)).status_code == 404
+
+
+def test_map_ignores_suspect_prices_in_averages(make_client):
+    rows = [row(i, "1,800 €") for i in range(1, 40)] + [row(99, "0,180 €")]
+    r = make_client({2101: rows}).get("/api/map", params=dict(fuel=2101)).json()
+    assert r["national"] == dict(average=1.8, cheapest=1.8, n_stations=39)
+    assert [s[0] for s in r["stations"] if s[8]] == [99]
+
+
+def test_station(make_client):
+    client = make_client(FUELS)
+    s = client.get("/api/station/2", params=dict(fuel=2101)).json()
+    assert (s["price"], [f["id"] for f in s["fuels"]]) == (1.8, [2101, 2105])
+    assert s["updated_at"]
+    assert client.get("/api/station/4", params=dict(fuel=2105)).status_code == 404
+
+
 def test_region_summary(make_client):
     client = make_client(FUELS)
     r = client.get("/api/region-summary", params=dict(
