@@ -1,5 +1,5 @@
 import { api, distance, duration, euros, fullName, h, number, store, when } from "./util.js";
-import { answer, context, drawMap, errorBox, fuelField, fuelName, placeField, readPlace, reveal, startFuel, stationCard, unit, writePlace } from "./parts.js";
+import { answer, context, drawMap, errorBox, fuelField, fuelName, placeField, previewMap, readPlace, reveal, startFuel, stationCard, unit, writePlace } from "./parts.js";
 
 const MAX_DETOUR = 10;
 const OPTIONS = {
@@ -17,9 +17,11 @@ export function route(root, params, setParams) {
   const from = readPlace(params.get("de")), to = readPlace(params.get("para"));
   let searched = false, turn = 0;
   const rerun = () => searched && run();
-  const origin = placeField({ id: "from", label: "Origem", value: from, onpick: rerun });
-  const destination = placeField({ id: "to", label: "Destino", value: to, locate: false, onpick: rerun });
-  const fuel = fuelField(startFuel(params.get("fuel")), rerun);
+  /** A place was chosen: calculate once both are known, until then show it on the map. */
+  const chosen = () => { if (origin.place && destination.place && context.meta.routing) run(true); else mark(); };
+  const origin = placeField({ id: "from", label: "Origem", value: from, onpick: chosen });
+  const destination = placeField({ id: "to", label: "Destino", value: to, locate: false, onpick: chosen });
+  const fuel = fuelField(startFuel(params.get("fuel")), () => { rerun(); if (!preview.hidden) dots(); });
   const options = Object.entries(OPTIONS).map(([name, o]) => h("div", { class: "field" }, h("label", { for: name }, o.label),
     h("input", { type: "number", inputmode: "decimal", id: name, name, min: String(o.min), max: String(o.max), step: String(o.step || 1), placeholder: o.placeholder,
       value: String(params.get(name) ?? saved.options?.[name] ?? o.value) })));
@@ -32,6 +34,24 @@ export function route(root, params, setParams) {
   label();
   const button = h("button", { class: "primary" }, "Calcular paragem");
   const results = h("div", { "aria-live": "polite" });
+  const previewEl = h("div", { class: "map", role: "region", "aria-label": "Mapa dos postos em Portugal continental" });
+  const caption = h("p", { class: "aside" });
+  const preview = h("div", { class: "preview", hidden: Boolean(from && to) }, previewEl, caption);
+  let map;
+  const mark = () => map?.places([origin.place, destination.place].filter(Boolean));
+  async function dots() {
+    const id = fuel.value;
+    try {
+      const { fields, stations } = await api("map", { fuel: id });
+      if (id !== fuel.value) return;
+      map?.stations(stations.map((s) => [s[fields.indexOf("lat")], s[fields.indexOf("lon")]]));
+      caption.textContent = `Cada ponto é um posto com ${fuelName(id)}. Fonte: DGEG.`;
+    } catch { caption.textContent = ""; } // the plain map is still useful
+  }
+  async function startPreview() {
+    try { map = await previewMap(previewEl); } catch { preview.hidden = true; return; }
+    mark(); dots();
+  }
   const form = h("form", { onsubmit: (e) => { e.preventDefault(); run(true); } }, origin.el, destination.el, fuel.el,
     h("div", { class: "field" }, h("div", { class: "slider-head" }, h("label", { for: "detour" }, "Desvio que aceita"), output), slider),
     h("details", { class: "options wide" }, h("summary", {}, "Litros, consumo, tempo e autonomia"), h("div", { class: "options-grid" }, options)), button);
@@ -40,8 +60,9 @@ export function route(root, params, setParams) {
     root.append(h("p", { class: "notice warn" }, "O cálculo de trajetos ainda não está disponível. Entretanto, veja os preços perto de si ou por região."));
     button.disabled = true;
   }
-  root.append(h("div", { class: "planner" }, form, results));
+  root.append(h("div", { class: "planner" }, form, h("div", { class: "side" }, results, preview)));
   results.append(h("div", { class: "empty" }, h("h2", {}, "O que vai ver aqui"), h("ol", {}, h("li", {}, "O melhor posto para parar e quanto poupa."), h("li", {}, "O tempo total da paragem: o desvio mais abastecer."), h("li", {}, "As alternativas, num mapa com o seu trajeto."))));
+  if (!preview.hidden) startPreview();
   if (from && to && context.meta.routing) run();
   else if (!from) origin.locateIfAllowed();
 
@@ -59,6 +80,7 @@ export function route(root, params, setParams) {
       const changed = Object.entries(values).filter(([k, v]) => v !== "" && Number(v) !== OPTIONS[k].value);
       setParams({ de: writePlace(a), para: writePlace(b), fuel: fuel.value, ...(Number(slider.value) !== MAX_DETOUR && { desvio: slider.value }), ...Object.fromEntries(changed) });
       results.replaceChildren();
+      preview.hidden = true;
       show(data, a, b);
       if (byHand === true) reveal(results);
     } catch (e) {

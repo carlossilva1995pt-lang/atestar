@@ -1,13 +1,12 @@
 // The homepage: a map of every price, grouped by district and then by area.
 import { api, directions, distance, euros, fullName, h, icon, plural, when } from "./util.js";
-import { answer, context, errorBox, fuelField, fuelName, loadLeaflet, placeField, readPlace, startFuel, stationInfo, theFuel, tiles, unit, writePlace } from "./parts.js";
+import { answer, context, errorBox, fuelField, fuelName, loadLeaflet, MAINLAND, placeField, readPlace, startFuel, stationInfo, theFuel, tiles, unit, writePlace } from "./parts.js";
 
 const RADII = [2, 5, 10, 20];
 const DISTRICT_ZOOM = 8;  // below this, one label per district
 const SPLIT_ZOOM = 15;    // from this, every station on its own
 const PAGE = 10;
 const LABEL = { x: 88, y: 54 };  // room one label needs, in pixels
-const MAINLAND = [[36.9, -9.55], [42.1, -6.15]];
 // Beside the list the legend lies on the map; on a phone it sits below.
 const room = () => ({ paddingBottomRight: [0, window.innerWidth < 900 ? 0 : 62] });
 // Label positions: the district's capital, and the side with room on a small screen.

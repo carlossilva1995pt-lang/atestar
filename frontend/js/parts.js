@@ -130,6 +130,8 @@ export function placeField({ id, label, value, locate = true, submit, onpick }) 
   return {
     el: h("div", { class: "field" }, h("label", { for: id }, label), submit ? h("div", { class: "joined" }, box, h("button", { class: "primary" }, submit)) : box, others, button),
     locate: find,
+    /** The chosen place, if any. */
+    get place() { return place; },
     /** Fills in the position without asking, if the visitor has already allowed it. */
     async locateIfAllowed() {
       const permission = await navigator.permissions?.query({ name: "geolocation" }).catch(() => null);
@@ -212,6 +214,31 @@ export function loadLeaflet() {
 
 export const tiles = (L, credit = "") => L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' + credit });
+
+export const MAINLAND = [[36.9, -9.55], [42.1, -6.15]];
+
+/** Map for before a trip is calculated: a dot per station, and the places chosen so far. */
+export async function previewMap(el) {
+  const L = await loadLeaflet();
+  const map = L.map(el, { scrollWheelZoom: false, zoomSnap: .5 });
+  tiles(L).addTo(map);
+  map.fitBounds(MAINLAND, { animate: false });
+  new ResizeObserver(() => map.invalidateSize()).observe(el);
+  const canvas = L.canvas(), dots = L.layerGroup().addTo(map), chosen = L.layerGroup().addTo(map);
+  return {
+    stations(positions) {
+      dots.clearLayers();
+      positions.forEach((at) => L.circleMarker(at, { renderer: canvas, radius: 2.5, stroke: false, fillColor: "#0b8043", fillOpacity: .5, interactive: false }).addTo(dots));
+    },
+    places(list) {
+      chosen.clearLayers();
+      list.forEach((p) => L.circleMarker([p.lat, p.lon], { radius: 9, color: "#fff", weight: 3, fillColor: "#0b8043", fillOpacity: 1 })
+        .bindTooltip(p.label, { permanent: true, direction: "top", offset: [0, -8] }).addTo(chosen));
+      if (list.length) map.fitBounds(L.latLngBounds(list.map((p) => [p.lat, p.lon])), { padding: [60, 60], maxZoom: 11 });
+      else map.fitBounds(MAINLAND);
+    },
+  };
+}
 
 /** Map with price pins. Choosing a pin highlights the station's card. */
 export async function drawMap(el, { stations, best, places = [], line, radiusKm }) {
