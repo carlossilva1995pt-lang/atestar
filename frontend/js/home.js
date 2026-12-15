@@ -1,13 +1,11 @@
 // The homepage: a map of every price, grouped by district and then by area.
 import { api, directions, distance, euros, fullName, h, icon, plural, when } from "./util.js";
 import { logo, pinBrand } from "./brands.js";
-import { answer, context, errorBox, fuelField, fuelName, loadLeaflet, MAINLAND, named, placeField, readPlace, startFuel, stationInfo, theFuel, tiles, unit, writePlace } from "./parts.js";
+import { answer, context, errorBox, fuelField, fuelName, gather, loadLeaflet, MAINLAND, named, placeField, readPlace, SPLIT_ZOOM, startFuel, stationInfo, theFuel, thirds, tiles, unit, writePlace } from "./parts.js";
 
 const RADII = [2, 5, 10, 20];
 const DISTRICT_ZOOM = 8;  // below this, one label per district
-const SPLIT_ZOOM = 15;    // from this, every station on its own
 const PAGE = 10;
-const LABEL = { x: 88, y: 54 };  // room one label needs, in pixels
 // Beside the list the legend lies on the map; on a phone it sits below.
 const room = () => ({ paddingBottomRight: [0, window.innerWidth < 900 ? 0 : 62] });
 // Label positions: the district's capital, and the side with room on a small screen.
@@ -71,27 +69,12 @@ export function home(root, params, setParams) {
     new ResizeObserver(() => map.invalidateSize()).observe(mapEl);
   }
 
-  /** Where the cheapest and the middle third end, for prices sorted from low to high. */
-  const thirds = (prices) => [prices[Math.floor(prices.length / 3)], prices[Math.floor(prices.length * 2 / 3)]];
   const level = (price, limits = data.limits) => (price <= limits[0] ? "low" : price <= limits[1] ? "mid" : "high");
 
   /** Stations too close to tell apart share one label: the cheapest of them. */
   function grouped(zoom) {
     if (groups.has(zoom)) return groups.get(zoom);
-    const cells = new Map(), found = [];
-    for (const s of data.stations.filter((x) => !x.suspect)) {  // cheapest first
-      const p = map.project([s.lat, s.lon], zoom), cx = Math.floor(p.x / LABEL.x), cy = Math.floor(p.y / LABEL.y);
-      let group;
-      for (let i = -1; zoom < SPLIT_ZOOM && i < 2 && !group; i++) {
-        for (let j = -1; j < 2 && !group; j++) {
-          group = cells.get(`${cx + i},${cy + j}`)?.find((g) => Math.abs(g.p.x - p.x) < LABEL.x && Math.abs(g.p.y - p.y) < LABEL.y);
-        }
-      }
-      if (group) { group.all.push(s); continue; }
-      group = { p, all: [s] }; found.push(group);
-      const cell = `${cx},${cy}`;
-      cells.has(cell) ? cells.get(cell).push(group) : cells.set(cell, [group]);
-    }
+    const found = gather(data.stations.filter((x) => !x.suspect), map, zoom);  // cheapest first
     // Compare areas with areas: next to single stations, nearly every area would look cheap.
     found.limits = thirds(found.map((g) => g.all[0].price));
     groups.set(zoom, found);

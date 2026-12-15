@@ -191,17 +191,21 @@ const goThere = (s, link) => h("a", { class: "primary small", href: link || dire
 /** Station name with its company's logo, for headings. */
 export const named = (s) => h("span", { class: "named" }, logo(s.brand), h("span", {}, fullName(s)));
 
+/** What follows a station's name, in lists and bubbles. */
+export const stationMore = (s, fuel, { tags = [], body, link, action } = {}) => [
+  h("div", { class: "tags" }, tags, stationTags(s)), body,
+  h("div", { class: "card-foot" }, stationDetails(s, fuel), action, s.lat != null && goThere(s, link))];
+
 /** The contents of a station's bubble on the map. */
-export const stationInfo = (s, fuel) => [priceTag(s, fuel), h("h3", {}, named(s)),
+export const stationInfo = (s, fuel, { tags = [], body, link } = {}) => [priceTag(s, fuel), h("h3", {}, named(s)),
   h("p", { class: "meta" }, [s.locality || s.municipality, s.open_now && "aberto agora"].filter(Boolean).join(", ")),
   h("p", { class: "meta" }, `Fonte: DGEG. Atualizado ${when(s.updated_at)}.`),
-  h("div", { class: "tags" }, s.on_motorway && h("span", { class: "tag" }, "Autoestrada"), stationTags(s)), stationDetails(s, fuel), goThere(s)];
+  h("div", { class: "tags" }, s.on_motorway && h("span", { class: "tag" }, "Autoestrada"), tags, stationTags(s)), body, stationDetails(s, fuel), goThere(s, link)];
 
-export function stationCard(s, fuel, { line, tags = [], body, link } = {}) {
-  return h("li", { class: "card", id: `posto-${s.id}` },
+export function stationCard(s, fuel, { line, tags } = {}) {
+  return h("li", { class: "card" },
     h("div", { class: "card-head" }, logo(s.brand), h("div", {}, h("h3", {}, fullName(s)), h("p", { class: "meta" }, line), h("p", { class: "meta" }, `Atualizado ${when(s.updated_at)}`)), priceTag(s, fuel)),
-    h("div", { class: "tags" }, tags, stationTags(s)), body,
-    h("div", { class: "card-foot" }, stationDetails(s, fuel), s.lat != null && goThere(s, link)));
+    stationMore(s, fuel, { tags }));
 }
 
 // --- map ---
@@ -245,38 +249,64 @@ export async function previewMap(el) {
   };
 }
 
-/** Map with price pins. Choosing a pin highlights the station's card. */
-export async function drawMap(el, { stations, best, places = [], line, radiusKm }) {
+export const SPLIT_ZOOM = 15;  // from this zoom, every station on its own
+const LABEL = { x: 88, y: 54 };  // room one label needs, in pixels
+
+/** Where the cheapest and the middle third end, for prices sorted from low to high. */
+export const thirds = (prices) => [prices[Math.floor(prices.length / 3)], prices[Math.floor(prices.length * 2 / 3)]];
+
+/** Stations too close to tell apart share one label, led by the first in the list. `alone` never shares. */
+export function gather(stations, map, zoom, alone) {
+  const cells = new Map(), found = [];
+  for (const s of stations) {
+    const p = map.project([s.lat, s.lon], zoom), cx = Math.floor(p.x / LABEL.x), cy = Math.floor(p.y / LABEL.y);
+    let group;
+    for (let i = -1; zoom < SPLIT_ZOOM && s !== alone && i < 2 && !group; i++) {
+      for (let j = -1; j < 2 && !group; j++) {
+        group = cells.get(`${cx + i},${cy + j}`)?.find((g) => Math.abs(g.p.x - p.x) < LABEL.x && Math.abs(g.p.y - p.y) < LABEL.y);
+      }
+    }
+    if (group) { group.all.push(s); continue; }
+    group = { p, all: [s] }; found.push(group);
+    if (s === alone) continue;
+    const cell = `${cx},${cy}`;
+    cells.has(cell) ? cells.get(cell).push(group) : cells.set(cell, [group]);
+  }
+  return found;
+}
+
+/** The trip with every stop on it. `info(s)` gives the contents of a station's bubble. */
+export async function tripMap(el, { stations, best, places, line, info }) {
   let L;
   try { L = await loadLeaflet(); } catch { el.hidden = true; return; }
   if (!el.isConnected) return;
-  const map = L.map(el, { scrollWheelZoom: false, zoomControl: false });
-  L.control.zoom({ zoomInTitle: "Aproximar", zoomOutTitle: "Afastar" }).addTo(map);
-  tiles(L, line ? ' | © <a href="https://openrouteservice.org">openrouteservice.org</a>, HeiGIT' : "").addTo(map);
-  const bounds = L.latLngBounds(places.map((p) => [p.lat, p.lon]));
-  if (line) bounds.extend(L.polyline(line, { color: "#0b8043", weight: 5, opacity: .85 }).addTo(map).getBounds());
-  if (radiusKm) bounds.extend(L.latLng(places[0]).toBounds(radiusKm * 2000));
-  for (const p of places) {
-    L.circleMarker([p.lat, p.lon], { radius: 8, color: "#fff", weight: 3, fillColor: "#0b8043", fillOpacity: 1 }).bindTooltip(p.label).addTo(map);
+  const map = L.map(el, { scrollWheelZoom: false, zoomControl: false, zoomSnap: .5 });
+  L.control.zoom({ position: "bottomright", zoomInTitle: "Aproximar", zoomOutTitle: "Afastar" }).addTo(map);
+  tiles(L, ' | © <a href="https://openrouteservice.org">openrouteservice.org</a>, HeiGIT').addTo(map);
+  const path = L.polyline(line, { color: "#0b8043", weight: 5, opacity: .85 }).addTo(map);
+  for (const p of places) L.circleMarker([p.lat, p.lon], { radius: 8, color: "#fff", weight: 3, fillColor: "#0b8043", fillOpacity: 1 }).bindTooltip(p.label).addTo(map);
+  const layer = L.layerGroup().addTo(map), sorted = [...stations].sort((a, b) => a.price - b.price), limits = thirds(sorted.map((s) => s.price));
+  const open = (s) => L.popup({ minWidth: 250, maxWidth: 290, maxHeight: 300, offset: [0, -26], autoPanPadding: [12, 12] })
+    .setLatLng([s.lat, s.lon]).setContent(h("div", { class: "bubble" }, info(s))).openOn(map);
+  function draw() {
+    layer.clearLayers();
+    const zoom = map.getZoom(), view = map.getBounds().pad(.15);
+    for (const { all } of gather(sorted, map, zoom, best)) {
+      const [s] = all, isBest = s === best, many = all.length > 1;
+      if (!view.contains([s.lat, s.lon])) continue;
+      const level = s.price <= limits[0] ? "low" : s.price <= limits[1] ? "mid" : "high";
+      const title = many ? `${all.length} postos, desde ${euros(s.price)}` : `${isBest ? "Melhor opção: " : ""}${fullName(s)}, ${euros(s.price)}`;
+      const html = h("div", {}, !many && pinBrand(s.brand), h("div", {}, h("b", {}, euros(s.price))), (many || isBest) && h("small", {}, many ? `${all.length} postos` : "Melhor opção"));
+      L.marker([s.lat, s.lon], { icon: L.divIcon({ className: `pin ${level}${isBest ? " best" : ""}`, iconSize: [0, 0], html }), title, alt: title, riseOnHover: true, zIndexOffset: isBest ? 5000 : Math.round((3 - s.price) * 1000) })
+        .on("click keypress", (e) => {
+          if (e.type !== "click" && e.originalEvent.key !== "Enter") return;
+          if (!many) return open(s);
+          const box = L.latLngBounds(all.map((x) => [x.lat, x.lon]));
+          map.flyTo(box.getCenter(), Math.min(Math.max(map.getBoundsZoom(box, false, L.point(50, 50)), zoom + 1), 17), { duration: .6 });
+        }).addTo(layer);
+    }
   }
-  let active;
-  const choose = (s, marker) => {
-    document.querySelectorAll(".card.active, .pin.active").forEach((x) => x.classList.remove("active"));
-    marker.getElement()?.classList.add("active"); active = marker;
-    const card = document.getElementById(`posto-${s.id}`);
-    card?.classList.add("active");
-    card?.scrollIntoView({ block: "center", behavior: "smooth" });
-  };
-  // Cheapest last, so its pin sits on top.
-  [...stations].reverse().forEach((s) => {
-    if (s.lat == null) return;
-    bounds.extend([s.lat, s.lon]);
-    const isBest = s.id === best?.id;
-    const marker = L.marker([s.lat, s.lon], {
-      icon: L.divIcon({ className: `pin ${isBest ? "low best" : "mid"}`, iconSize: [0, 0], html: h("div", {}, pinBrand(s.brand), h("div", {}, h("b", {}, euros(s.price)))) }),
-      zIndexOffset: isBest ? 1000 : 0, title: `${fullName(s)}, ${euros(s.price)}`, alt: `${fullName(s)}, ${euros(s.price)}`,
-    }).on("click keypress", (e) => { if (e.type === "click" || e.originalEvent.key === "Enter") choose(s, marker); }).addTo(map);
-  });
-  map.fitBounds(bounds, { padding: [34, 34], maxZoom: 15 });
-  return map;
+  map.on("moveend", draw);
+  map.fitBounds(path.getBounds(), { padding: [34, 34], maxZoom: 15 });
+  return { show(s) { el.scrollIntoView({ behavior: "smooth", block: "center" }); map.setView([s.lat, s.lon], Math.max(map.getZoom(), SPLIT_ZOOM), { animate: false }); open(s); } };
 }

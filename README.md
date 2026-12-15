@@ -91,9 +91,9 @@ FROM collector_runs ORDER BY run_id DESC LIMIT 24;
 - **No live DGEG calls.** The API keeps the current prices in memory and reloads them after each collector run.
 - **Suspect prices:** over 25% from the national median (fuels sold at 30+ stations). Shown unaltered with a warning, left out of averages, answers and routes. The nightly tables still include them.
 - **Near me:** the answer skips stations known to be closed; the list does not.
-- **Detours:** never over 10 minutes (`MAX_DETOUR_MIN`); the slider only lowers it. Stops are ranked by net saving minus detour time at 10 €/hour (adjustable), and stops that are both slower and dearer than another are hidden. The saving shown is always the money alone.
-- **Shortlist:** 40 stations chosen by price and distance to the road, instead of the 20 cheapest, which were mostly beyond the limit. It is still one matrix call.
-- **Routes** (`planner.py`): one directions call and one matrix call, cached for 3 hours. A service area counts as "on the route" (no detour) when DGEG's `Sentido` matches our direction of travel, or when the measured detour is at most 2 min and 1.5 km. Service areas on the other carriageway are left out when `Sentido` says so.
+- **Detours:** never over 10 minutes (`MAX_DETOUR_MIN`); the slider only lowers it. Stops are ranked by net saving minus detour time at 10 €/hour (adjustable), and every stop within the limit is returned, best first; the page lists them by stretch of the trip. The saving shown is always the money alone.
+- **Every station is measured:** all stations near the route (709 for Lisboa to Porto), not a shortlist, which used to leave only those near the two cities. Up to 55 stations take one square matrix call. Above that, two thin ones (origin to all, all to destination) do it.
+- **Routes** (`planner.py`): one directions call and one or two matrix calls, cached for 3 hours. Check the daily matrix quota at account.heigit.org: long trips now use two. A service area counts as "on the route" (no detour) when DGEG's `Sentido` matches our direction of travel, or when the measured detour is at most 2 min and 1.5 km. Service areas on the other carriageway are left out when `Sentido` says so.
 - **Routing provider:** everything goes through `RoutingProvider` in `routing.py`. To use OSRM later, write one class with `route` and `matrix`.
 - **Privacy:** access logs are off, because query strings contain locations.
 - **Limits per visitor:** 20 route searches, 20 address searches and 60 suggestions a minute.

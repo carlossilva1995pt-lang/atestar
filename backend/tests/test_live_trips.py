@@ -1,6 +1,6 @@
 """The four real trips from the brief, against the real openrouteservice.
 
-Uses 8 calls of the daily quota, so it only runs on request:
+Uses about 12 calls of the daily quota, so it only runs on request:
     ATESTAR_LIVE=1 .venv/bin/python -m pytest backend/tests/test_live_trips.py
 """
 import os
@@ -11,7 +11,7 @@ import collector
 import common
 from backend import config
 from backend.data import Data
-from backend.planner import Planner, corridor, shortlist
+from backend.planner import Planner, corridor
 from backend.routing import OpenRouteService
 from conftest import NOW, ROOT, SEEN
 
@@ -44,12 +44,16 @@ def test_trip(snap, start, end, km, minutes, ours, theirs):
     plan = planner.plan(snap, start, end, DIESEL, NOW)
     assert km[0] < plan["distance_km"] < km[1] and minutes[0] < plan["fastest_min"] < minutes[1]
     assert plan["best"] and all(s["total_min"] == s["detour_min"] + 5 for s in plan["stations"])
+    if plan["distance_km"] > 100:  # something to choose from all the way, not just at the ends
+        third = plan["distance_km"] / 3
+        assert any(third < s["along_km"] < 2 * third for s in plan["stations"])
 
     # Cached by now, so this costs no further calls.
     key = tuple(round(x, 3) for x in (*start, *end))
     candidates = corridor(planner._route(start, end, key), snap.located(DIESEL)[0])
     candidates = [c for c in candidates if not c.station.prices[DIESEL].suspect]
-    measured = planner.measure(shortlist(candidates, DIESEL), start, end, key)
+    usable = [c for c in candidates if not (c.service_area and c.same_side is False)]
+    measured = planner.measure(usable, start, end, key)
     on_route = " | ".join(c.station.name for c in measured if c.on_route)
     assert all(name in on_route for name in ours), on_route
     assert not any(name in on_route for name in theirs), on_route

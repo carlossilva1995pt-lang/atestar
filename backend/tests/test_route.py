@@ -1,13 +1,11 @@
 import io
 import urllib.error
 import urllib.request
-from types import SimpleNamespace
 
 import numpy as np
 import pytest
 
-from backend.planner import (CORRIDOR_MOTORWAY_KM, SHORTLIST, Candidate, net_saving, same_side,
-                             shortlist)
+from backend.planner import CORRIDOR_MOTORWAY_KM, ONE_CALL_STATIONS, net_saving, same_side
 from backend.routing import NoRoute, OpenRouteService, RoutingBusy, RoutingError
 from conftest import FakeProvider, row
 
@@ -38,9 +36,9 @@ def test_breakdown_and_saving(make_client):
     """The brief's example: 0.10 EUR/L cheaper, 6 min and 5 km of detour."""
     class Fixed(FakeProvider):
         def matrix(self, sources, destinations):
-            # rows: origin, cheap, area; columns: cheap, area, destination
-            s = np.array([[1000, 900, 3600], [0, 0, 2960], [0, 0, 2700]], float)
-            m = np.array([[40e3, 30e3, 100e3], [0, 0, 65e3], [0, 0, 70e3]], float)
+            # rows: origin, area, cheap; columns: area, cheap, destination
+            s = np.array([[900, 1000, 3600], [0, 0, 2700], [0, 0, 2960]], float)
+            m = np.array([[30e3, 40e3, 100e3], [0, 0, 70e3], [0, 0, 65e3]], float)
             return s, m
     r = get(make_client({2101: [area(1, "1,700 €", 39.2), station(2, "1,600 €", 39.1, 2)]}, Fixed()))
     best = r["best"]
@@ -98,19 +96,29 @@ def test_ranking_weighs_time_against_money(make_client):
     assert trip(make_client, stations, time_value=0)["best"]["id"] == 1
 
 
-def test_stops_that_are_slower_and_dearer_are_hidden(make_client):
+def test_every_stop_within_the_limit_is_listed(make_client):
+    """A stop that is slower and dearer than another is still an option for someone."""
     r = trip(make_client, {1: ("1,600 €", 4), 2: ("1,650 €", 9), 3: ("1,620 €", 2)})
-    assert {s["id"] for s in r["stations"]} == {1, 3}
+    assert {s["id"] for s in r["stations"]} == {1, 2, 3}
 
 
-def test_shortlist_prefers_stations_near_the_road():
-    """Many cheap stations 9 km away must not crowd out one beside the road."""
-    def candidate(id, price, offset):
-        s = SimpleNamespace(id=id, prices={2101: SimpleNamespace(price=price)})
-        return Candidate(s, offset, 10, False, None, True)
-    far = [candidate(i, 1.60, 9) for i in range(50)]
-    chosen = shortlist([*far, candidate(99, 1.62, .2)], 2101)
-    assert chosen[0].station.id == 99 and len(chosen) == SHORTLIST
+def test_cheap_stations_at_the_ends_do_not_hide_the_middle(make_client):
+    """Lisboa to Porto used to list only stations near the two cities."""
+    ends = [station(i, "1,500 €", 39.49 if i % 2 else 38.51, 1) for i in range(1, 201)]
+    middle = [station(500 + i, "1,600 €", 38.7 + i / 10, 1) for i in range(6)]
+    provider = FakeProvider()
+    r = get(make_client({2101: ends + middle}, provider))
+    assert {s["id"] for s in r["stations"]} == {s["Id"] for s in ends + middle}
+    assert provider.calls == ["route", ("matrix", 1, 207), ("matrix", 206, 1)]
+
+
+def test_both_ways_of_measuring_agree(make_client):
+    rows = [station(i, "1,600 €", 38.6 + i / 100, i % 5) for i in range(1, ONE_CALL_STATIONS + 2)]
+    many = get(make_client({2101: rows}, FakeProvider()))["stations"]
+    few = get(make_client({2101: rows[:-1]}, FakeProvider()))["stations"]
+    detours = {s["id"]: (s["detour_min"], s["detour_km"]) for s in many}
+    assert len(many) == len(few) + 1
+    assert all(detours[s["id"]] == (s["detour_min"], s["detour_km"]) for s in few)
 
 
 def test_two_routing_calls_then_cached(make_client):
@@ -139,7 +147,7 @@ def test_service_areas_are_kept_even_if_expensive(make_client):
     rows = [station(i, "1,600 €", 39.0, 1) for i in range(1, 31)] + [area(99, "1,900 €", 39.2)]
     r = get(make_client({2101: rows}, FakeProvider()))
     assert r["on_route_option"]["id"] == 99 and r["reference"]["price"] == 1.9
-    assert len(r["stations"]) == 5
+    assert len(r["stations"]) == 31
 
 
 def test_service_area_across_the_motorway_is_a_detour(make_client):

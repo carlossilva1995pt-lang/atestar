@@ -1,4 +1,4 @@
-"""Screen C: where to refuel along a route, for about two routing calls."""
+"""Screen C: where to refuel along a route, for two or three routing calls."""
 import re
 from dataclasses import dataclass
 from statistics import mean
@@ -13,10 +13,10 @@ from .routing import NoRoute
 # Distance to the route is only a cheap pre-filter. Near a motorway the next exit
 # may be far away, so the corridor is wide there and the matrix decides.
 CORRIDOR_MOTORWAY_KM, CORRIDOR_ROAD_KM = 10.0, 3.0
-SHORTLIST = 40  # still one matrix call; more stations cost no extra quota
 MAX_DETOUR_MIN = 10  # nobody is sent further out of their way than this
-MAX_MATRIX_STATIONS = 55  # 56 x 56 = 3,136 pairs, under the 3,500 limit
-TOP = 5
+# Up to here one square matrix does it: 56 x 56 = 3,136 pairs, under the 3,500 limit.
+# Above, two thin ones (origin to all, all to destination) measure every station.
+ONE_CALL_STATIONS = 55
 
 # A motorway station this close to the motorway part of the route is one of its
 # service areas, on one carriageway or the other.
@@ -96,25 +96,6 @@ def corridor(route, stations, range_km=None):
     return found
 
 
-def shortlist(candidates, fuel):
-    """Service areas on our side, plus the most promising of the rest.
-
-    Promising = cheap, but not far from the road: the very cheapest in a 10 km
-    corridor are mostly beyond the detour limit. The guess is there and back at
-    50 km/h in a straight line. It uses fixed settings, so that changing litres or
-    the slider reuses the cached matrix.
-    """
-    def price(c):
-        return c.station.prices[fuel].price
-
-    def guess(c):
-        km = 2 * c.offset_km
-        return score(net_saving(0, price(c), 40, km, 6), km / 50 * 60, 10)
-    areas = sorted((c for c in candidates if c.service_area and c.same_side is not False), key=price)
-    others = sorted((c for c in candidates if not c.service_area), key=guess, reverse=True)[:SHORTLIST]
-    return others + areas[:MAX_MATRIX_STATIONS - len(others)]
-
-
 def net_saving(reference, price, litres, detour_km, consumption):
     """Euros saved; consumption in L/100 km."""
     return (reference - price) * litres - detour_km * consumption / 100 * price
@@ -123,15 +104,6 @@ def net_saving(reference, price, litres, detour_km, consumption):
 def score(saving, detour_min, time_value):
     """Saving minus what the extra driving time is worth; time_value in EUR/hour."""
     return saving - detour_min / 60 * time_value
-
-
-def worthwhile(options):
-    """Drop stops that are no faster and no cheaper than another, open one."""
-    def beaten(s):
-        return any(o["detour_min"] <= s["detour_min"] and o["net_saving"] >= s["net_saving"]
-                   and (o["detour_min"], o["net_saving"]) != (s["detour_min"], s["net_saving"])
-                   for o in options if o["open_now"] is not False)
-    return [s for s in options if not beaten(s)]
 
 
 class Planner:
@@ -146,27 +118,35 @@ class Planner:
             self._routes.set(key, route)
         return route
 
-    def _matrix(self, origin, destination, stations, key):
-        # Keyed on the stations too: the shortlist moves when prices change.
+    def _legs(self, origin, destination, stations, key):
+        """Origin to each station, each station to the destination, and the direct trip.
+
+        Returns (seconds, metres), each as (there, onward, direct)."""
         key = (key, tuple(s.id for s in stations))
-        result = self._matrices.get(key)
-        if result is None:
+        legs = self._matrices.get(key)
+        if legs is None:
             spots = [(s.lat, s.lon) for s in stations]
-            result = self.provider.matrix([origin, *spots], [*spots, destination])
-            self._matrices.set(key, result)
-        return result
+            if len(spots) <= ONE_CALL_STATIONS:
+                tables = self.provider.matrix([origin, *spots], [*spots, destination])
+                legs = [(t[0, :-1], t[1:, -1], t[0, -1]) for t in tables]
+            else:
+                there = self.provider.matrix([origin], [*spots, destination])
+                onward = self.provider.matrix(spots, [destination])
+                legs = [(a[0, :-1], b[:, 0], a[0, -1]) for a, b in zip(there, onward)]
+            self._matrices.set(key, legs)
+        return legs
 
     def measure(self, candidates, origin, destination, key, range_km=None):
-        """Fill in detours from one matrix call; drop what cannot be reached."""
-        seconds, metres = self._matrix(origin, destination, [c.station for c in candidates], key)
+        """Fill in detours; drop what cannot be reached."""
+        seconds, metres = self._legs(origin, destination, [c.station for c in candidates], key)
         kept = []
         for i, c in enumerate(candidates):
-            # Row 0 is the origin, the last column is the destination.
-            c.detour_s = seconds[0, i] + seconds[i + 1, -1] - seconds[0, -1]
-            c.detour_km = (metres[0, i] + metres[i + 1, -1] - metres[0, -1]) / 1000
+            c.detour_s, c.detour_km = (there[i] + onward[i] - direct
+                                       for there, onward, direct in (seconds, metres))
+            c.detour_km /= 1000
             if not (np.isfinite(c.detour_s) and np.isfinite(c.detour_km)):
                 continue
-            if range_km is not None and metres[0, i] / 1000 > range_km:
+            if range_km is not None and metres[0][i] / 1000 > range_km:
                 continue
             c.detour_s, c.detour_km = max(0.0, float(c.detour_s)), max(0.0, float(c.detour_km))
             c.on_route = c.service_area and (
@@ -199,10 +179,11 @@ class Planner:
         stations = [s for s in snap.located(fuel)[0] if not s.prices[fuel].suspect]
         candidates = corridor(route, stations, range_km)
         result["n_candidates"] = len(candidates)
-        short = shortlist(candidates, fuel)
-        if not short:
+        # A service area on the other carriageway is never an option.
+        usable = [c for c in candidates if not (c.service_area and c.same_side is False)]
+        if not usable:
             return result
-        options = self.measure(short, origin, destination, key, range_km)
+        options = self.measure(usable, origin, destination, key, range_km)
         if not options:
             return result
 
@@ -237,11 +218,8 @@ class Planner:
             return result
         ranked = sorted(near, key=lambda s: (-score(s["net_saving"], s["detour_min"], time_value),
                                              s["detour_min"]))
-        top = worthwhile(ranked)[:TOP]
-        result["stations"] = top
+        result["stations"] = ranked  # all of them, best first
         result["best"] = next((s for s in ranked if s["open_now"] is not False), ranked[0])
-        if result["best"] not in top:
-            top.append(result["best"])
         result["on_route_option"] = next((s for s in ranked if s["on_route"]), None)
         return result
 
