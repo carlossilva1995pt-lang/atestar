@@ -153,6 +153,12 @@ class Data:
         conn.row_factory = sqlite3.Row
         return conn
 
+    def connect(self):
+        with self._lock:  # so a download cannot swap the file in between
+            conn = self._connect()
+            conn.execute("SELECT 1 FROM sqlite_master")  # opens the file now
+            return conn
+
     def snapshot(self):
         """The latest snapshot, or None if the collector has never run."""
         with self._lock:
@@ -187,17 +193,24 @@ class RemoteData(Data):
     """
     CHECK_EVERY, RETRY_AFTER = 300, 30
 
-    def __init__(self, url, folder=None, clock=time.monotonic):
-        self.url, self.clock = url, clock
+    def __init__(self, url, folder=None, clock=time.monotonic, timeout=10):
+        self.url, self.clock, self.timeout = url, clock, timeout
         self._folder = folder or tempfile.mkdtemp(prefix="atestar-")
         self._etag, self._next, self._n, self._download = None, 0.0, 0, threading.Lock()
         super().__init__(os.path.join(self._folder, "none.db"))
 
-    def snapshot(self):
+    def _keep_fresh(self):
         with self._download:
             if self.clock() >= self._next:
                 ok = self._refresh()
                 self._next = self.clock() + (self.CHECK_EVERY if ok else self.RETRY_AFTER)
+
+    def connect(self):
+        self._keep_fresh()
+        return super().connect()
+
+    def snapshot(self):
+        self._keep_fresh()
         return super().snapshot()
 
     def _refresh(self):
@@ -205,7 +218,7 @@ class RemoteData(Data):
         if self._etag:
             request.add_header("If-None-Match", self._etag)
         try:
-            with urllib.request.urlopen(request, timeout=10) as response:
+            with urllib.request.urlopen(request, timeout=self.timeout) as response:
                 content, etag = gzip.decompress(response.read()), response.headers.get("ETag")
         except urllib.error.HTTPError as exc:
             if exc.code == 304:

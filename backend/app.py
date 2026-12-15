@@ -6,6 +6,7 @@ Access logs stay off on purpose: query strings contain visitors' locations.
 """
 import logging
 import re
+from contextlib import closing
 from datetime import datetime, timezone
 from typing import Literal, Optional
 
@@ -18,6 +19,8 @@ from .cache import RateLimit
 from .data import (COUNTERPART, DATA_DELAYED_AFTER, MAIN_FUELS, Data, RemoteData, nearby, parse_utc,
                    price_map, region_summary, regions, station_json)
 from .geocode import GeocodeError, Geocoder, in_mainland
+from .history import (DAILY_PERIODS, MAX_BRANDS, local_history, remote_history,
+                      station_trend, trends)
 from .planner import MAX_DETOUR_MIN, Planner
 from .routing import NoRoute, OpenRouteService, RoutingBusy, RoutingError
 
@@ -32,7 +35,7 @@ def error(status, code, message):
     return HTTPException(status, dict(code=code, message=message))
 
 
-def create_app(data, geocoder, provider=None, now=lambda: datetime.now(timezone.utc)):
+def create_app(data, geocoder, provider=None, now=lambda: datetime.now(timezone.utc), history=None):
     app = FastAPI(title="Atestar", docs_url="/api/docs", openapi_url="/api/openapi.json",
                   redoc_url=None)
     app.add_middleware(GZipMiddleware, minimum_size=1000)
@@ -136,6 +139,49 @@ def create_app(data, geocoder, provider=None, now=lambda: datetime.now(timezone.
             raise error(404, "unknown_station", "Este posto já não vende este combustível.")
         return station_json(found, fuel, now())
 
+    def open_history():
+        conn = history and history.open()
+        if not conn:
+            raise error(503, "no_history", "O histórico de preços ainda não está disponível.")
+        return conn
+
+    @app.get("/api/station/{station_id}/trend")
+    def one_station_trend(station_id: int, fuel: int, days: Literal["30", "90"] = "30"):
+        """A station's daily price next to the average of its municipality."""
+        found = current(fuel).stations.get(station_id)
+        if found is None or fuel not in found.prices:
+            raise error(404, "unknown_station", "Este posto já não vende este combustível.")
+        with closing(open_history()) as conn:
+            result = station_trend(conn, station_id, found.municipality, fuel, int(days), now())
+        if result is None:
+            raise error(503, "no_history", "O histórico de preços ainda não está disponível.")
+        return result
+
+    @app.get("/api/trends")
+    def trend(fuel: int, level: Literal["municipality", "district", "national"] = "national",
+              region: str = "Portugal", brands: str = Query("", max_length=300),
+              period: Literal["4w", "3m", "1y", "all"] = "3m",
+              granularity: Literal["week", "day"] = "week",
+              source: Literal["own", "dgeg"] = "own"):
+        """Averages by week or day. `brands` is a list separated by |. Changes are in cents.
+
+        `source=dgeg` is DGEG's own national average: before discounts, weighted by
+        litres sold, since 2015. It is never mixed with ours.
+        """
+        snap = current(fuel)
+        if not any(r["level"] == level and r["region"] == region for r in regions(snap)):
+            raise error(404, "unknown_region", "Região desconhecida.")
+        chosen = list(dict.fromkeys(b for b in brands.split("|") if b))
+        if len(chosen) > MAX_BRANDS:
+            raise error(422, "too_many_brands", f"Escolha até {MAX_BRANDS} marcas.")
+        if source == "dgeg" and (level != "national" or chosen):
+            raise error(422, "national_only", "A DGEG só publica a média nacional, sem marcas.")
+        if granularity == "day" and period not in DAILY_PERIODS:
+            raise error(422, "daily_too_long", "A vista diária só existe até 3 meses.")
+        with closing(open_history()) as conn:
+            return dict(**trends(conn, level, region, chosen, fuel, period, granularity, source, now()),
+                        last_update=snap.run["seen_at"])
+
     @app.get("/api/nearby")
     def near(fuel: int, lat: float = Query(ge=-90, le=90), lon: float = Query(ge=-180, le=180),
              radius_km: float = Query(5, gt=0, le=50)):
@@ -191,7 +237,8 @@ def create_app(data, geocoder, provider=None, now=lambda: datetime.now(timezone.
 def default_app():
     provider = OpenRouteService(config.ORS_API_KEY, config.ORS_BASE_URL) if config.ORS_API_KEY else None
     data = RemoteData(config.DATA_URL) if config.DATA_URL else Data(config.DB_PATH)
-    return create_app(data, Geocoder(config.CACHE_DB_PATH), provider)
+    history = remote_history(config.HISTORY_URL) if config.HISTORY_URL else local_history(config.DB_PATH)
+    return create_app(data, Geocoder(config.CACHE_DB_PATH), provider, history=history)
 
 
 def __getattr__(name):

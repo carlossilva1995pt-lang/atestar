@@ -212,6 +212,17 @@ body .leaflet-popup-content p { margin: 0; } body .leaflet-container a.leaflet-p
 .below { position: absolute; left: 0; right: 0; bottom: calc(100% - 6px); display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 50px; padding: 0; border: 0; background: linear-gradient(rgb(255 255 255 / 0), #fff 62%); color: var(--green); font-size: 14px; font-weight: 650; cursor: pointer; }
 .below[hidden] { display: none; } .below .icon { transform: rotate(90deg); }
 
+/* Trends */
+.tools { display: grid; gap: 14px; margin-top: 28px; } .tools .brands { align-self: start; } .tools .brands summary { grid-template-columns: minmax(0, 1fr); }
+.chip small { margin-left: 6px; font-size: 13px; font-weight: 400; } .chip:disabled { opacity: .45; cursor: not-allowed; }
+.trend { margin: 24px 0 28px; } .source { grid-column: 1 / -1; } .trend h2 + .meta { margin: 2px 0 12px; } .history { margin-bottom: 20px; } .history .secondary { margin-top: 12px; }
+.compare { margin-bottom: 0; } th small { color: var(--soft); font-size: 14px; font-weight: 400; } .compare th small { display: block; }
+.chart { position: relative; min-height: 170px; } .chart .uplot { font-family: inherit; }
+.chart-tip { position: absolute; top: 0; z-index: 2; pointer-events: none; display: grid; padding: 8px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--line); box-shadow: var(--lift); font-size: 14px; line-height: 1.4; white-space: nowrap; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 14px; }
+.legend li::before { content: ""; display: inline-block; width: 18px; height: 3px; margin-right: 7px; vertical-align: middle; border-radius: 2px; background: var(--c); }
+.station-trend { display: grid; gap: 8px; } .station-trend .chips { margin: 0; } .bubble .station-trend .chip, .station-trend .chip { font-size: 14px; }
+
 /* Text page */
 .prose { max-width: 680px; margin: auto; } .prose h1 { margin-bottom: 12px; } .prose h2 { font-size: 22px; margin: 34px 0 8px; }
 .prose p, .prose li { margin-bottom: 10px; } .prose .lead { font-size: 20px; color: #35564a; } .prose ul, .prose ol { margin: 0; padding-left: 22px; }
@@ -222,14 +233,15 @@ body .leaflet-popup-content p { margin: 0; } body .leaflet-container a.leaflet-p
 @media (max-width: 699px) {
   body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
   .top { height: 54px; padding: 0 16px; border: 0; } .logo { font-size: 23px; } .logo img { width: 28px; height: 28px; }
-  nav { position: fixed; z-index: 1100; inset: auto 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 4px 6px calc(4px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); }
+  nav { position: fixed; z-index: 1100; inset: auto 0 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; padding: 4px 6px calc(4px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); }
   nav a { flex-direction: column; justify-content: center; gap: 1px; min-height: 55px; padding: 0; font-size: 13px; border-radius: 14px; }
   main { padding: 16px; } .page-head { margin-bottom: 18px; }
   .intro { padding-top: 6px; } .intro legend { position: absolute; clip-path: inset(50%); }
   .row .logo-tile, .card .logo-tile { width: 54px; height: 36px; padding: 3px; } .row { gap: 10px; }
   .intro .chips { margin-top: 0; } .fuel .chip { font-size: 15px; } .planner .fuel .chip, .across .fuel .chip { font-size: 14.5px; }
   .intro label { position: absolute; clip-path: inset(50%); } .intro .locate { min-height: 36px; }
-  thead { position: absolute; clip-path: inset(50%); height: 1px; overflow: hidden; }
+  thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .history tbody th { grid-column: 1 / -1; } .history td.num, .compare td.num { text-align: left; }
   tbody tr { display: grid; grid-template-columns: 1fr 1fr; padding: 14px 0; border-top: 1px solid var(--line); gap: 6px 14px; }
   tbody th, tbody td { border: 0; padding: 0; } td.avg { text-align: right; }
   td[data-label]::before { content: attr(data-label); display: block; font-size: 14px; color: var(--soft); }
@@ -239,6 +251,7 @@ body .leaflet-popup-content p { margin: 0; } body .leaflet-container a.leaflet-p
   .ways ul { grid-template-columns: repeat(3, 1fr); } .intro { padding: 24px 24px 16px; } .panel-body { padding: 24px; }
 }
 @media (min-width: 900px) {
+  .tools { grid-template-columns: minmax(0, 1.1fr) auto auto; gap: 14px 28px; }
   /* One scroll for the whole page: the map waits beside the list until the list ends. */
   .top { position: sticky; top: 0; z-index: 1300; }
   .home { grid-template: auto 1fr / 420px minmax(0, 1fr); }
@@ -252,4 +265,5 @@ body .leaflet-popup-content p { margin: 0; } body .leaflet-container a.leaflet-p
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 
 /* Very small phones: two fuels per row, the list on its own row. */
+@media (max-width: 380px) { nav a { font-size: 12px; letter-spacing: -.01em; } }
 @media (max-width: 370px) { .fuel .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

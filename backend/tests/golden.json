@@ -1,0 +1,2643 @@
+{
+ "fuels": [
+  200,
+  [
+   {
+    "counterpart": 2105,
+    "id": 2101,
+    "main": true,
+    "n_stations": 36,
+    "name": "Fuel 2101",
+    "unit": "litro"
+   },
+   {
+    "counterpart": 2101,
+    "id": 2105,
+    "main": true,
+    "n_stations": 2,
+    "name": "Fuel 2105",
+    "unit": "litro"
+   }
+  ]
+ ],
+ "map?fuel=2101": [
+  200,
+  {
+   "districts": [
+    {
+     "average": 1.88,
+     "cheapest": 1.88,
+     "n_stations": 30,
+     "name": "Leiria"
+    },
+    {
+     "average": 1.7,
+     "cheapest": 1.7,
+     "n_stations": 1,
+     "name": "Lisboa"
+    },
+    {
+     "average": 1.885,
+     "cheapest": 1.8,
+     "n_stations": 4,
+     "name": "Setúbal"
+    }
+   ],
+   "fields": [
+    "id",
+    "name",
+    "brand",
+    "municipality",
+    "district",
+    "lat",
+    "lon",
+    "price",
+    "suspect",
+    "closed"
+   ],
+   "fuel": 2101,
+   "last_update": "2026-12-15T13:40:35Z",
+   "national": {
+    "average": 1.8754,
+    "cheapest": 1.7,
+    "n_stations": 35
+   },
+   "stations": [
+    [
+     1,
+     "Posto 1",
+     "BP",
+     "Almada",
+     "Setúbal",
+     38.68,
+     -9.16,
+     1.9,
+     0,
+     0
+    ],
+    [
+     2,
+     "Posto 2",
+     "GALP",
+     "Almada",
+     "Setúbal",
+     38.7,
+     -9.16,
+     1.8,
+     0,
+     0
+    ],
+    [
+     3,
+     "Posto 3",
+     "GALP",
+     "Almada",
+     "Setúbal",
+     38.66,
+     -9.16,
+     0.18,
+     1,
+     0
+    ],
+    [
+     4,
+     "Posto 4",
+     "GALP",
+     "Lisboa",
+     "Lisboa",
+     38.9,
+     -9.16,
+     1.7,
+     0,
+     0
+    ],
+    [
+     5,
+     "Posto 5",
+     "PRIO",
+     "Almada",
+     "Setúbal",
+     38.68,
+     -9.16,
+     1.85,
+     0,
+     0
+    ],
+    [
+     7,
+     "Posto 7",
+     "GALP",
+     "Almada",
+     "Setúbal",
+     38.5,
+     -9.16,
+     1.99,
+     0,
+     0
+    ],
+    [
+     100,
+     "Posto 100",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     101,
+     "Posto 101",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     102,
+     "Posto 102",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     103,
+     "Posto 103",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     104,
+     "Posto 104",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     105,
+     "Posto 105",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     106,
+     "Posto 106",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     107,
+     "Posto 107",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     108,
+     "Posto 108",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     109,
+     "Posto 109",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     110,
+     "Posto 110",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     111,
+     "Posto 111",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     112,
+     "Posto 112",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     113,
+     "Posto 113",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     114,
+     "Posto 114",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     115,
+     "Posto 115",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     116,
+     "Posto 116",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     117,
+     "Posto 117",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     118,
+     "Posto 118",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     119,
+     "Posto 119",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     120,
+     "Posto 120",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     121,
+     "Posto 121",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     122,
+     "Posto 122",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     123,
+     "Posto 123",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     124,
+     "Posto 124",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     125,
+     "Posto 125",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     126,
+     "Posto 126",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     127,
+     "Posto 127",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     128,
+     "Posto 128",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ],
+    [
+     129,
+     "Posto 129",
+     "REPSOL",
+     "Leiria",
+     "Leiria",
+     39.5,
+     -9.16,
+     1.88,
+     0,
+     0
+    ]
+   ]
+  }
+ ],
+ "meta": [
+  200,
+  {
+   "delayed": false,
+   "last_update": "2026-12-15T13:40:35Z",
+   "n_prices": 38,
+   "n_stations": 37,
+   "routing": true,
+   "source": "DGEG",
+   "status": "ok"
+  }
+ ],
+ "nearby?fuel=2101&lat=38.68&lon=-9.16": [
+  200,
+  {
+   "best": {
+    "address": "Rua A",
+    "brand": "GALP",
+    "distance_km": 2.22,
+    "fuels": [
+     {
+      "id": 2101,
+      "price": 1.8,
+      "suspect": false
+     },
+     {
+      "id": 2105,
+      "price": 1.79,
+      "suspect": false
+     }
+    ],
+    "hours": null,
+    "id": 2,
+    "lat": 38.7,
+    "locality": "Almada",
+    "lon": -9.16,
+    "municipality": "Almada",
+    "name": "Posto 2",
+    "on_motorway": false,
+    "open_now": null,
+    "price": 1.8,
+    "services": [],
+    "stale": false,
+    "suspect": false,
+    "updated_at": "2026-12-15T08:00:00Z"
+   },
+   "counterpart": {
+    "address": "Rua A",
+    "brand": "GALP",
+    "distance_km": 2.22,
+    "fuel": 2105,
+    "fuels": [
+     {
+      "id": 2101,
+      "price": 1.8,
+      "suspect": false
+     },
+     {
+      "id": 2105,
+      "price": 1.79,
+      "suspect": false
+     }
+    ],
+    "hours": null,
+    "id": 2,
+    "lat": 38.7,
+    "locality": "Almada",
+    "lon": -9.16,
+    "municipality": "Almada",
+    "name": "Posto 2",
+    "on_motorway": false,
+    "open_now": null,
+    "price": 1.79,
+    "services": [],
+    "stale": false,
+    "suspect": false,
+    "updated_at": "2026-12-15T08:00:00Z"
+   },
+   "fuel": 2101,
+   "last_update": "2026-12-15T13:40:35Z",
+   "nearest": null,
+   "radius_km": 5.0,
+   "stations": [
+    {
+     "address": "Rua A",
+     "brand": "GALP",
+     "distance_km": 2.22,
+     "fuels": [
+      {
+       "id": 2101,
+       "price": 0.18,
+       "suspect": true
+      }
+     ],
+     "hours": null,
+     "id": 3,
+     "lat": 38.66,
+     "locality": "Almada",
+     "lon": -9.16,
+     "municipality": "Almada",
+     "name": "Posto 3",
+     "on_motorway": false,
+     "open_now": null,
+     "price": 0.18,
+     "services": [],
+     "stale": false,
+     "suspect": true,
+     "updated_at": "2026-12-15T08:00:00Z"
+    },
+    {
+     "address": "Rua A",
+     "brand": "GALP",
+     "distance_km": 2.22,
+     "fuels": [
+      {
+       "id": 2101,
+       "price": 1.8,
+       "suspect": false
+      },
+      {
+       "id": 2105,
+       "price": 1.79,
+       "suspect": false
+      }
+     ],
+     "hours": null,
+     "id": 2,
+     "lat": 38.7,
+     "locality": "Almada",
+     "lon": -9.16,
+     "municipality": "Almada",
+     "name": "Posto 2",
+     "on_motorway": false,
+     "open_now": null,
+     "price": 1.8,
+     "services": [],
+     "stale": false,
+     "suspect": false,
+     "updated_at": "2026-12-15T08:00:00Z"
+    },
+    {
+     "address": "Rua A",
+     "brand": "PRIO",
+     "distance_km": 0.0,
+     "fuels": [
+      {
+       "id": 2101,
+       "price": 1.85,
+       "suspect": false
+      }
+     ],
+     "hours": null,
+     "id": 5,
+     "lat": 38.68,
+     "locality": "Almada",
+     "lon": -9.16,
+     "municipality": "Almada",
+     "name": "Posto 5",
+     "on_motorway": false,
+     "open_now": null,
+     "price": 1.85,
+     "services": [],
+     "stale": true,
+     "suspect": false,
+     "updated_at": "2026-12-01T08:00:00Z"
+    },
+    {
+     "address": "Rua A",
+     "brand": "BP",
+     "distance_km": 0.0,
+     "fuels": [
+      {
+       "id": 2101,
+       "price": 1.9,
+       "suspect": false
+      }
+     ],
+     "hours": null,
+     "id": 1,
+     "lat": 38.68,
+     "locality": "Almada",
+     "lon": -9.16,
+     "municipality": "Almada",
+     "name": "Posto 1",
+     "on_motorway": false,
+     "open_now": null,
+     "price": 1.9,
+     "services": [],
+     "stale": false,
+     "suspect": false,
+     "updated_at": "2026-12-15T08:00:00Z"
+    }
+   ]
+  }
+ ],
+ "nearby?fuel=2105&lat=39.5&lon=-9.16": [
+  200,
+  {
+   "best": null,
+   "counterpart": {
+    "address": "Rua A",
+    "brand": "REPSOL",
+    "distance_km": 0.0,
+    "fuel": 2101,
+    "fuels": [
+     {
+      "id": 2101,
+      "price": 1.88,
+      "suspect": false
+     }
+    ],
+    "hours": null,
+    "id": 100,
+    "lat": 39.5,
+    "locality": "Leiria",
+    "lon": -9.16,
+    "municipality": "Leiria",
+    "name": "Posto 100",
+    "on_motorway": false,
+    "open_now": null,
+    "price": 1.88,
+    "services": [],
+    "stale": false,
+    "suspect": false,
+    "updated_at": "2026-12-15T08:00:00Z"
+   },
+   "fuel": 2105,
+   "last_update": "2026-12-15T13:40:35Z",
+   "nearest": {
+    "address": "Rua A",
+    "brand": "GALP",
+    "distance_km": 88.96,
+    "fuels": [
+     {
+      "id": 2101,
+      "price": 1.8,
+      "suspect": false
+     },
+     {
+      "id": 2105,
+      "price": 1.79,
+      "suspect": false
+     }
+    ],
+    "hours": null,
+    "id": 2,
+    "lat": 38.7,
+    "locality": "Almada",
+    "lon": -9.16,
+    "municipality": "Almada",
+    "name": "Posto 2",
+    "on_motorway": false,
+    "open_now": null,
+    "price": 1.79,
+    "services": [],
+    "stale": false,
+    "suspect": false,
+    "updated_at": "2026-12-15T08:00:00Z"
+   },
+   "radius_km": 5.0,
+   "stations": []
+  }
+ ],
+ "region-summary?level=district&region=Setúbal&fuel=2101": [
+  200,
+  {
+   "average": 1.885,
+   "brands": [
+    {
+     "average": 1.9,
+     "brand": "BP",
+     "cheapest": {
+      "address": "Rua A",
+      "brand": "BP",
+      "fuels": [
+       {
+        "id": 2101,
+        "price": 1.9,
+        "suspect": false
+       }
+      ],
+      "hours": null,
+      "id": 1,
+      "lat": 38.68,
+      "locality": "Almada",
+      "lon": -9.16,
+      "municipality": "Almada",
+      "name": "Posto 1",
+      "on_motorway": false,
+      "open_now": null,
+      "price": 1.9,
+      "services": [],
+      "stale": false,
+      "suspect": false,
+      "updated_at": "2026-12-15T08:00:00Z"
+     },
+     "most_expensive": {
+      "address": "Rua A",
+      "brand": "BP",
+      "fuels": [
+       {
+        "id": 2101,
+        "price": 1.9,
+        "suspect": false
+       }
+      ],
+      "hours": null,
+      "id": 1,
+      "lat": 38.68,
+      "locality": "Almada",
+      "lon": -9.16,
+      "municipality": "Almada",
+      "name": "Posto 1",
+      "on_motorway": false,
+      "open_now": null,
+      "price": 1.9,
+      "services": [],
+      "stale": false,
+      "suspect": false,
+      "updated_at": "2026-12-15T08:00:00Z"
+     },
+     "n_stations": 1
+    },
+    {
+     "average": 1.895,
+     "brand": "GALP",
+     "cheapest": {
+      "address": "Rua A",
+      "brand": "GALP",
+      "fuels": [
+       {
+        "id": 2101,
+        "price": 1.8,
+        "suspect": false
+       },
+       {
+        "id": 2105,
+        "price": 1.79,
+        "suspect": false
+       }
+      ],
+      "hours": null,
+      "id": 2,
+      "lat": 38.7,
+      "locality": "Almada",
+      "lon": -9.16,
+      "municipality": "Almada",
+      "name": "Posto 2",
+      "on_motorway": false,
+      "open_now": null,
+      "price": 1.8,
+      "services": [],
+      "stale": false,
+      "suspect": false,
+      "updated_at": "2026-12-15T08:00:00Z"
+     },
+     "most_expensive": {
+      "address": "Rua A",
+      "brand": "GALP",
+      "fuels": [
+       {
+        "id": 2101,
+        "price": 1.99,
+        "suspect": false
+       }
+      ],
+      "hours": null,
+      "id": 7,
+      "lat": 38.5,
+      "locality": "Almada",
+      "lon": -9.16,
+      "municipality": "Almada",
+      "name": "Posto 7",
+      "on_motorway": true,
+      "open_now": null,
+      "price": 1.99,
+      "services": [],
+      "stale": false,
+      "suspect": false,
+      "updated_at": "2026-12-15T08:00:00Z"
+     },
+     "n_stations": 2
+    },
+    {
+     "average": 1.85,
+     "brand": "PRIO",
+     "cheapest": {
+      "address": "Rua A",
+      "brand": "PRIO",
+      "fuels": [
+       {
+        "id": 2101,
+        "price": 1.85,
+        "suspect": false
+       }
+      ],
+      "hours": null,
+      "id": 5,
+      "lat": 38.68,
+      "locality": "Almada",
+      "lon": -9.16,
+      "municipality": "Almada",
+      "name": "Posto 5",
+      "on_motorway": false,
+      "open_now": null,
+      "price": 1.85,
+      "services": [],
+      "stale": true,
+      "suspect": false,
+      "updated_at": "2026-12-01T08:00:00Z"
+     },
+     "most_expensive": {
+      "address": "Rua A",
+      "brand": "PRIO",
+      "fuels": [
+       {
+        "id": 2101,
+        "price": 1.85,
+        "suspect": false
+       }
+      ],
+      "hours": null,
+      "id": 5,
+      "lat": 38.68,
+      "locality": "Almada",
+      "lon": -9.16,
+      "municipality": "Almada",
+      "name": "Posto 5",
+      "on_motorway": false,
+      "open_now": null,
+      "price": 1.85,
+      "services": [],
+      "stale": true,
+      "suspect": false,
+      "updated_at": "2026-12-01T08:00:00Z"
+     },
+     "n_stations": 1
+    }
+   ],
+   "cheapest": {
+    "address": "Rua A",
+    "brand": "GALP",
+    "fuels": [
+     {
+      "id": 2101,
+      "price": 1.8,
+      "suspect": false
+     },
+     {
+      "id": 2105,
+      "price": 1.79,
+      "suspect": false
+     }
+    ],
+    "hours": null,
+    "id": 2,
+    "lat": 38.7,
+    "locality": "Almada",
+    "lon": -9.16,
+    "municipality": "Almada",
+    "name": "Posto 2",
+    "on_motorway": false,
+    "open_now": null,
+    "price": 1.8,
+    "services": [],
+    "stale": false,
+    "suspect": false,
+    "updated_at": "2026-12-15T08:00:00Z"
+   },
+   "counterpart": {
+    "average": 1.87,
+    "fuel": 2105,
+    "n_stations": 2
+   },
+   "fuel": 2101,
+   "last_update": "2026-12-15T13:40:35Z",
+   "level": "district",
+   "most_expensive": {
+    "address": "Rua A",
+    "brand": "GALP",
+    "fuels": [
+     {
+      "id": 2101,
+      "price": 1.99,
+      "suspect": false
+     }
+    ],
+    "hours": null,
+    "id": 7,
+    "lat": 38.5,
+    "locality": "Almada",
+    "lon": -9.16,
+    "municipality": "Almada",
+    "name": "Posto 7",
+    "on_motorway": true,
+    "open_now": null,
+    "price": 1.99,
+    "services": [],
+    "stale": false,
+    "suspect": false,
+    "updated_at": "2026-12-15T08:00:00Z"
+   },
+   "n_stations": 4,
+   "region": "Setúbal",
+   "suspect": [
+    {
+     "address": "Rua A",
+     "brand": "GALP",
+     "fuels": [
+      {
+       "id": 2101,
+       "price": 0.18,
+       "suspect": true
+      }
+     ],
+     "hours": null,
+     "id": 3,
+     "lat": 38.66,
+     "locality": "Almada",
+     "lon": -9.16,
+     "municipality": "Almada",
+     "name": "Posto 3",
+     "on_motorway": false,
+     "open_now": null,
+     "price": 0.18,
+     "services": [],
+     "stale": false,
+     "suspect": true,
+     "updated_at": "2026-12-15T08:00:00Z"
+    }
+   ]
+  }
+ ],
+ "region-summary?level=municipality&region=Almada&fuel=2105": [
+  200,
+  {
+   "average": 1.87,
+   "brands": [
+    {
+     "average": 1.87,
+     "brand": "GALP",
+     "cheapest": {
+      "address": "Rua A",
+      "brand": "GALP",
+      "fuels": [
+       {
+        "id": 2101,
+        "price": 1.8,
+        "suspect": false
+       },
+       {
+        "id": 2105,
+        "price": 1.79,
+        "suspect": false
+       }
+      ],
+      "hours": null,
+      "id": 2,
+      "lat": 38.7,
+      "locality": "Almada",
+      "lon": -9.16,
+      "municipality": "Almada",
+      "name": "Posto 2",
+      "on_motorway": false,
+      "open_now": null,
+      "price": 1.79,
+      "services": [],
+      "stale": false,
+      "suspect": false,
+      "updated_at": "2026-12-15T08:00:00Z"
+     },
+     "most_expensive": {
+      "address": "Rua A",
+      "brand": "GALP",
+      "fuels": [
+       {
+        "id": 2105,
+        "price": 1.95,
+        "suspect": false
+       }
+      ],
+      "hours": null,
+      "id": 6,
+      "lat": 38.68,
+      "locality": "Almada",
+      "lon": -9.16,
+      "municipality": "Almada",
+      "name": "Posto 6",
+      "on_motorway": false,
+      "open_now": null,
+      "price": 1.95,
+      "services": [],
+      "stale": false,
+      "suspect": false,
+      "updated_at": "2026-12-15T08:00:00Z"
+     },
+     "n_stations": 2
+    }
+   ],
+   "cheapest": {
+    "address": "Rua A",
+    "brand": "GALP",
+    "fuels": [
+     {
+      "id": 2101,
+      "price": 1.8,
+      "suspect": false
+     },
+     {
+      "id": 2105,
+      "price": 1.79,
+      "suspect": false
+     }
+    ],
+    "hours": null,
+    "id": 2,
+    "lat": 38.7,
+    "locality": "Almada",
+    "lon": -9.16,
+    "municipality": "Almada",
+    "name": "Posto 2",
+    "on_motorway": false,
+    "open_now": null,
+    "price": 1.79,
+    "services": [],
+    "stale": false,
+    "suspect": false,
+    "updated_at": "2026-12-15T08:00:00Z"
+   },
+   "counterpart": {
+    "average": 1.885,
+    "fuel": 2101,
+    "n_stations": 4
+   },
+   "fuel": 2105,
+   "last_update": "2026-12-15T13:40:35Z",
+   "level": "municipality",
+   "most_expensive": {
+    "address": "Rua A",
+    "brand": "GALP",
+    "fuels": [
+     {
+      "id": 2105,
+      "price": 1.95,
+      "suspect": false
+     }
+    ],
+    "hours": null,
+    "id": 6,
+    "lat": 38.68,
+    "locality": "Almada",
+    "lon": -9.16,
+    "municipality": "Almada",
+    "name": "Posto 6",
+    "on_motorway": false,
+    "open_now": null,
+    "price": 1.95,
+    "services": [],
+    "stale": false,
+    "suspect": false,
+    "updated_at": "2026-12-15T08:00:00Z"
+   },
+   "n_stations": 2,
+   "region": "Almada",
+   "suspect": []
+  }
+ ],
+ "region-summary?level=municipality&region=Nenhures&fuel=2105": [
+  404,
+  {
+   "detail": {
+    "code": "unknown_region",
+    "message": "Região desconhecida."
+   }
+  }
+ ],
+ "region-summary?level=national&region=Portugal&fuel=2101": [
+  200,
+  {
+   "average": 1.8754,
+   "brands": [
+    {
+     "average": 1.9,
+     "brand": "BP",
+     "cheapest": {
+      "address": "Rua A",
+      "brand": "BP",
+      "fuels": [
+       {
+        "id": 2101,
+        "price": 1.9,
+        "suspect": false
+       }
+      ],
+      "hours": null,
+      "id": 1,
+      "lat": 38.68,
+      "locality": "Almada",
+      "lon": -9.16,
+      "municipality": "Almada",
+      "name": "Posto 1",
+      "on_motorway": false,
+      "open_now": null,
+      "price": 1.9,
+      "services": [],
+      "stale": false,
+      "suspect": false,
+      "updated_at": "2026-12-15T08:00:00Z"
+     },
+     "most_expensive": {
+      "address": "Rua A",
+      "brand": "BP",
+      "fuels": [
+       {
+        "id": 2101,
+        "price": 1.9,
+        "suspect": false
+       }
+      ],
+      "hours": null,
+      "id": 1,
+      "lat": 38.68,
+      "locality": "Almada",
+      "lon": -9.16,
+      "municipality": "Almada",
+      "name": "Posto 1",
+      "on_motorway": false,
+      "open_now": null,
+      "price": 1.9,
+      "services": [],
+      "stale": false,
+      "suspect": false,
+      "updated_at": "2026-12-15T08:00:00Z"
+     },
+     "n_stations": 1
+    },
+    {
+     "average": 1.88,
+     "brand": "REPSOL",
+     "cheapest": {
+      "address": "Rua A",
+      "brand": "REPSOL",
+      "fuels": [
+       {
+        "id": 2101,
+        "price": 1.88,
+        "suspect": false
+       }
+      ],
+      "hours": null,
+      "id": 100,
+      "lat": 39.5,
+      "locality": "Leiria",
+      "lon": -9.16,
+      "municipality": "Leiria",
+      "name": "Posto 100",
+      "on_motorway": false,
+      "open_now": null,
+      "price": 1.88,
+      "services": [],
+      "stale": false,
+      "suspect": false,
+      "updated_at": "2026-12-15T08:00:00Z"
+     },
+     "most_expensive": {
+      "address": "Rua A",
+      "brand": "REPSOL",
+      "fuels": [
+       {
+        "id": 2101,
+        "price": 1.88,
+        "suspect": false
+       }
+      ],
+      "hours": null,
+      "id": 129,
+      "lat": 39.5,
+      "locality": "Leiria",
+      "lon": -9.16,
+      "municipality": "Leiria",
+      "name": "Posto 129",
+      "on_motorway": false,
+      "open_now": null,
+      "price": 1.88,
+      "services": [],
+      "stale": false,
+      "suspect": false,
+      "updated_at": "2026-12-15T08:00:00Z"
+     },
+     "n_stations": 30
+    },
+    {
+     "average": 1.85,
+     "brand": "PRIO",
+     "cheapest": {
+      "address": "Rua A",
+      "brand": "PRIO",
+      "fuels": [
+       {
+        "id": 2101,
+        "price": 1.85,
+        "suspect": false
+       }
+      ],
+      "hours": null,
+      "id": 5,
+      "lat": 38.68,
+      "locality": "Almada",
+      "lon": -9.16,
+      "municipality": "Almada",
+      "name": "Posto 5",
+      "on_motorway": false,
+      "open_now": null,
+      "price": 1.85,
+      "services": [],
+      "stale": true,
+      "suspect": false,
+      "updated_at": "2026-12-01T08:00:00Z"
+     },
+     "most_expensive": {
+      "address": "Rua A",
+      "brand": "PRIO",
+      "fuels": [
+       {
+        "id": 2101,
+        "price": 1.85,
+        "suspect": false
+       }
+      ],
+      "hours": null,
+      "id": 5,
+      "lat": 38.68,
+      "locality": "Almada",
+      "lon": -9.16,
+      "municipality": "Almada",
+      "name": "Posto 5",
+      "on_motorway": false,
+      "open_now": null,
+      "price": 1.85,
+      "services": [],
+      "stale": true,
+      "suspect": false,
+      "updated_at": "2026-12-01T08:00:00Z"
+     },
+     "n_stations": 1
+    },
+    {
+     "average": 1.83,
+     "brand": "GALP",
+     "cheapest": {
+      "address": "Rua A",
+      "brand": "GALP",
+      "fuels": [
+       {
+        "id": 2101,
+        "price": 1.7,
+        "suspect": false
+       }
+      ],
+      "hours": null,
+      "id": 4,
+      "lat": 38.9,
+      "locality": "Lisboa",
+      "lon": -9.16,
+      "municipality": "Lisboa",
+      "name": "Posto 4",
+      "on_motorway": false,
+      "open_now": null,
+      "price": 1.7,
+      "services": [],
+      "stale": false,
+      "suspect": false,
+      "updated_at": "2026-12-15T08:00:00Z"
+     },
+     "most_expensive": {
+      "address": "Rua A",
+      "brand": "GALP",
+      "fuels": [
+       {
+        "id": 2101,
+        "price": 1.99,
+        "suspect": false
+       }
+      ],
+      "hours": null,
+      "id": 7,
+      "lat": 38.5,
+      "locality": "Almada",
+      "lon": -9.16,
+      "municipality": "Almada",
+      "name": "Posto 7",
+      "on_motorway": true,
+      "open_now": null,
+      "price": 1.99,
+      "services": [],
+      "stale": false,
+      "suspect": false,
+      "updated_at": "2026-12-15T08:00:00Z"
+     },
+     "n_stations": 3
+    }
+   ],
+   "cheapest": {
+    "address": "Rua A",
+    "brand": "GALP",
+    "fuels": [
+     {
+      "id": 2101,
+      "price": 1.7,
+      "suspect": false
+     }
+    ],
+    "hours": null,
+    "id": 4,
+    "lat": 38.9,
+    "locality": "Lisboa",
+    "lon": -9.16,
+    "municipality": "Lisboa",
+    "name": "Posto 4",
+    "on_motorway": false,
+    "open_now": null,
+    "price": 1.7,
+    "services": [],
+    "stale": false,
+    "suspect": false,
+    "updated_at": "2026-12-15T08:00:00Z"
+   },
+   "counterpart": {
+    "average": 1.87,
+    "fuel": 2105,
+    "n_stations": 2
+   },
+   "fuel": 2101,
+   "last_update": "2026-12-15T13:40:35Z",
+   "level": "national",
+   "most_expensive": {
+    "address": "Rua A",
+    "brand": "GALP",
+    "fuels": [
+     {
+      "id": 2101,
+      "price": 1.99,
+      "suspect": false
+     }
+    ],
+    "hours": null,
+    "id": 7,
+    "lat": 38.5,
+    "locality": "Almada",
+    "lon": -9.16,
+    "municipality": "Almada",
+    "name": "Posto 7",
+    "on_motorway": true,
+    "open_now": null,
+    "price": 1.99,
+    "services": [],
+    "stale": false,
+    "suspect": false,
+    "updated_at": "2026-12-15T08:00:00Z"
+   },
+   "n_stations": 35,
+   "region": "Portugal",
+   "suspect": [
+    {
+     "address": "Rua A",
+     "brand": "GALP",
+     "fuels": [
+      {
+       "id": 2101,
+       "price": 0.18,
+       "suspect": true
+      }
+     ],
+     "hours": null,
+     "id": 3,
+     "lat": 38.66,
+     "locality": "Almada",
+     "lon": -9.16,
+     "municipality": "Almada",
+     "name": "Posto 3",
+     "on_motorway": false,
+     "open_now": null,
+     "price": 0.18,
+     "services": [],
+     "stale": false,
+     "suspect": true,
+     "updated_at": "2026-12-15T08:00:00Z"
+    }
+   ]
+  }
+ ],
+ "regions": [
+  200,
+  [
+   {
+    "district": null,
+    "level": "national",
+    "region": "Portugal"
+   },
+   {
+    "district": null,
+    "level": "district",
+    "region": "Leiria"
+   },
+   {
+    "district": null,
+    "level": "district",
+    "region": "Lisboa"
+   },
+   {
+    "district": null,
+    "level": "district",
+    "region": "Setúbal"
+   },
+   {
+    "district": "Setúbal",
+    "level": "municipality",
+    "region": "Almada"
+   },
+   {
+    "district": "Leiria",
+    "level": "municipality",
+    "region": "Leiria"
+   },
+   {
+    "district": "Lisboa",
+    "level": "municipality",
+    "region": "Lisboa"
+   }
+  ]
+ ],
+ "route?fuel=2101&from=39.2,-9.16&to=38.2,-9.16": [
+  200,
+  {
+   "assumptions": {
+    "consumption": 6.0,
+    "fill_min": 5.0,
+    "litres": 40.0,
+    "max_detour_min": 10.0,
+    "range_km": null,
+    "time_value": 10.0
+   },
+   "attribution": "fake",
+   "best": {
+    "address": "Rua A",
+    "along_km": 33.4,
+    "brand": "GALP",
+    "detour_km": 0.0,
+    "detour_min": 0,
+    "fill_min": 5.0,
+    "fuels": [
+     {
+      "id": 2101,
+      "price": 1.7,
+      "suspect": false
+     }
+    ],
+    "hours": null,
+    "id": 4,
+    "lat": 38.9,
+    "locality": "Lisboa",
+    "lon": -9.16,
+    "may_add_toll": true,
+    "municipality": "Lisboa",
+    "name": "Posto 4",
+    "net_saving": 11.6,
+    "on_motorway": false,
+    "on_route": false,
+    "open_now": null,
+    "price": 1.7,
+    "services": [],
+    "stale": false,
+    "suspect": false,
+    "total_min": 5.0,
+    "trip_min": 61.0,
+    "updated_at": "2026-12-15T08:00:00Z"
+   },
+   "destination": {
+    "label": null,
+    "lat": 38.2,
+    "lon": -9.16
+   },
+   "distance_km": 111.2,
+   "fastest_min": 56,
+   "fuel": 2101,
+   "geometry": [
+    [
+     39.2,
+     -9.16
+    ],
+    [
+     39.19497,
+     -9.16
+    ],
+    [
+     39.18995,
+     -9.16
+    ],
+    [
+     39.18492,
+     -9.16
+    ],
+    [
+     39.1799,
+     -9.16
+    ],
+    [
+     39.17487,
+     -9.16
+    ],
+    [
+     39.16985,
+     -9.16
+    ],
+    [
+     39.16482,
+     -9.16
+    ],
+    [
+     39.1598,
+     -9.16
+    ],
+    [
+     39.15477,
+     -9.16
+    ],
+    [
+     39.14975,
+     -9.16
+    ],
+    [
+     39.14472,
+     -9.16
+    ],
+    [
+     39.1397,
+     -9.16
+    ],
+    [
+     39.13467,
+     -9.16
+    ],
+    [
+     39.12965,
+     -9.16
+    ],
+    [
+     39.12462,
+     -9.16
+    ],
+    [
+     39.1196,
+     -9.16
+    ],
+    [
+     39.11457,
+     -9.16
+    ],
+    [
+     39.10955,
+     -9.16
+    ],
+    [
+     39.10452,
+     -9.16
+    ],
+    [
+     39.0995,
+     -9.16
+    ],
+    [
+     39.09447,
+     -9.16
+    ],
+    [
+     39.08945,
+     -9.16
+    ],
+    [
+     39.08442,
+     -9.16
+    ],
+    [
+     39.0794,
+     -9.16
+    ],
+    [
+     39.07437,
+     -9.16
+    ],
+    [
+     39.06935,
+     -9.16
+    ],
+    [
+     39.06432,
+     -9.16
+    ],
+    [
+     39.0593,
+     -9.16
+    ],
+    [
+     39.05427,
+     -9.16
+    ],
+    [
+     39.04925,
+     -9.16
+    ],
+    [
+     39.04422,
+     -9.16
+    ],
+    [
+     39.0392,
+     -9.16
+    ],
+    [
+     39.03417,
+     -9.16
+    ],
+    [
+     39.02915,
+     -9.16
+    ],
+    [
+     39.02412,
+     -9.16
+    ],
+    [
+     39.0191,
+     -9.16
+    ],
+    [
+     39.01407,
+     -9.16
+    ],
+    [
+     39.00905,
+     -9.16
+    ],
+    [
+     39.00402,
+     -9.16
+    ],
+    [
+     38.99899,
+     -9.16
+    ],
+    [
+     38.99397,
+     -9.16
+    ],
+    [
+     38.98894,
+     -9.16
+    ],
+    [
+     38.98392,
+     -9.16
+    ],
+    [
+     38.97889,
+     -9.16
+    ],
+    [
+     38.97387,
+     -9.16
+    ],
+    [
+     38.96884,
+     -9.16
+    ],
+    [
+     38.96382,
+     -9.16
+    ],
+    [
+     38.95879,
+     -9.16
+    ],
+    [
+     38.95377,
+     -9.16
+    ],
+    [
+     38.94874,
+     -9.16
+    ],
+    [
+     38.94372,
+     -9.16
+    ],
+    [
+     38.93869,
+     -9.16
+    ],
+    [
+     38.93367,
+     -9.16
+    ],
+    [
+     38.92864,
+     -9.16
+    ],
+    [
+     38.92362,
+     -9.16
+    ],
+    [
+     38.91859,
+     -9.16
+    ],
+    [
+     38.91357,
+     -9.16
+    ],
+    [
+     38.90854,
+     -9.16
+    ],
+    [
+     38.90352,
+     -9.16
+    ],
+    [
+     38.89849,
+     -9.16
+    ],
+    [
+     38.89347,
+     -9.16
+    ],
+    [
+     38.88844,
+     -9.16
+    ],
+    [
+     38.88342,
+     -9.16
+    ],
+    [
+     38.87839,
+     -9.16
+    ],
+    [
+     38.87337,
+     -9.16
+    ],
+    [
+     38.86834,
+     -9.16
+    ],
+    [
+     38.86332,
+     -9.16
+    ],
+    [
+     38.85829,
+     -9.16
+    ],
+    [
+     38.85327,
+     -9.16
+    ],
+    [
+     38.84824,
+     -9.16
+    ],
+    [
+     38.84322,
+     -9.16
+    ],
+    [
+     38.83819,
+     -9.16
+    ],
+    [
+     38.83317,
+     -9.16
+    ],
+    [
+     38.82814,
+     -9.16
+    ],
+    [
+     38.82312,
+     -9.16
+    ],
+    [
+     38.81809,
+     -9.16
+    ],
+    [
+     38.81307,
+     -9.16
+    ],
+    [
+     38.80804,
+     -9.16
+    ],
+    [
+     38.80302,
+     -9.16
+    ],
+    [
+     38.79799,
+     -9.16
+    ],
+    [
+     38.79296,
+     -9.16
+    ],
+    [
+     38.78794,
+     -9.16
+    ],
+    [
+     38.78291,
+     -9.16
+    ],
+    [
+     38.77789,
+     -9.16
+    ],
+    [
+     38.77286,
+     -9.16
+    ],
+    [
+     38.76784,
+     -9.16
+    ],
+    [
+     38.76281,
+     -9.16
+    ],
+    [
+     38.75779,
+     -9.16
+    ],
+    [
+     38.75276,
+     -9.16
+    ],
+    [
+     38.74774,
+     -9.16
+    ],
+    [
+     38.74271,
+     -9.16
+    ],
+    [
+     38.73769,
+     -9.16
+    ],
+    [
+     38.73266,
+     -9.16
+    ],
+    [
+     38.72764,
+     -9.16
+    ],
+    [
+     38.72261,
+     -9.16
+    ],
+    [
+     38.71759,
+     -9.16
+    ],
+    [
+     38.71256,
+     -9.16
+    ],
+    [
+     38.70754,
+     -9.16
+    ],
+    [
+     38.70251,
+     -9.16
+    ],
+    [
+     38.69749,
+     -9.16
+    ],
+    [
+     38.69246,
+     -9.16
+    ],
+    [
+     38.68744,
+     -9.16
+    ],
+    [
+     38.68241,
+     -9.16
+    ],
+    [
+     38.67739,
+     -9.16
+    ],
+    [
+     38.67236,
+     -9.16
+    ],
+    [
+     38.66734,
+     -9.16
+    ],
+    [
+     38.66231,
+     -9.16
+    ],
+    [
+     38.65729,
+     -9.16
+    ],
+    [
+     38.65226,
+     -9.16
+    ],
+    [
+     38.64724,
+     -9.16
+    ],
+    [
+     38.64221,
+     -9.16
+    ],
+    [
+     38.63719,
+     -9.16
+    ],
+    [
+     38.63216,
+     -9.16
+    ],
+    [
+     38.62714,
+     -9.16
+    ],
+    [
+     38.62211,
+     -9.16
+    ],
+    [
+     38.61709,
+     -9.16
+    ],
+    [
+     38.61206,
+     -9.16
+    ],
+    [
+     38.60704,
+     -9.16
+    ],
+    [
+     38.60201,
+     -9.16
+    ],
+    [
+     38.59698,
+     -9.16
+    ],
+    [
+     38.59196,
+     -9.16
+    ],
+    [
+     38.58693,
+     -9.16
+    ],
+    [
+     38.58191,
+     -9.16
+    ],
+    [
+     38.57688,
+     -9.16
+    ],
+    [
+     38.57186,
+     -9.16
+    ],
+    [
+     38.56683,
+     -9.16
+    ],
+    [
+     38.56181,
+     -9.16
+    ],
+    [
+     38.55678,
+     -9.16
+    ],
+    [
+     38.55176,
+     -9.16
+    ],
+    [
+     38.54673,
+     -9.16
+    ],
+    [
+     38.54171,
+     -9.16
+    ],
+    [
+     38.53668,
+     -9.16
+    ],
+    [
+     38.53166,
+     -9.16
+    ],
+    [
+     38.52663,
+     -9.16
+    ],
+    [
+     38.52161,
+     -9.16
+    ],
+    [
+     38.51658,
+     -9.16
+    ],
+    [
+     38.51156,
+     -9.16
+    ],
+    [
+     38.50653,
+     -9.16
+    ],
+    [
+     38.50151,
+     -9.16
+    ],
+    [
+     38.49648,
+     -9.16
+    ],
+    [
+     38.49146,
+     -9.16
+    ],
+    [
+     38.48643,
+     -9.16
+    ],
+    [
+     38.48141,
+     -9.16
+    ],
+    [
+     38.47638,
+     -9.16
+    ],
+    [
+     38.47136,
+     -9.16
+    ],
+    [
+     38.46633,
+     -9.16
+    ],
+    [
+     38.46131,
+     -9.16
+    ],
+    [
+     38.45628,
+     -9.16
+    ],
+    [
+     38.45126,
+     -9.16
+    ],
+    [
+     38.44623,
+     -9.16
+    ],
+    [
+     38.44121,
+     -9.16
+    ],
+    [
+     38.43618,
+     -9.16
+    ],
+    [
+     38.43116,
+     -9.16
+    ],
+    [
+     38.42613,
+     -9.16
+    ],
+    [
+     38.42111,
+     -9.16
+    ],
+    [
+     38.41608,
+     -9.16
+    ],
+    [
+     38.41106,
+     -9.16
+    ],
+    [
+     38.40603,
+     -9.16
+    ],
+    [
+     38.40101,
+     -9.16
+    ],
+    [
+     38.39598,
+     -9.16
+    ],
+    [
+     38.39095,
+     -9.16
+    ],
+    [
+     38.38593,
+     -9.16
+    ],
+    [
+     38.3809,
+     -9.16
+    ],
+    [
+     38.37588,
+     -9.16
+    ],
+    [
+     38.37085,
+     -9.16
+    ],
+    [
+     38.36583,
+     -9.16
+    ],
+    [
+     38.3608,
+     -9.16
+    ],
+    [
+     38.35578,
+     -9.16
+    ],
+    [
+     38.35075,
+     -9.16
+    ],
+    [
+     38.34573,
+     -9.16
+    ],
+    [
+     38.3407,
+     -9.16
+    ],
+    [
+     38.33568,
+     -9.16
+    ],
+    [
+     38.33065,
+     -9.16
+    ],
+    [
+     38.32563,
+     -9.16
+    ],
+    [
+     38.3206,
+     -9.16
+    ],
+    [
+     38.31558,
+     -9.16
+    ],
+    [
+     38.31055,
+     -9.16
+    ],
+    [
+     38.30553,
+     -9.16
+    ],
+    [
+     38.3005,
+     -9.16
+    ],
+    [
+     38.29548,
+     -9.16
+    ],
+    [
+     38.29045,
+     -9.16
+    ],
+    [
+     38.28543,
+     -9.16
+    ],
+    [
+     38.2804,
+     -9.16
+    ],
+    [
+     38.27538,
+     -9.16
+    ],
+    [
+     38.27035,
+     -9.16
+    ],
+    [
+     38.26533,
+     -9.16
+    ],
+    [
+     38.2603,
+     -9.16
+    ],
+    [
+     38.25528,
+     -9.16
+    ],
+    [
+     38.25025,
+     -9.16
+    ],
+    [
+     38.24523,
+     -9.16
+    ],
+    [
+     38.2402,
+     -9.16
+    ],
+    [
+     38.23518,
+     -9.16
+    ],
+    [
+     38.23015,
+     -9.16
+    ],
+    [
+     38.22513,
+     -9.16
+    ],
+    [
+     38.2201,
+     -9.16
+    ],
+    [
+     38.21508,
+     -9.16
+    ],
+    [
+     38.21005,
+     -9.16
+    ],
+    [
+     38.20503,
+     -9.16
+    ],
+    [
+     38.2,
+     -9.16
+    ]
+   ],
+   "last_update": "2026-12-15T13:40:35Z",
+   "must_stop": false,
+   "n_beyond_detour": 0,
+   "n_candidates": 5,
+   "on_route_option": {
+    "address": "Rua A",
+    "along_km": 77.8,
+    "brand": "GALP",
+    "detour_km": 0.0,
+    "detour_min": 0,
+    "fill_min": 5.0,
+    "fuels": [
+     {
+      "id": 2101,
+      "price": 1.99,
+      "suspect": false
+     }
+    ],
+    "hours": null,
+    "id": 7,
+    "lat": 38.5,
+    "locality": "Almada",
+    "lon": -9.16,
+    "may_add_toll": false,
+    "municipality": "Almada",
+    "name": "Posto 7",
+    "net_saving": 0.0,
+    "on_motorway": true,
+    "on_route": true,
+    "open_now": null,
+    "price": 1.99,
+    "services": [],
+    "stale": false,
+    "suspect": false,
+    "total_min": 5.0,
+    "trip_min": 61.0,
+    "updated_at": "2026-12-15T08:00:00Z"
+   },
+   "origin": {
+    "label": null,
+    "lat": 39.2,
+    "lon": -9.16
+   },
+   "reference": {
+    "kind": "service_area",
+    "price": 1.99,
+    "station": "Posto 7"
+   },
+   "stations": [
+    {
+     "address": "Rua A",
+     "along_km": 33.4,
+     "brand": "GALP",
+     "detour_km": 0.0,
+     "detour_min": 0,
+     "fill_min": 5.0,
+     "fuels": [
+      {
+       "id": 2101,
+       "price": 1.7,
+       "suspect": false
+      }
+     ],
+     "hours": null,
+     "id": 4,
+     "lat": 38.9,
+     "locality": "Lisboa",
+     "lon": -9.16,
+     "may_add_toll": true,
+     "municipality": "Lisboa",
+     "name": "Posto 4",
+     "net_saving": 11.6,
+     "on_motorway": false,
+     "on_route": false,
+     "open_now": null,
+     "price": 1.7,
+     "services": [],
+     "stale": false,
+     "suspect": false,
+     "total_min": 5.0,
+     "trip_min": 61.0,
+     "updated_at": "2026-12-15T08:00:00Z"
+    },
+    {
+     "address": "Rua A",
+     "along_km": 55.6,
+     "brand": "GALP",
+     "detour_km": 0.0,
+     "detour_min": 0,
+     "fill_min": 5.0,
+     "fuels": [
+      {
+       "id": 2101,
+       "price": 1.8,
+       "suspect": false
+      },
+      {
+       "id": 2105,
+       "price": 1.79,
+       "suspect": false
+      }
+     ],
+     "hours": null,
+     "id": 2,
+     "lat": 38.7,
+     "locality": "Almada",
+     "lon": -9.16,
+     "may_add_toll": true,
+     "municipality": "Almada",
+     "name": "Posto 2",
+     "net_saving": 7.6,
+     "on_motorway": false,
+     "on_route": false,
+     "open_now": null,
+     "price": 1.8,
+     "services": [],
+     "stale": false,
+     "suspect": false,
+     "total_min": 5.0,
+     "trip_min": 61.0,
+     "updated_at": "2026-12-15T08:00:00Z"
+    },
+    {
+     "address": "Rua A",
+     "along_km": 57.8,
+     "brand": "PRIO",
+     "detour_km": 0.0,
+     "detour_min": 0,
+     "fill_min": 5.0,
+     "fuels": [
+      {
+       "id": 2101,
+       "price": 1.85,
+       "suspect": false
+      }
+     ],
+     "hours": null,
+     "id": 5,
+     "lat": 38.68,
+     "locality": "Almada",
+     "lon": -9.16,
+     "may_add_toll": true,
+     "municipality": "Almada",
+     "name": "Posto 5",
+     "net_saving": 5.6,
+     "on_motorway": false,
+     "on_route": false,
+     "open_now": null,
+     "price": 1.85,
+     "services": [],
+     "stale": true,
+     "suspect": false,
+     "total_min": 5.0,
+     "trip_min": 61.0,
+     "updated_at": "2026-12-01T08:00:00Z"
+    },
+    {
+     "address": "Rua A",
+     "along_km": 57.8,
+     "brand": "BP",
+     "detour_km": 0.0,
+     "detour_min": 0,
+     "fill_min": 5.0,
+     "fuels": [
+      {
+       "id": 2101,
+       "price": 1.9,
+       "suspect": false
+      }
+     ],
+     "hours": null,
+     "id": 1,
+     "lat": 38.68,
+     "locality": "Almada",
+     "lon": -9.16,
+     "may_add_toll": true,
+     "municipality": "Almada",
+     "name": "Posto 1",
+     "net_saving": 3.6,
+     "on_motorway": false,
+     "on_route": false,
+     "open_now": null,
+     "price": 1.9,
+     "services": [],
+     "stale": false,
+     "suspect": false,
+     "total_min": 5.0,
+     "trip_min": 61.0,
+     "updated_at": "2026-12-15T08:00:00Z"
+    },
+    {
+     "address": "Rua A",
+     "along_km": 77.8,
+     "brand": "GALP",
+     "detour_km": 0.0,
+     "detour_min": 0,
+     "fill_min": 5.0,
+     "fuels": [
+      {
+       "id": 2101,
+       "price": 1.99,
+       "suspect": false
+      }
+     ],
+     "hours": null,
+     "id": 7,
+     "lat": 38.5,
+     "locality": "Almada",
+     "lon": -9.16,
+     "may_add_toll": false,
+     "municipality": "Almada",
+     "name": "Posto 7",
+     "net_saving": 0.0,
+     "on_motorway": true,
+     "on_route": true,
+     "open_now": null,
+     "price": 1.99,
+     "services": [],
+     "stale": false,
+     "suspect": false,
+     "total_min": 5.0,
+     "trip_min": 61.0,
+     "updated_at": "2026-12-15T08:00:00Z"
+    }
+   ]
+  }
+ ],
+ "station/1?fuel=2101": [
+  200,
+  {
+   "address": "Rua A",
+   "brand": "BP",
+   "fuels": [
+    {
+     "id": 2101,
+     "price": 1.9,
+     "suspect": false
+    }
+   ],
+   "hours": null,
+   "id": 1,
+   "lat": 38.68,
+   "locality": "Almada",
+   "lon": -9.16,
+   "municipality": "Almada",
+   "name": "Posto 1",
+   "on_motorway": false,
+   "open_now": null,
+   "price": 1.9,
+   "services": [],
+   "stale": false,
+   "suspect": false,
+   "updated_at": "2026-12-15T08:00:00Z"
+  }
+ ]
+}

@@ -35,8 +35,14 @@ jobs:
       - name: Collect prices
         run: python pipeline/collector.py
 
-      - name: Build the last days
-        run: python pipeline/daily.py --days 3
+      - name: Build the last days and weeks
+        run: |
+          python pipeline/daily.py --days 3 --today
+          python pipeline/weekly.py
+
+      - name: Copy DGEG's national average
+        continue-on-error: true
+        run: python pipeline/dgeg_average.py
 
       # Only stations not refreshed for a week; 150 takes about 3 minutes.
       - name: Refresh some opening hours

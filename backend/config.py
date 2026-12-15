@@ -20,6 +20,9 @@ ON_VERCEL = bool(os.environ.get("VERCEL"))
 DATA_URL = os.environ.get("ATESTAR_DATA_URL") or (
     "https://raw.githubusercontent.com/carlossilva1995pt-lang/atestar/data/current.db.gz"
     if ON_VERCEL else "")
+# The trends screen's data, published next to it.
+HISTORY_URL = os.environ.get("ATESTAR_HISTORY_URL") or (
+    DATA_URL.replace("current.db.gz", "history.db.gz") if "current.db.gz" in DATA_URL else "")
 DB_PATH = os.environ.get("ATESTAR_DB") or str(ROOT / "atestar.db")
 # On Vercel only /tmp can be written, and it is lost when the instance stops.
 CACHE_DB_PATH = os.environ.get("ATESTAR_CACHE_DB") or (

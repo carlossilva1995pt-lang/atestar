@@ -44,6 +44,8 @@ ATESTAR_LIVE=1 .venv/bin/python -m pytest backend/tests/test_live_trips.py
 | `publish.py` | Hourly: packs the database for storage and for the site |
 | `collector.py` | Hourly: fetches all fuels from DGEG, updates stations, logs price changes |
 | `daily.py` | Hourly, for the last 3 days: builds daily averages per station, brand and region |
+| `weekly.py` | Hourly: weekly averages for the trends screen, from the daily tables |
+| `dgeg_average.py` | Daily: copies DGEG's own national average, since 2015 |
 | `enrich.py` | Hourly, a few stations at a time: opening hours, services, payment methods |
 | `common.py`, `schema.sql` | Shared helpers and the database schema (created automatically) |
 
@@ -68,14 +70,28 @@ If a database already exists, copy it to the new machine instead.
 `.github/workflows/collect.yml` runs every hour on GitHub:
 
 1. takes the database from the `data` branch;
-2. runs `collector.py`, `daily.py --days 3` and `enrich.py --limit 150`;
+2. runs `collector.py`, `daily.py --days 3 --today`, `weekly.py`, `dgeg_average.py` and `enrich.py --limit 150`;
 3. puts it back with `publish.py`, which refuses if the price log got shorter.
 
+- **An outside timer starts the job.** GitHub's own schedule proved unreliable, so a free cron service calls the workflow every hour (setup below).
 - **GitHub may start late or skip an hour.** DGEG's own times keep most changes accurate. The collector skips a run if the previous one started under 50 minutes ago.
-- **Storage:** the full price log is kept for ever. The daily tables grow about 3.5 MB a day, so only the last 7 days are kept online. Rebuild any period from the log with `daily.py --start A --end B`.
+- **Storage:** the full price log is kept for ever. The daily tables grow about 3.5 MB a day, so only the last 14 days are kept online. Weekly averages are kept for ever, daily regional averages for 100 days. Rebuild any period from the log with `daily.py --start A --end B`.
 - **Backups:** one copy a week, in the `backups` release.
 - **To work on the live data:** `git fetch origin data && git show origin/data:atestar.db.gz | gunzip > atestar.db`
 - **Do not run the collector locally for the history.** GitHub's copy is the real one.
+
+### The hourly timer
+
+Any cron service that can send a POST request works, e.g. cron-job.org:
+
+1. On GitHub, create a fine-grained token limited to this repository, with **Actions: Read and write** and nothing else.
+2. Create an hourly job, at minute 7:
+   - URL: `https://api.github.com/repos/carlossilva1995pt-lang/atestar/actions/workflows/collect.yml/dispatches`
+   - Method `POST`, body `{"ref":"main"}`
+   - Headers: `Accept: application/vnd.github+json`, `Content-Type: application/json`, `Authorization: Bearer <token>`
+3. A test run should answer 204, and a run appears under Actions.
+
+The token expires: renew it before the date GitHub shows. It can only start workflows, and never goes in the repository.
 
 ### Checking for gaps
 
@@ -89,7 +105,7 @@ FROM collector_runs ORDER BY run_id DESC LIMIT 24;
 ## Portal decisions
 
 - **No live DGEG calls.** The API keeps the current prices in memory and reloads them after each collector run.
-- **Suspect prices:** over 25% from the national median (fuels sold at 30+ stations). Shown unaltered with a warning, left out of averages, answers and routes. The nightly tables still include them.
+- **Suspect prices:** over 25% from the national median (fuels sold at 30+ stations). Shown unaltered with a warning, left out of averages, answers and routes. The regional averages (daily and weekly) leave them out too; `daily_station_price` keeps them.
 - **Near me:** the answer skips stations known to be closed; the list does not.
 - **Detours:** never over 10 minutes (`MAX_DETOUR_MIN`); the slider only lowers it. Stops are ranked by net saving minus detour time at 10 €/hour (adjustable), and every stop within the limit is returned, best first; the page lists them by stretch of the trip. The saving shown is always the money alone.
 - **Every station is measured:** all stations near the route (709 for Lisboa to Porto), not a shortlist, which used to leave only those near the two cities. Up to 55 stations take one square matrix call. Above that, two thin ones (origin to all, all to destination) do it.
@@ -100,7 +116,7 @@ FROM collector_runs ORDER BY run_id DESC LIMIT 24;
 
 ## The site on Vercel
 
-Vercel runs `app.py` and deploys on every push to `main`. The site downloads `current.db.gz` from the `data` branch and checks for a new one every 5 minutes, so new prices need no deploy.
+Vercel runs `app.py` and deploys on every push to `main`. The site downloads `current.db.gz` from the `data` branch and checks for a new one every 5 minutes, so new prices need no deploy. `history.db.gz` is only downloaded when someone opens a trend.
 
 - The only setting is `ORS_API_KEY`, under Settings > Environment Variables.
 - Caches and visitor limits live in each instance's memory, so they are looser than on a single server.
@@ -119,6 +135,7 @@ Vercel runs `app.py` and deploys on every push to `main`. The site downloads `cu
 - **`current_prices`** is what the portal reads for "now". `dgeg_updated_at` is the time to show to users: it also moves when a station re-confirms the same price. `valid_from` is when the price last changed.
 - **Times are UTC; days are Europe/Lisbon days**, including the 23-hour and 25-hour ones.
 - **Daily price** = average weighted by how long each price was in force. In `daily_brand_region`, mean, median, min and max are all taken over the stations' daily prices.
+- **Weekly average** (`trend_weekly`) = mean of the week's daily averages, Monday to Sunday in Lisbon. `low` and `high` are posted prices. A week is not rebuilt once some of its days have been trimmed; run `daily.py` for those days first.
 - **Discontinued fuels** are only marked when the fetch is complete, i.e. it contains as many stations as DGEG reports in `Quantidade`. If 20 or more stations, and over 20% of a fuel's total, vanish at once, nothing is marked and the run is logged as `partial`. If that turns out to be genuine, the old prices need clearing by hand.
 - **Days before the first run are not built.** For those we only know prices that survived until the first run, which would bias the averages.
 
@@ -149,7 +166,7 @@ The API is undocumented. Field names live in one place: `FIELDS` in `collector.p
 - A few prices are obvious typos at the source. They are stored unaltered; the portal should flag them.
 - Motorway stations have the type `Auto-estrada`, but a few are mislabelled (e.g. BP A1 Mealhada).
 
-- **DGEG does publish national history:** `PMD?idsTiposComb=2101&dataIni=2015-04-01&dataFim=...&qtdPorPagina=...&pagina=1&orderDesc=1` returns one row per day since 2015 (average with and without discounts, min, max). It is national only, weighted by litres sold, so it will not equal our averages. Not used yet.
+- **DGEG does publish national history:** `PMD?idsTiposComb=2101&dataIni=2015-04-01&dataFim=...&qtdPorPagina=...&pagina=1&orderDesc=1` returns one row per day since 2015 (average with and without discounts, min, max). It is national only and weighted by litres sold, so it does not equal our averages. `dgeg_average.py` copies it, and the trends screen shows the average before discounts as a separate choice.
 - `ListarTopPostos?idsTiposComb=2101&qtdPorPagina=5` returns the cheapest stations, handy for spot checks.
 
 Price source: DGEG (precoscombustiveis.dgeg.gov.pt). Always show "Fonte: DGEG" and DGEG's update time, and never alter prices.

@@ -2,6 +2,7 @@
 import { api, directions, euros, fullName, h, icon, store, when } from "./util.js";
 
 import { logo, pinBrand } from "./brands.js";
+import { stationTrend } from "./station-trend.js";
 
 export const context = { fuels: [], meta: null };
 export const fuelById = (id) => context.fuels.find((f) => f.id === Number(id));
@@ -194,14 +195,14 @@ export const named = (s) => h("span", { class: "named" }, logo(s.brand), h("span
 /** What follows a station's name, in lists and bubbles. */
 export const stationMore = (s, fuel, { tags = [], body, link, action } = {}) => [
   h("div", { class: "tags" }, tags, stationTags(s)), body,
-  h("div", { class: "card-foot" }, stationDetails(s, fuel), action, s.lat != null && goThere(s, link))];
+  h("div", { class: "card-foot" }, stationDetails(s, fuel), action, s.lat != null && goThere(s, link)), stationTrend(s, fuel)];
 
 /** The contents of a station's bubble on the map: the text scrolls, the directions button stays. */
 export function stationInfo(s, fuel, { tags = [], body, link } = {}) {
   const text = h("div", { class: "bubble-text", onscroll: cue }, priceTag(s, fuel), h("h3", {}, named(s)),
     h("p", { class: "meta" }, [s.locality || s.municipality, s.open_now && "aberto agora"].filter(Boolean).join(", ")),
     h("p", { class: "meta" }, `Fonte: DGEG. Atualizado ${when(s.updated_at)}.`), body,
-    h("div", { class: "tags" }, s.on_motorway && h("span", { class: "tag" }, "Autoestrada"), tags, stationTags(s)), stationDetails(s, fuel));
+    h("div", { class: "tags" }, s.on_motorway && h("span", { class: "tag" }, "Autoestrada"), tags, stationTags(s)), stationDetails(s, fuel), stationTrend(s, fuel));
   const below = h("button", { type: "button", class: "below", hidden: true, onclick: () => text.scrollBy({ top: text.clientHeight * .8, behavior: "smooth" }) }, "Ver mais", icon("next"));
   /** "Ver mais" shows only while there is something further down. */
   function cue() { below.hidden = text.scrollHeight - text.clientHeight - text.scrollTop < 8; }
