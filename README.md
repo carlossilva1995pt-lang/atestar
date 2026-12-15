@@ -1,0 +1,151 @@
+# Atestar
+
+A free, public site that answers "where is fuel cheapest for me right now?" in mainland Portugal, using DGEG's open price data.
+
+Prices are collected every hour by GitHub Actions, and the site runs on Vercel. No server.
+
+| Folder | What it holds |
+|---|---|
+| `pipeline/` | Collects DGEG prices and builds the history |
+| `backend/` | FastAPI: reads the database, plans routes, serves the site |
+| `frontend/` | The site: plain HTML, CSS and JavaScript, no build step |
+| `.github/workflows/` | The hourly collection and the tests |
+
+## Run the site
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+cp .env.example .env
+.venv/bin/python -m uvicorn backend.app:app --port 8010 --no-access-log
+```
+
+Open http://localhost:8010. Without a key in `.env`, everything works except the route screen. API documentation: `/api/docs`.
+
+## Tests
+
+The two suites run separately:
+
+```bash
+.venv/bin/python -m pytest pipeline/tests
+.venv/bin/python -m pytest backend/tests
+```
+
+The four real test trips use 8 openrouteservice calls, so they only run on request:
+
+```bash
+ATESTAR_LIVE=1 .venv/bin/python -m pytest backend/tests/test_live_trips.py
+```
+
+## Data pipeline (`pipeline/`)
+
+| File | Job |
+|---|---|
+| `publish.py` | Hourly: packs the database for storage and for the site |
+| `collector.py` | Hourly: fetches all fuels from DGEG, updates stations, logs price changes |
+| `daily.py` | Hourly, for the last 3 days: builds daily averages per station, brand and region |
+| `enrich.py` | Hourly, a few stations at a time: opening hours, services, payment methods |
+| `common.py`, `schema.sql` | Shared helpers and the database schema (created automatically) |
+
+It needs Python 3.9+ and nothing else.
+
+Data goes to `atestar.db` in this folder; every script takes `--db` to change that.
+
+### Starting a new database
+
+`samples/full_20261215T1340Z/` holds the first full snapshot. DGEG keeps no history, so load it before the first live run:
+
+```bash
+python3 pipeline/collector.py --from-file samples/full_20261215T1340Z --seen-at 2026-12-15T13:40:35Z
+python3 pipeline/collector.py
+python3 pipeline/daily.py --date "$(date +%F)"   # today so far
+```
+
+If a database already exists, copy it to the new machine instead.
+
+### How it runs online
+
+`.github/workflows/collect.yml` runs every hour on GitHub:
+
+1. takes the database from the `data` branch;
+2. runs `collector.py`, `daily.py --days 3` and `enrich.py --limit 150`;
+3. puts it back with `publish.py`, which refuses if the price log got shorter.
+
+- **GitHub may start late or skip an hour.** DGEG's own times keep most changes accurate. The collector skips a run if the previous one started under 50 minutes ago.
+- **Storage:** the full price log is kept for ever. The daily tables grow about 3.5 MB a day, so only the last 7 days are kept online. Rebuild any period from the log with `daily.py --start A --end B`.
+- **Backups:** one copy a week, in the `backups` release.
+- **To work on the live data:** `git fetch origin data && git show origin/data:atestar.db.gz | gunzip > atestar.db`
+- **Do not run the collector locally for the history.** GitHub's copy is the real one.
+
+### Checking for gaps
+
+```sql
+SELECT run_id, started_at, status, rows_fetched, changes_logged, discontinued, message
+FROM collector_runs ORDER BY run_id DESC LIMIT 24;
+```
+
+`partial` means at least one fuel was incomplete; `message` says which.
+
+## Portal decisions
+
+- **No live DGEG calls.** The API keeps the current prices in memory and reloads them after each collector run.
+- **Suspect prices:** over 25% from the national median (fuels sold at 30+ stations). Shown unaltered with a warning, left out of averages, answers and routes. The nightly tables still include them.
+- **Near me:** the answer skips stations known to be closed; the list does not.
+- **Detours:** never over 10 minutes (`MAX_DETOUR_MIN`); the slider only lowers it. Stops are ranked by net saving minus detour time at 10 €/hour (adjustable), and stops that are both slower and dearer than another are hidden. The saving shown is always the money alone.
+- **Shortlist:** 40 stations chosen by price and distance to the road, instead of the 20 cheapest, which were mostly beyond the limit. It is still one matrix call.
+- **Routes** (`planner.py`): one directions call and one matrix call, cached for 3 hours. A service area counts as "on the route" (no detour) when DGEG's `Sentido` matches our direction of travel, or when the measured detour is at most 2 min and 1.5 km. Service areas on the other carriageway are left out when `Sentido` says so.
+- **Routing provider:** everything goes through `RoutingProvider` in `routing.py`. To use OSRM later, write one class with `route` and `matrix`.
+- **Addresses:** Nominatim, one request a second, cached in `cache.db`, only when the visitor submits.
+- **Privacy:** access logs are off, because query strings contain locations.
+- **Limits per visitor:** 20 route and 20 address searches a minute.
+
+## The site on Vercel
+
+Vercel runs `app.py` and deploys on every push to `main`. The site downloads `current.db.gz` from the `data` branch and checks for a new one every 5 minutes, so new prices need no deploy.
+
+- The only setting is `ORS_API_KEY`, under Settings > Environment Variables.
+- Caches and visitor limits live in each instance's memory, so they are looser than on a single server.
+- `/api/health` fails when no prices have arrived for 3 hours. Point a free uptime monitor at it.
+- The free plan is meant for personal, non-commercial sites.
+- The map uses OpenStreetMap's own tiles, meant for light use. To switch, change `frontend/js/parts.js` and the `CSP` in `backend/app.py`.
+
+## How the data works
+
+- **`price_changes` is the source of truth.** A row is added only when a price changes. A `NULL` price means the station stopped selling that fuel.
+- **`current_prices`** is what the portal reads for "now". `dgeg_updated_at` is the time to show to users: it also moves when a station re-confirms the same price. `valid_from` is when the price last changed.
+- **Times are UTC; days are Europe/Lisbon days**, including the 23-hour and 25-hour ones.
+- **Daily price** = average weighted by how long each price was in force. In `daily_brand_region`, mean, median, min and max are all taken over the stations' daily prices.
+- **Discontinued fuels** are only marked when the fetch is complete, i.e. it contains as many stations as DGEG reports in `Quantidade`. If 20 or more stations, and over 20% of a fuel's total, vanish at once, nothing is marked and the run is logged as `partial`. If that turns out to be genuine, the old prices need clearing by hand.
+- **Days before the first run are not built.** For those we only know prices that survived until the first run, which would bias the averages.
+
+### Example queries
+
+```sql
+-- Cheapest plain diesel in Almada now
+SELECT s.name, s.brand, c.price, c.dgeg_updated_at
+FROM current_prices c JOIN stations s USING (station_id)
+WHERE c.fuel = 2101 AND s.municipality = 'Almada'
+ORDER BY c.price LIMIT 10;
+
+-- Brands in a district on one day, most expensive first
+SELECT brand, avg_price, n_stations FROM daily_brand_region
+WHERE date = '2026-12-15' AND level = 'district' AND region = 'Setúbal'
+  AND fuel = 2101 AND brand <> 'ALL'
+ORDER BY avg_price DESC;
+```
+
+## About the DGEG feed (checked 2026-12-15)
+
+The API is undocumented. Field names live in one place: `FIELDS` in `collector.py`.
+
+- Main fuels: 2101 gasóleo simples, 2105 gasóleo especial, 3201 gasolina simples 95, 3205 gasolina especial 95, 3400 gasolina 98, 3405 gasolina especial 98, 1120 GPL Auto. The rest are in the `fuels` table.
+- Prices look like `1,699 €`; times like `2026-12-14 15:40`, with no time zone.
+- **To verify in summer time:** we assume those times are Lisbon local time. In winter Lisbon equals UTC, so this could not be confirmed. After 28 March 2027, compare a fresh update with the clock.
+- 207 stations sell "gasóleo especial" but not "simples".
+- A few prices are obvious typos at the source. They are stored unaltered; the portal should flag them.
+- Motorway stations have the type `Auto-estrada`, but a few are mislabelled (e.g. BP A1 Mealhada).
+
+- **DGEG does publish national history:** `PMD?idsTiposComb=2101&dataIni=2015-04-01&dataFim=...&qtdPorPagina=...&pagina=1&orderDesc=1` returns one row per day since 2015 (average with and without discounts, min, max). It is national only, weighted by litres sold, so it will not equal our averages. Not used yet.
+- `ListarTopPostos?idsTiposComb=2101&qtdPorPagina=5` returns the cheapest stations, handy for spot checks.
+
+Price source: DGEG (precoscombustiveis.dgeg.gov.pt). Always show "Fonte: DGEG" and DGEG's update time, and never alter prices.

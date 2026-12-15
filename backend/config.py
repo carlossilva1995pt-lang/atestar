@@ -1,0 +1,30 @@
+"""Settings from the environment, with .env as a fallback."""
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def load_env(path=ROOT / ".env"):
+    if not path.exists():
+        return
+    for line in path.read_text("utf-8").splitlines():
+        key, sep, value = line.strip().partition("=")
+        if sep and not key.startswith("#"):
+            os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
+
+
+load_env()
+ON_VERCEL = bool(os.environ.get("VERCEL"))
+# Where the hourly job publishes prices. Used on Vercel; set it to try that locally.
+DATA_URL = os.environ.get("ATESTAR_DATA_URL") or (
+    "https://raw.githubusercontent.com/carlossilva1995pt-lang/atestar/data/current.db.gz"
+    if ON_VERCEL else "")
+DB_PATH = os.environ.get("ATESTAR_DB") or str(ROOT / "atestar.db")
+# On Vercel only /tmp can be written, and it is lost when the instance stops.
+CACHE_DB_PATH = os.environ.get("ATESTAR_CACHE_DB") or (
+    "/tmp/cache.db" if ON_VERCEL else str(ROOT / "cache.db"))
+ORS_API_KEY = os.environ.get("ORS_API_KEY") or ""
+ORS_BASE_URL = os.environ.get("ORS_BASE_URL") or "https://api.heigit.org/openrouteservice"
+USER_AGENT = os.environ.get("ATESTAR_USER_AGENT") or \
+    "Atestar/0.1 (public fuel-price tool; +https://github.com/carlossilva1995pt-lang/atestar)"

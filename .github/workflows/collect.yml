@@ -1,0 +1,67 @@
+name: Collect prices
+
+# Hourly. The database lives on the `data` branch, which always holds a single
+# commit: the price log is inside the database, so git history is not needed.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+concurrency: collect
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Fails if the branch is missing, rather than starting an empty history.
+      - name: Get the database
+        run: |
+          git fetch --depth 1 origin data
+          git show FETCH_HEAD:atestar.db.gz | gunzip > atestar.db
+          cp atestar.db previous.db
+
+      - name: Collect prices
+        run: python pipeline/collector.py
+
+      - name: Build the last days
+        run: python pipeline/daily.py --days 3
+
+      # Only stations not refreshed for a week; 150 takes about 3 minutes.
+      - name: Refresh some opening hours
+        continue-on-error: true
+        run: python pipeline/enrich.py --limit 150
+
+      - name: Save the database
+        run: |
+          python pipeline/publish.py --out out --previous previous.db
+          cd out
+          echo "Price database for Atestar, replaced every hour. Source: DGEG." > README.md
+          git init -q -b data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -qm "Prices at $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
+
+      # One copy per week, in case the branch is ever damaged.
+      - name: Weekly backup
+        run: |
+          gh release view backups > /dev/null 2>&1 || gh release create backups --title "Database backups" --notes "One copy of the price database per week."
+          cp out/atestar.db.gz "atestar-$(date -u +%G-W%V).db.gz"
+          gh release upload backups atestar-*.db.gz --clobber
+
+      # GitHub turns schedules off after 60 quiet days; this resets the clock.
+      - name: Keep the schedule on
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/collect.yml/enable"

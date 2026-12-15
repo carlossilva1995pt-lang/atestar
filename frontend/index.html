@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atestar: combustível mais barato perto de si</title>
+<meta name="description" content="Compare preços de combustível em Portugal continental: perto de si, no seu trajeto e por região. Dados oficiais da DGEG, sem registo.">
+<meta name="theme-color" content="#0a4a94">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+<header class="top">
+  <a class="logo" href="#/perto">Atestar</a>
+  <nav aria-label="Principal">
+    <a href="#/perto">Perto de mim</a>
+    <a href="#/trajeto">Trajeto</a>
+    <a href="#/regiao">Por região</a>
+  </nav>
+</header>
+<p id="delayed" class="notice warn" role="status" hidden></p>
+<main id="main" tabindex="-1"><noscript><p class="notice">O Atestar precisa de JavaScript para mostrar os preços.</p></noscript></main>
+<footer>
+  <p>Fonte: <a href="https://precoscombustiveis.dgeg.gov.pt/" rel="noopener">DGEG</a>. <span id="updated"></span></p>
+  <p><a href="#/como-funciona">Como funciona</a></p>
+</footer>
+
+<template id="about">
+<article class="prose">
+  <h1>Como funciona</h1>
+  <p class="lead">O Atestar mostra onde o combustível está mais barato em Portugal continental, com os preços oficiais que os postos comunicam à DGEG. É gratuito e não precisa de registo.</p>
+
+  <h2>De onde vêm os preços</h2>
+  <p>Os postos são obrigados a comunicar os seus preços à Direção-Geral de Energia e Geologia (DGEG). Recolhemos todos os preços do país uma vez por hora e guardamos cada alteração. Não mudamos nem arredondamos nenhum preço, e mostramos sempre a data em que o posto o comunicou.</p>
+  <p>O preço na bomba pode ser diferente: um posto pode atrasar-se a comunicar, e os descontos de cartões e talões não estão incluídos.</p>
+
+  <h2>Avisos que pode encontrar</h2>
+  <ul>
+    <li><strong>Preço antigo:</strong> o posto não atualiza nem confirma o preço há mais de 7 dias.</li>
+    <li><strong>Preço suspeito:</strong> está mais de 25% acima ou abaixo da mediana nacional, o que costuma ser um erro de quem o introduziu. Mostramos o valor tal como foi comunicado, mas não o usamos nas médias nem como resposta.</li>
+    <li><strong>Fechado agora:</strong> de acordo com o horário comunicado à DGEG. Os feriados podem ser diferentes.</li>
+  </ul>
+
+  <h2>Perto de mim</h2>
+  <p>Medimos a distância em linha reta entre si e cada posto. Por estrada, o caminho é sempre um pouco maior. A lista vem ordenada por preço e, em caso de empate, por distância.</p>
+
+  <h2>Trajeto</h2>
+  <ol>
+    <li>Calculamos o caminho mais rápido entre a origem e o destino.</li>
+    <li>Procuramos postos até 10 km das autoestradas e até 3 km das outras estradas do percurso.</li>
+    <li>Para os 40 mais prometedores (baratos e perto da estrada), e para as áreas de serviço do seu lado da autoestrada, calculamos o tempo real: origem → posto → destino, menos o caminho direto. Essa diferença é o <strong>desvio</strong>.</li>
+    <li>Ao desvio somamos o tempo a abastecer (5 minutos, se não o alterar).</li>
+    <li>Nunca sugerimos um desvio superior a 10 minutos. Pode baixar esse limite.</li>
+    <li>A <strong>poupança</strong> é a diferença de preço vezes os litros, menos o combustível gasto no desvio.</li>
+    <li>Para ordenar, descontamos à poupança o valor do tempo de desvio: 10 € por hora, se não o alterar. Não mostramos postos que demoram mais e poupam menos do que outro da lista.</li>
+  </ol>
+  <p>Comparamos com a área de serviço mais barata do percurso. Se não houver nenhuma, comparamos com a média dos postos próximos do trajeto.</p>
+  <p class="example">Exemplo: 40 litros a menos 0,10 € por litro são 4,00 €. Um desvio de 5 km gasta cerca de 0,48 € de combustível, por isso poupa 3,52 €. Com 6 minutos de desvio e 5 a abastecer, a paragem demora 11 minutos.</p>
+  <p>Os tempos não têm em conta o trânsito. Quando sair da autoestrada pode aumentar a portagem, avisamos, mas não calculamos o valor.</p>
+
+  <h2>Preços por região</h2>
+  <p>A média de uma região é a média simples dos preços atuais dos seus postos, e cada posto conta o mesmo. A DGEG publica outra média, ponderada pelos litros vendidos, por isso os valores não coincidem.</p>
+  <p>Para o histórico, calculamos também o preço médio de cada dia, ponderado pelo tempo: se um posto vendeu a 1,60 € até ao meio-dia e a 1,50 € depois, o preço do dia é 1,55 €.</p>
+
+  <h2>O que ainda não fazemos</h2>
+  <ul>
+    <li>Não sabemos se um posto tem fila: não existem dados públicos sobre isso.</li>
+    <li>Não incluímos a Madeira nem os Açores, que não constam destes dados.</li>
+    <li>Não calculamos portagens nem mostramos carregamento elétrico.</li>
+  </ul>
+
+  <h2>Privacidade</h2>
+  <p>Não há contas, anúncios nem cookies. A última pesquisa fica guardada apenas no seu navegador. A sua localização serve para responder ao pedido e não é guardada nos nossos registos. As moradas que escreve são enviadas ao Nominatim (OpenStreetMap) para obter as coordenadas, e ficam guardadas sem qualquer ligação a si para não repetirmos o pedido. Os pontos de partida e chegada de um trajeto são enviados ao openrouteservice, e os mapas são carregados do OpenStreetMap.</p>
+  <p><button type="button" class="secondary" id="forget">Apagar a última pesquisa</button></p>
+
+  <h2>Créditos</h2>
+  <p>Preços: DGEG. Mapas e moradas: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>. Trajetos: © <a href="https://openrouteservice.org" rel="noopener">openrouteservice.org</a>, HeiGIT. O Atestar é um projeto independente, sem ligação à DGEG.</p>
+</article>
+</template>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# The portal. The pipeline (pipeline/) needs only the standard library.
+fastapi>=0.115
+uvicorn>=0.30
+numpy>=2.0

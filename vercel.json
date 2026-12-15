@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["cdg1"],
+  "git": { "deploymentEnabled": { "data": false } },
+  "functions": { "app.py": { "excludeFiles": "{samples,pipeline,backend/tests}/**", "maxDuration": 60 } }
+}
