@@ -1,5 +1,5 @@
-import { api, distance, duration, euros, fullName, h, number, store, when } from "./util.js";
-import { answer, context, drawMap, errorBox, fuelField, fuelName, placeField, previewMap, readPlace, reveal, startFuel, stationCard, unit, writePlace } from "./parts.js";
+import { api, distance, duration, euros, h, number, store, when } from "./util.js";
+import { answer, context, drawMap, errorBox, fuelField, fuelName, named, placeField, previewMap, readPlace, reveal, startFuel, stationCard, unit, writePlace } from "./parts.js";
 
 const MAX_DETOUR = 10;
 const OPTIONS = {
@@ -104,7 +104,7 @@ export function route(root, params, setParams) {
         h("p", {}, data.must_stop ? "Abasteça antes de partir." : `Viagem de ${duration(data.fastest_min)}, ${number(data.distance_km)} km.`)));
     } else {
       const saves = best.net_saving >= .05;
-      results.append(answer(saves || !best.on_route ? "Melhor paragem" : "Nenhum desvio compensa. Pare em", fullName(best),
+      results.append(answer(saves || !best.on_route ? "Melhor paragem" : "Nenhum desvio compensa. Pare em", named(best),
         [[`${euros(best.price)}/${unit(data.fuel)}`, `Atualizado ${when(best.updated_at)}`], [`+${minutes(best.total_min)} min`, `${best.detour_min} de desvio + ${minutes(best.fill_min)} a abastecer`], saves && [`~${euros(best.net_saving, 2)}`, "Poupança"]],
         h("p", {}, `Viagem de ${duration(data.fastest_min)}. Com esta paragem, ${duration(best.trip_min)}.`, saves && ` Poupança ${versus}.`),
         h("a", { class: "primary", href: mapsLink(a, b, best), target: "_blank", rel: "noopener" }, "Abrir trajeto com paragem")));

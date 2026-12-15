@@ -1,4 +1,5 @@
-import { api, euros, fold, fullName, h, plural, store, when } from "./util.js";
+import { logo } from "./brands.js";
+import { api, euros, fold, h, plural, store, when } from "./util.js";
 import { answer, errorBox, fuelField, fuelName, listbox, startFuel, stationCard, theFuel, unit } from "./parts.js";
 
 const KIND = { national: "país", district: "distrito", municipality: "concelho" };
@@ -65,7 +66,7 @@ export async function region(root, params, setParams) {
       h("table", {}, h("caption", {}, "Marcas, da mais cara para a mais barata"),
         h("thead", {}, h("tr", {}, ["Marca", "Média", "Posto mais barato", "Posto mais caro"].map((t, i) => h("th", { scope: "col", class: i === 1 && "num" }, t)))),
         h("tbody", {}, data.brands.map((b) => h("tr", {},
-          h("th", { scope: "row" }, b.brand, h("small", {}, b.n_stations === 1 ? "1 posto, amostra pequena" : `${b.n_stations} postos`)),
+          h("th", { scope: "row" }, h("span", { class: "named" }, logo(b.brand), h("span", {}, b.brand, h("small", {}, b.n_stations === 1 ? "1 posto, amostra pequena" : `${b.n_stations} postos`)))),
           h("td", { class: "num avg" }, euros(b.average)),
           b.n_stations === 1 ? h("td", { colSpan: 2 }, h("span", { class: "name" }, b.cheapest.name)) : [cell(b.cheapest, "Mais barato"), cell(b.most_expensive, "Mais caro")])))),
       suspect,

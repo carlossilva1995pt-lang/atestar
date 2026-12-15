@@ -1,6 +1,7 @@
 // The homepage: a map of every price, grouped by district and then by area.
 import { api, directions, distance, euros, fullName, h, icon, plural, when } from "./util.js";
-import { answer, context, errorBox, fuelField, fuelName, loadLeaflet, MAINLAND, placeField, readPlace, startFuel, stationInfo, theFuel, tiles, unit, writePlace } from "./parts.js";
+import { logo, pinBrand } from "./brands.js";
+import { answer, context, errorBox, fuelField, fuelName, loadLeaflet, MAINLAND, named, placeField, readPlace, startFuel, stationInfo, theFuel, tiles, unit, writePlace } from "./parts.js";
 
 const RADII = [2, 5, 10, 20];
 const DISTRICT_ZOOM = 8;  // below this, one label per district
@@ -100,8 +101,8 @@ export function home(root, params, setParams) {
   /** The number of stations, in its own part of the label so it never reads as a price. */
   const count = (n) => h("small", {}, plural(n, "posto", "postos"));
 
-  function pin(at, className, parts, title, onpick, z = 0) {
-    const el = h("div", {}, h("div", {}, parts.filter((p) => p && p.tagName !== "SMALL")), parts.find((p) => p?.tagName === "SMALL"));
+  function pin(at, className, parts, title, onpick, z = 0, brand) {
+    const el = h("div", {}, brand && pinBrand(brand), h("div", {}, parts.filter((p) => p && p.tagName !== "SMALL")), parts.find((p) => p?.tagName === "SMALL"));
     const marker = L.marker(at, { icon: L.divIcon({ className: `pin ${className}`, iconSize: [0, 0], html: el }), title, alt: title, zIndexOffset: z, riseOnHover: true });
     marker.on("click keypress", (e) => { if (e.type === "click" || e.originalEvent.key === "Enter") onpick(); });
     return marker.addTo(layer);
@@ -126,10 +127,10 @@ export function home(root, params, setParams) {
         const [s] = all;
         if (!view.contains([s.lat, s.lon])) continue;
         pin([s.lat, s.lon], level(s.price, areas.limits), [h("b", {}, euros(s.price)), all.length > 1 && count(all.length)],
-          all.length > 1 ? `${plural(all.length, "posto", "postos")}, desde ${euros(s.price)}` : `${s.name}, ${euros(s.price)}`,
-          () => (all.length > 1 ? zoomTo(all, zoom) : select(s)), Math.round((3 - s.price) * 1000));
+          all.length > 1 ? `${plural(all.length, "posto", "postos")}, desde ${euros(s.price)}` : `${fullName(s)}, ${euros(s.price)}`,
+          () => (all.length > 1 ? zoomTo(all, zoom) : select(s)), Math.round((3 - s.price) * 1000), all.length === 1 && s.brand);
       }
-      if (zoom >= SPLIT_ZOOM) data.stations.filter((s) => s.suspect && view.contains([s.lat, s.lon])).forEach((s) => pin([s.lat, s.lon], "odd", [h("b", {}, `${euros(s.price)}?`)], `${s.name}, preço suspeito`, () => select(s)));
+      if (zoom >= SPLIT_ZOOM) data.stations.filter((s) => s.suspect && view.contains([s.lat, s.lon])).forEach((s) => pin([s.lat, s.lon], "odd", [h("b", {}, `${euros(s.price)}?`)], `${fullName(s)}, preço suspeito`, () => select(s), 0, s.brand));
     }
     here?.remove(); here = null;
     if (place) {
@@ -191,7 +192,7 @@ export function home(root, params, setParams) {
   /** Station bubble: what we know at once, the rest when it arrives. */
   async function select(s) {
     if (!map) return;
-    const box = h("div", { class: "bubble" }, h("p", { class: "price" }, euros(s.price), h("small", {}, `/${unit(data.fuel)}`)), h("h3", {}, fullName(s)), h("p", { class: "meta" }, "A carregar…"));
+    const box = h("div", { class: "bubble" }, h("p", { class: "price" }, euros(s.price), h("small", {}, `/${unit(data.fuel)}`)), h("h3", {}, named(s)), h("p", { class: "meta" }, "A carregar…"));
     popup = L.popup({ minWidth: 250, maxWidth: 290, maxHeight: 340, offset: [0, -26], autoPanPaddingTopLeft: [16, 66], autoPanPaddingBottomRight: [16, 16] }).setLatLng([s.lat, s.lon]).setContent(box);
     if (map.getZoom() < 12) map.setView([s.lat, s.lon], 13, { animate: false });
     popup.openOn(map);
@@ -207,7 +208,7 @@ export function home(root, params, setParams) {
 
   const byAverage = () => data.districts.filter((d) => d.average != null).sort((a, b) => a.average - b.average);
   const row = (s, note) => h("li", {}, h("button", { type: "button", class: "row", onclick: () => select(s) },
-    h("span", { class: `price ${s.suspect ? "odd" : level(s.price)}` }, euros(s.price)),
+    h("span", { class: `price ${s.suspect ? "odd" : level(s.price)}` }, euros(s.price)), logo(s.brand),
     h("span", {}, h("strong", {}, fullName(s)), h("small", {}, note)), icon("next")));
 
   /** The first few stations, and a button for more: the page stays short. */
@@ -265,7 +266,7 @@ export function home(root, params, setParams) {
     const also = counterpart && h("p", {}, `${best ? "Ainda mais barato" : "Alternativa"}: ${fuelName(counterpart.fuel)} em ${fullName(counterpart)}, `, h("b", {}, euros(counterpart.price)), ` a ${distance(counterpart.distance_km)}.`);
     const skipped = best && stations.findIndex((s) => s.id === best.id) > 0;
     panel.replaceChildren(
-      best ? answer("Mais barato perto de si", fullName(best), [[`${euros(best.price)}/${unit(data.fuel)}`, `Atualizado ${when(best.updated_at)}`], [distance(best.distance_km), "Em linha reta"]],
+      best ? answer("Mais barato perto de si", named(best), [[`${euros(best.price)}/${unit(data.fuel)}`, `Atualizado ${when(best.updated_at)}`], [distance(best.distance_km), "Em linha reta"]],
         skipped && h("p", {}, "Há preços mais baixos na lista, mas de postos fechados agora ou com um valor suspeito."), also,
         h("div", { class: "actions" }, h("a", { class: "primary", href: directions(best), target: "_blank", rel: "noopener" }, "Abrir direções"), map && h("button", { type: "button", class: "secondary", onclick: () => select(best) }, "Ver no mapa")))
         : answer(null, stations.length ? `Sem um preço fiável para ${name} a menos de ${radius} km` : `Não há ${name} a menos de ${radius} km`, [],

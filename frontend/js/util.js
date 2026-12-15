@@ -21,6 +21,7 @@ const ICONS = {
   bars: '<path d="M5 20v-7M12 20V5M19 20v-10"/>',
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.600 2.300c-.8.400-1.100.900-1.100 1.700M12 16.700v.1"/>',
   locate: '<circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.500"/>',
+  pump: '<path d="M5 20V6a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v14M3.500 20h12M5 11h9M14 13h1.500a1.500 1.500 0 0 1 1.500 1.500V16a1.500 1.500 0 0 0 3 0V9l-3-3"/>',
   back: '<path d="M14.500 6 8.500 12l6 6"/>', next: '<path d="m9.500 6 6 6-6 6"/>',
 };
 export function icon(name) {

@@ -1,6 +1,8 @@
 // Interface pieces used by more than one screen.
 import { api, directions, euros, fullName, h, icon, store, when } from "./util.js";
 
+import { logo, pinBrand } from "./brands.js";
+
 export const context = { fuels: [], meta: null };
 export const fuelById = (id) => context.fuels.find((f) => f.id === Number(id));
 const UNIT = { litro: "L", kg: "kg", m3: "m³" };
@@ -186,15 +188,18 @@ function stationDetails(s, fuel) {
 const priceTag = (s, fuel) => h("p", { class: "price" }, euros(s.price), h("small", {}, `/${unit(fuel)}`));
 const goThere = (s, link) => h("a", { class: "primary small", href: link || directions(s), target: "_blank", rel: "noopener" }, "Direções", h("span", { class: "sr" }, ` para ${s.name}`));
 
+/** Station name with its company's logo, for headings. */
+export const named = (s) => h("span", { class: "named" }, logo(s.brand), h("span", {}, fullName(s)));
+
 /** The contents of a station's bubble on the map. */
-export const stationInfo = (s, fuel) => [priceTag(s, fuel), h("h3", {}, fullName(s)),
+export const stationInfo = (s, fuel) => [priceTag(s, fuel), h("h3", {}, named(s)),
   h("p", { class: "meta" }, [s.locality || s.municipality, s.open_now && "aberto agora"].filter(Boolean).join(", ")),
   h("p", { class: "meta" }, `Fonte: DGEG. Atualizado ${when(s.updated_at)}.`),
   h("div", { class: "tags" }, s.on_motorway && h("span", { class: "tag" }, "Autoestrada"), stationTags(s)), stationDetails(s, fuel), goThere(s)];
 
 export function stationCard(s, fuel, { line, tags = [], body, link } = {}) {
   return h("li", { class: "card", id: `posto-${s.id}` },
-    h("div", { class: "card-head" }, h("div", {}, h("h3", {}, fullName(s)), h("p", { class: "meta" }, line), h("p", { class: "meta" }, `Atualizado ${when(s.updated_at)}`)), priceTag(s, fuel)),
+    h("div", { class: "card-head" }, logo(s.brand), h("div", {}, h("h3", {}, fullName(s)), h("p", { class: "meta" }, line), h("p", { class: "meta" }, `Atualizado ${when(s.updated_at)}`)), priceTag(s, fuel)),
     h("div", { class: "tags" }, tags, stationTags(s)), body,
     h("div", { class: "card-foot" }, stationDetails(s, fuel), s.lat != null && goThere(s, link)));
 }
@@ -268,8 +273,8 @@ export async function drawMap(el, { stations, best, places = [], line, radiusKm 
     bounds.extend([s.lat, s.lon]);
     const isBest = s.id === best?.id;
     const marker = L.marker([s.lat, s.lon], {
-      icon: L.divIcon({ className: `pin ${isBest ? "low best" : "mid"}`, iconSize: [0, 0], html: h("div", {}, h("div", {}, h("b", {}, euros(s.price)))) }),
-      zIndexOffset: isBest ? 1000 : 0, title: `${s.name}, ${euros(s.price)}`, alt: `${s.name}, ${euros(s.price)}`,
+      icon: L.divIcon({ className: `pin ${isBest ? "low best" : "mid"}`, iconSize: [0, 0], html: h("div", {}, pinBrand(s.brand), h("div", {}, h("b", {}, euros(s.price)))) }),
+      zIndexOffset: isBest ? 1000 : 0, title: `${fullName(s)}, ${euros(s.price)}`, alt: `${fullName(s)}, ${euros(s.price)}`,
     }).on("click keypress", (e) => { if (e.type === "click" || e.originalEvent.key === "Enter") choose(s, marker); }).addTo(map);
   });
   map.fitBounds(bounds, { padding: [34, 34], maxZoom: 15 });
