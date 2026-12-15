@@ -37,7 +37,7 @@ def create_app(data, geocoder, provider=None, now=lambda: datetime.now(timezone.
                   redoc_url=None)
     app.add_middleware(GZipMiddleware, minimum_size=1000)
     planner = Planner(provider) if provider else None
-    limits = dict(geocode=RateLimit(20, 60), route=RateLimit(20, 60))
+    limits = dict(suggest=RateLimit(60, 60), geocode=RateLimit(20, 60), route=RateLimit(20, 60))
 
     @app.middleware("http")
     async def headers(request, call_next):
@@ -144,6 +144,12 @@ def create_app(data, geocoder, provider=None, now=lambda: datetime.now(timezone.
             raise error(422, "outside", "O Atestar só cobre Portugal continental.")
         return dict(**nearby(snap, lat, lon, fuel, radius_km, now()),
                     last_update=snap.run["seen_at"])
+
+    @app.get("/api/suggest")
+    def suggest(request: Request, q: str = Query(min_length=3, max_length=200)):
+        """Addresses for text still being typed."""
+        limit("suggest", request)
+        return geocoder.suggest(q)
 
     @app.get("/api/geocode")
     def geocode(request: Request, q: str = Query(min_length=2, max_length=200)):

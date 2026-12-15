@@ -236,6 +236,46 @@ def test_geocode(make_client):
     assert client.get("/api/geocode", params=dict(q="x")).status_code == 422
 
 
+def feature(lon=-9.24, lat=38.72, **properties):
+    return dict(geometry=dict(coordinates=[lon, lat]), properties=dict(countrycode="PT", **properties))
+
+
+STREET = dict(name="Rua General Firmino Miguel", type="street", county="Lisboa")
+
+
+def test_suggestions_tell_same_named_streets_apart():
+    g = Geocoder(":memory:", photon=lambda q: dict(features=[
+        feature(**STREET, district="Carnaxide e Queijas", city="Oeiras", postcode="2790-264"),
+        feature(**STREET, district="Vilãs", city="Mafra", postcode="2640-465"),
+        feature(**STREET, district="Vilãs", city="Mafra", postcode="2640-465"),  # same street, next segment
+        feature(street="Avenida da Liberdade", housenumber="110", type="house", city="Lisboa", postcode="1250-146"),
+        feature(name="Almada", type="city", county="Setúbal"),
+        feature(name="Paragem", osm_value="platform", city="Almada"),
+        feature(lon=-16.9, lat=32.6, name="Funchal", type="city")]))
+    found = g.suggest("rua general")
+    assert [(s["title"], s["detail"]) for s in found] == [
+        ("Rua General Firmino Miguel", "Carnaxide e Queijas, 2790-264 Oeiras"),
+        ("Rua General Firmino Miguel", "Vilãs, 2640-465 Mafra"),
+        ("Avenida da Liberdade 110", "1250-146 Lisboa"), ("Almada", "distrito de Setúbal")]
+    assert found[0]["label"] == "Rua General Firmino Miguel, 2790-264 Oeiras"
+    assert (found[0]["lat"], found[0]["lon"]) == (38.72, -9.24)
+
+
+def test_suggestions_are_cached_capped_and_never_fail():
+    calls = []
+    g = Geocoder(":memory:", photon=lambda q: calls.append(q) or dict(features=[feature(name="Faro")]))
+    assert g.suggest("Faro ") == g.suggest("faro") and len(calls) == 1
+    for i in range(200):
+        g.suggest(f"rua {i}")
+    assert len(calls) == 90 and g.suggest("outra rua") == []
+
+    def down(q):
+        raise OSError("down")
+    client = TestClient(create_app(portal.Data("x"), Geocoder(":memory:", photon=down)))
+    assert client.get("/api/suggest", params=dict(q="Faro")).json() == []
+    assert client.get("/api/suggest", params=dict(q="Fa")).status_code == 422
+
+
 def test_geocode_is_cached():
     calls = []
     g = Geocoder(":memory:", lambda q: calls.append(q) or [PLACE])

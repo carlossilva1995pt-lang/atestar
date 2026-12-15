@@ -57,36 +57,98 @@ function currentPosition() {
   });
 }
 
+/** Keyboard, mouse and screen-reader behaviour for a list under a text box (ARIA combobox). */
+export function listbox(input, { name, show, pick, initial = -1 }) {
+  let items = [], index = -1;
+  const id = `${input.id}-list`;
+  const el = h("ul", { id, role: "listbox", "aria-label": name, hidden: true });
+  for (const [key, value] of Object.entries({ role: "combobox", autocomplete: "off", "aria-autocomplete": "list", "aria-expanded": "false", "aria-controls": id })) input.setAttribute(key, value);
+  function mark() {
+    [...el.children].forEach((li, i) => li.setAttribute("aria-selected", String(i === index && items.length > 0)));
+    if (index >= 0 && items.length) { input.setAttribute("aria-activedescendant", `${id}-${index}`); el.children[index].scrollIntoView({ block: "nearest" }); }
+    else input.removeAttribute("aria-activedescendant");
+  }
+  function close() { el.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); }
+  function open(found, { at = initial, empty } = {}) {
+    items = found; index = at;
+    if (!items.length && !empty) return close();
+    // mousedown, not click: it comes before the text box loses focus.
+    el.replaceChildren(...items.map((item, i) => h("li", { role: "option", id: `${id}-${i}`, onmousedown: (e) => { e.preventDefault(); close(); pick(item); } }, show(item))));
+    if (!items.length) el.append(h("li", {}, empty));
+    el.hidden = false; input.setAttribute("aria-expanded", "true");
+    mark();
+  }
+  /** True when the key was used up by the list. */
+  function key(e) {
+    if (el.hidden || !items.length) return false;
+    if (e.key === "ArrowDown") index = (index + 1) % items.length;
+    else if (e.key === "ArrowUp") index = (index <= 0 ? items.length : index) - 1;
+    else if (e.key === "Enter" && index >= 0) { e.preventDefault(); close(); pick(items[index]); return true; }
+    else if (e.key === "Escape") { close(); return true; }
+    else return false;
+    e.preventDefault(); mark();
+    return true;
+  }
+  return { el, open, close, key, get shown() { return !el.hidden; } };
+}
+
 const HERE = "A minha localização";
 
-/** Address box with "use my location". `onpick` runs when a place was chosen by button. */
+/** Address box with suggestions and "use my location". `onpick` runs when a place was chosen. */
 export function placeField({ id, label, value, locate = true, submit, onpick }) {
-  let place = value;
-  const input = h("input", { type: "text", id, autocomplete: "off", enterkeyhint: "search", placeholder: "Morada ou localidade",
-    oninput: () => { place = null; others.replaceChildren(); } });
+  let place = value, timer, suggested = { text: "", found: [] };
+  const input = h("input", { type: "text", id, enterkeyhint: "search", placeholder: "Rua, código postal ou localidade", oninput: typed,
+    onkeydown: (e) => list.key(e), onblur: () => list.close(), onfocus: () => { if (!place && suggested.text === text()) list.open(suggested.found); } });
+  const list = listbox(input, { name: "Moradas sugeridas", show: (p) => [h("strong", {}, p.title), p.detail && h("small", {}, p.detail)], pick: choose });
   input.value = place?.label || "";
+  const text = () => input.value.trim();
   const others = h("div", { class: "alternatives" });
-  const pick = (p) => { place = p; input.value = p.label; others.replaceChildren(); onpick(); };
+  function choose({ lat, lon, label: name }) {
+    clearTimeout(timer);
+    place = { lat, lon, label: name }; input.value = name; others.replaceChildren(); list.close(); onpick();
+  }
+  function typed() {
+    place = null; others.replaceChildren(); clearTimeout(timer);
+    if (text().length < 3) return list.close();
+    timer = setTimeout(look, 300); // a pause in typing, not every letter
+  }
+  async function look() {
+    const asked = text();
+    let found;
+    try { found = await api("suggest", { q: asked }); } catch { return; } // the search button still works
+    if (asked !== text() || place) return;
+    suggested = { text: asked, found };
+    if (document.activeElement === input) list.open(found);
+  }
   async function find() {
     button.disabled = true; button.lastChild.textContent = "A obter a localização…";
-    try { pick({ ...(await currentPosition()), label: HERE }); } catch (e) { others.replaceChildren(h("span", { role: "alert" }, e.message)); }
+    try { choose({ ...(await currentPosition()), label: HERE }); } catch (e) { others.replaceChildren(h("span", { role: "alert" }, e.message)); }
     button.disabled = false; button.lastChild.textContent = "Usar a minha localização";
   }
   const button = locate && h("button", { type: "button", class: "link locate", onclick: find }, icon("locate"), h("span", {}, "Usar a minha localização"));
+  const box = h("div", { class: "combo places" }, input, list.el);
   return {
-    el: h("div", { class: "field" }, h("label", { for: id }, label), submit ? h("div", { class: "joined" }, input, h("button", { class: "primary" }, submit)) : input, others, button),
+    el: h("div", { class: "field" }, h("label", { for: id }, label), submit ? h("div", { class: "joined" }, box, h("button", { class: "primary" }, submit)) : box, others, button),
     locate: find,
-    clear() { place = null; input.value = ""; others.replaceChildren(); },
-    /** -> {lat, lon, label}; looks the address up if needed. */
+    /** Fills in the position without asking, if the visitor has already allowed it. */
+    async locateIfAllowed() {
+      const permission = await navigator.permissions?.query({ name: "geolocation" }).catch(() => null);
+      if (permission?.state === "granted" && !place && !input.value) await find();
+    },
+    clear() { place = null; input.value = ""; others.replaceChildren(); list.close(); },
+    /** -> {lat, lon, label}; looks the address up if none was chosen from the list. */
     async resolve() {
+      clearTimeout(timer); list.close();
       if (place) return place;
-      const text = input.value.trim();
-      if (text.length < 2) { input.focus(); throw new Error(`Preencha o campo «${label}».`); }
-      const found = await api("geocode", { q: text });
-      if (!found.length) { input.focus(); throw new Error(`Não encontrámos «${text}» em Portugal continental. Experimente juntar a localidade.`); }
-      [place] = found;
-      input.value = place.label;
-      if (found.length > 1) others.replaceChildren("Ou seria:", ...found.slice(1, 4).map((p) => h("button", { type: "button", onclick: () => pick(p) }, p.label)));
+      const asked = text();
+      if (asked.length < 2) { input.focus(); throw new Error(`Preencha o campo «${label}».`); }
+      const listed = suggested.text === asked && suggested.found.length > 0; // already seen while typing
+      const found = listed ? suggested.found : await api("geocode", { q: asked });
+      if (!found.length) { input.focus(); list.close(); throw new Error(`Não encontrámos «${asked}» em Portugal continental. Experimente juntar a localidade.`); }
+      const [{ lat, lon, label: name }] = found;
+      place = { lat, lon, label: name };
+      input.value = name;
+      if (!listed && found.length > 1) others.replaceChildren("Ou seria:", ...found.slice(1, 4).map((p) => h("button", { type: "button", onclick: () => choose(p) }, p.label)));
       return place;
     },
   };

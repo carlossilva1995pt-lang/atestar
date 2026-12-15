@@ -11,10 +11,10 @@ const OPTIONS = {
 };
 
 export function route(root, params, setParams) {
-  // A shared link describes the whole search, so saved settings stay out of it.
+  // Places come only from a link: every new trip starts empty. Car settings are remembered,
+  // except for a shared link, which describes the whole search.
   const saved = (!params.has("de") && store.get("route")) || {};
-  const from = readPlace(params.get("de")) || saved.from;
-  const to = readPlace(params.get("para")) || saved.to;
+  const from = readPlace(params.get("de")), to = readPlace(params.get("para"));
   let searched = false, turn = 0;
   const rerun = () => searched && run();
   const origin = placeField({ id: "from", label: "Origem", value: from, onpick: rerun });
@@ -43,6 +43,7 @@ export function route(root, params, setParams) {
   root.append(h("div", { class: "planner" }, form, results));
   results.append(h("div", { class: "empty" }, h("h2", {}, "O que vai ver aqui"), h("ol", {}, h("li", {}, "O melhor posto para parar e quanto poupa."), h("li", {}, "O tempo total da paragem: o desvio mais abastecer."), h("li", {}, "As alternativas, num mapa com o seu trajeto."))));
   if (from && to && context.meta.routing) run();
+  else if (!from) origin.locateIfAllowed();
 
   async function run(byHand) {
     const mine = ++turn;
@@ -54,7 +55,7 @@ export function route(root, params, setParams) {
       const data = await api("route", { from: `${a.lat},${a.lon}`, to: `${b.lat},${b.lon}`, fuel: fuel.value, max_detour_min: slider.value, ...values });
       if (mine !== turn) return;
       searched = true;
-      store.set("route", { from: a, to: b, detour: Number(slider.value), options: values });
+      store.set("route", { detour: Number(slider.value), options: values });
       const changed = Object.entries(values).filter(([k, v]) => v !== "" && Number(v) !== OPTIONS[k].value);
       setParams({ de: writePlace(a), para: writePlace(b), fuel: fuel.value, ...(Number(slider.value) !== MAX_DETOUR && { desvio: slider.value }), ...Object.fromEntries(changed) });
       results.replaceChildren();

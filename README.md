@@ -95,9 +95,8 @@ FROM collector_runs ORDER BY run_id DESC LIMIT 24;
 - **Shortlist:** 40 stations chosen by price and distance to the road, instead of the 20 cheapest, which were mostly beyond the limit. It is still one matrix call.
 - **Routes** (`planner.py`): one directions call and one matrix call, cached for 3 hours. A service area counts as "on the route" (no detour) when DGEG's `Sentido` matches our direction of travel, or when the measured detour is at most 2 min and 1.5 km. Service areas on the other carriageway are left out when `Sentido` says so.
 - **Routing provider:** everything goes through `RoutingProvider` in `routing.py`. To use OSRM later, write one class with `route` and `matrix`.
-- **Addresses:** Nominatim, one request a second, cached in `cache.db`, only when the visitor submits.
 - **Privacy:** access logs are off, because query strings contain locations.
-- **Limits per visitor:** 20 route and 20 address searches a minute.
+- **Limits per visitor:** 20 route searches, 20 address searches and 60 suggestions a minute.
 
 ## The site on Vercel
 
@@ -108,6 +107,11 @@ Vercel runs `app.py` and deploys on every push to `main`. The site downloads `cu
 - `/api/health` fails when no prices have arrived for 3 hours. Point a free uptime monitor at it.
 - The free plan is meant for personal, non-commercial sites.
 - The map uses OpenStreetMap's own tiles, meant for light use. To switch, change `frontend/js/parts.js` and the `CSP` in `backend/app.py`.
+
+## Addresses
+
+- **Suggestions while typing** come from Photon, whose free server is for light use with no guarantees. Each visitor waits for a pause in typing, answers are cached for a day, and the whole site (each instance on Vercel) is capped at 90 lookups a minute. With real traffic, run your own Photon or switch to a paid service in `backend/geocode.py`.
+- **Submitted text** falls back to Nominatim when no suggestion was used. Its policy forbids using it while typing.
 
 ## How the data works
 

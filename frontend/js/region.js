@@ -1,47 +1,26 @@
 import { api, euros, fold, fullName, h, plural, store, when } from "./util.js";
-import { answer, errorBox, fuelField, fuelName, startFuel, stationCard, theFuel, unit } from "./parts.js";
+import { answer, errorBox, fuelField, fuelName, listbox, startFuel, stationCard, theFuel, unit } from "./parts.js";
 
 const KIND = { national: "país", district: "distrito", municipality: "concelho" };
 const title = (r) => (r.level === "national" ? "Portugal continental" : r.region);
 const detail = (r) => (r.district ? `concelho, ${r.district}` : KIND[r.level]);
 let regions;
 
-/** Searchable list (ARIA combobox). Accents and case do not matter. */
+/** Searchable list of regions. Accents and case do not matter. */
 function regionField(selected, onchange) {
-  let current = selected, shown = [], index = 0;
-  const list = h("ul", { id: "region-list", role: "listbox", "aria-label": "Regiões", hidden: true });
-  const input = h("input", { type: "text", id: "region", role: "combobox", autocomplete: "off", "aria-autocomplete": "list", "aria-expanded": "false", "aria-controls": "region-list",
-    onfocus: () => { input.select(); open(""); }, oninput: () => open(input.value), onblur: () => close(), onkeydown: key,
-    onclick: () => list.hidden && open("") });
-  const reset = () => { input.value = `${title(current)} (${KIND[current.level]})`; };
+  let current = selected;
+  const input = h("input", { type: "text", id: "region", onfocus: () => { input.select(); open(""); }, oninput: () => open(input.value),
+    onblur: reset, onclick: () => list.shown || open(""), onkeydown: (e) => { if (!list.key(e) && ["ArrowDown", "ArrowUp"].includes(e.key)) { e.preventDefault(); open(""); } } });
+  const list = listbox(input, { name: "Regiões", show: (r) => [title(r), h("small", {}, detail(r))], pick: (r) => { current = r; reset(); onchange(); } });
+  function reset() { list.close(); input.value = `${title(current)} (${KIND[current.level]})`; }
   reset();
-
   function open(text) {
     const q = fold(text.trim());
     const rank = (r) => { const t = fold(title(r)); return t.startsWith(q) ? 0 : t.includes(` ${q}`) ? 1 : t.includes(q) ? 2 : 9; };
-    shown = regions.map((r, i) => [rank(r), i, r]).filter(([k]) => k < 9).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map((x) => x[2]);
-    index = q ? 0 : Math.max(0, shown.indexOf(current));
-    list.replaceChildren(...shown.map((r, i) => h("li", { role: "option", id: `region-${i}`, onmousedown: (e) => { e.preventDefault(); choose(r); } }, title(r), h("small", {}, detail(r)))));
-    if (!shown.length) list.append(h("li", {}, "Nenhuma região com esse nome"));
-    list.hidden = false; input.setAttribute("aria-expanded", "true");
-    mark();
+    const shown = regions.map((r, i) => [rank(r), i, r]).filter(([k]) => k < 9).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map((x) => x[2]);
+    list.open(shown, { at: q ? 0 : Math.max(0, shown.indexOf(current)), empty: "Nenhuma região com esse nome" });
   }
-  function mark() {
-    [...list.children].forEach((li, i) => li.setAttribute("aria-selected", String(i === index && shown.length > 0)));
-    if (shown.length) { input.setAttribute("aria-activedescendant", `region-${index}`); list.children[index].scrollIntoView({ block: "nearest" }); }
-    else input.removeAttribute("aria-activedescendant");
-  }
-  function close() { list.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); reset(); }
-  function choose(r) { current = r; close(); onchange(); }
-  function key(e) {
-    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-      e.preventDefault();
-      if (list.hidden) return open("");
-      index = (index + (e.key === "ArrowDown" ? 1 : shown.length - 1)) % Math.max(shown.length, 1); mark();
-    } else if (e.key === "Enter") { e.preventDefault(); if (!list.hidden && shown[index]) choose(shown[index]); }
-    else if (e.key === "Escape") close();
-  }
-  return { el: h("div", { class: "field" }, h("label", { for: "region" }, "Concelho ou distrito"), h("div", { class: "combo" }, input, list)), get value() { return current; } };
+  return { el: h("div", { class: "field" }, h("label", { for: "region" }, "Concelho ou distrito"), h("div", { class: "combo" }, input, list.el)), get value() { return current; } };
 }
 
 export async function region(root, params, setParams) {
