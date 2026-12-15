@@ -2,6 +2,7 @@
 
     python daily.py                      yesterday (Lisbon)
     python daily.py --days 3             the last 3 complete days
+    python daily.py --days 3 --today     the same, plus today so far
     python daily.py --date 2026-12-15    one day; today is computed up to now
     python daily.py --start A --end B    a range
 """
@@ -97,9 +98,29 @@ def build_day(conn, day, now=None):
     return len(rows)
 
 
+# The portal's rule (backend/data.py): a price this far from the national median is
+# almost certainly a typo at the source, so it stays out of every average.
+SUSPECT_SHARE, SUSPECT_MIN_STATIONS = 0.25, 30
+
+
+def believable(rows):
+    """One day's station rows without those whose price was suspect at any time."""
+    by_fuel = defaultdict(list)
+    for r in rows:
+        by_fuel[r["fuel"]].append(r)
+    good = []
+    for group in by_fuel.values():
+        if len(group) >= SUSPECT_MIN_STATIONS:
+            middle = median(r["avg_price"] for r in group)
+            group = [r for r in group if all(abs(r[k] / middle - 1) <= SUSPECT_SHARE
+                                             for k in ("day_min", "day_max"))]
+        good += group
+    return good
+
+
 def aggregate(day, rows):
     groups = defaultdict(list)
-    for r in rows:
+    for r in believable(rows):
         for level, region in (("municipality", r["municipality"]),
                               ("district", r["district"]), ("national", "Portugal")):
             for brand in (r["brand"], "ALL"):
@@ -131,6 +152,7 @@ def main(argv=None):
     p.add_argument("--db", default=DEFAULT_DB)
     p.add_argument("--date", type=date.fromisoformat)
     p.add_argument("--days", type=int, help="rebuild the last N complete days")
+    p.add_argument("--today", action="store_true", help="with --days: also today so far")
     p.add_argument("--start", type=date.fromisoformat)
     p.add_argument("--end", type=date.fromisoformat)
     args = p.parse_args(argv)
@@ -139,11 +161,15 @@ def main(argv=None):
     if sum(map(bool, (args.date, args.days, args.start))) > 1:
         p.error("use only one of --date, --days and --start/--end")
 
+    if args.today and not args.days:
+        p.error("--today goes with --days")
+
     yesterday = lisbon_today() - timedelta(days=1)
     if args.start:
         start, end = args.start, args.end
     elif args.days:
-        start, end = yesterday - timedelta(days=args.days - 1), yesterday
+        start = yesterday - timedelta(days=args.days - 1)
+        end = lisbon_today() if args.today else yesterday
     else:
         start = end = args.date or yesterday
     if start > end or end > lisbon_today():

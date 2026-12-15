@@ -2,10 +2,11 @@
 
     python publish.py --out DIR [--previous old.db]
 
-Writes two files:
-  atestar.db.gz  everything that cannot be recreated, plus the last week of the
+Writes three files:
+  atestar.db.gz  everything that cannot be recreated, plus the last two weeks of the
                  daily tables (older days can be rebuilt with daily.py)
-  current.db.gz  only what the site needs, so it loads quickly
+  current.db.gz  only today's prices, so the site loads quickly
+  history.db.gz  what the trends screen needs; the site fetches it when asked for
 """
 import argparse
 import gzip
@@ -16,10 +17,13 @@ import tempfile
 from datetime import timedelta
 from pathlib import Path
 
-from common import DEFAULT_DB, lisbon_today
+from common import DEFAULT_DB, day_bounds, lisbon_today, to_iso
 
-KEEP_DAYS = 7
-SITE_DROPS = ("daily_brand_region", "daily_station_price", "price_changes", "station_brands")
+KEEP_DAYS = 14  # weekly.py rebuilds last week from these
+TREND_DAYS = 100  # daily averages and station prices on the trends screen
+HISTORY = ("trend_series", "trend_daily", "trend_weekly", "dgeg_average")
+SITE_DROPS = ("daily_brand_region", "daily_station_price", "price_changes", "station_brands",
+              "trend_daily", "trend_weekly", "trend_series", "dgeg_average")
 
 
 def count_changes(path):
@@ -56,17 +60,36 @@ def publish(db, out, previous=None):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     cutoff = (lisbon_today() - timedelta(days=KEEP_DAYS)).isoformat()
+    trends_from = lisbon_today() - timedelta(days=TREND_DAYS)
     with tempfile.TemporaryDirectory() as tmp:
         full = Path(tmp) / "full.db"
         conn = copy(db, full)
         for table in ("daily_station_price", "daily_brand_region"):
             conn.execute(f"DELETE FROM {table} WHERE date < ?", (cutoff,))
+        conn.execute("DELETE FROM trend_daily WHERE date < ?", (trends_from.isoformat(),))
         pack(conn, full, out / "atestar.db.gz")
         site = Path(tmp) / "site.db"
         conn = copy(full, site)
         for table in SITE_DROPS:
             conn.execute(f"DROP TABLE {table}")
         pack(conn, site, out / "current.db.gz")
+        history = Path(tmp) / "history.db"
+        conn = copy(full, history)
+        keep_history(conn, to_iso(day_bounds(trends_from)[0]))
+        pack(conn, history, out / "history.db.gz")
+
+
+def keep_history(conn, since):
+    """Only the trend tables, and each station's price from `since` on."""
+    conn.execute("DELETE FROM price_changes WHERE valid_from < ? AND valid_from < (SELECT "
+                 "MAX(p.valid_from) FROM price_changes p WHERE p.station_id = "
+                 "price_changes.station_id AND p.fuel = price_changes.fuel AND "
+                 "p.valid_from <= ?)", (since, since))
+    conn.execute("DROP VIEW IF EXISTS current_prices")
+    for (table,) in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table' "
+                                 "AND name NOT LIKE 'sqlite_%'").fetchall():
+        if table not in (*HISTORY, "price_changes", "collector_runs"):
+            conn.execute(f"DROP TABLE {table}")
 
 
 def main(argv=None):

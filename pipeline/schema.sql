@@ -101,6 +101,52 @@ CREATE TABLE IF NOT EXISTS daily_brand_region (
     PRIMARY KEY (date, level, region, brand, fuel)
 );
 
+-- What the trends screen reads. A series is one region x brand x fuel; "ALL" is
+-- every brand. Kept small on purpose: the site downloads these tables.
+CREATE TABLE IF NOT EXISTS trend_series (
+    series_id INTEGER PRIMARY KEY,
+    level     TEXT NOT NULL CHECK (level IN ('municipality', 'district', 'national')),
+    region    TEXT NOT NULL,
+    brand     TEXT NOT NULL,
+    fuel      INTEGER NOT NULL,
+    UNIQUE (level, region, brand, fuel)
+);
+
+-- Copied from daily_brand_region; only the last 100 days are kept online.
+CREATE TABLE IF NOT EXISTS trend_daily (
+    series_id  INTEGER NOT NULL REFERENCES trend_series(series_id),
+    date       TEXT NOT NULL,         -- Europe/Lisbon calendar day
+    avg_price  REAL NOT NULL,
+    low        REAL NOT NULL,         -- lowest and highest posted price
+    high       REAL NOT NULL,
+    n_stations INTEGER NOT NULL,
+    PRIMARY KEY (series_id, date)
+) WITHOUT ROWID;
+
+-- Never trimmed.
+CREATE TABLE IF NOT EXISTS trend_weekly (
+    series_id  INTEGER NOT NULL REFERENCES trend_series(series_id),
+    week       TEXT NOT NULL,         -- its Monday, Europe/Lisbon
+    avg_price  REAL NOT NULL,         -- mean of the week's daily averages
+    low        REAL NOT NULL,
+    high       REAL NOT NULL,
+    n_stations INTEGER NOT NULL,      -- different stations seen in the week
+    n_days     INTEGER NOT NULL,      -- 7 when the week is complete
+    PRIMARY KEY (series_id, week)
+) WITHOUT ROWID;
+
+-- DGEG's own national average: weighted by litres sold, so never mixed with ours.
+CREATE TABLE IF NOT EXISTS dgeg_average (
+    fuel       INTEGER NOT NULL,
+    date       TEXT NOT NULL,
+    avg_price  REAL NOT NULL,         -- before discounts (PrecoMedioSDesc)
+    avg_paid   REAL,                  -- after discounts (PrecoMedio)
+    low        REAL,
+    high       REAL,
+    n_stations INTEGER,
+    PRIMARY KEY (fuel, date)
+) WITHOUT ROWID;
+
 CREATE TABLE IF NOT EXISTS collector_runs (
     run_id        INTEGER PRIMARY KEY AUTOINCREMENT,
     started_at    TEXT NOT NULL,
