@@ -1,13 +1,15 @@
 // The homepage: a map of every price, grouped by district and then by area.
-import { api, directions, distance, euros, fullName, h, icon, number, plural, when } from "./util.js";
+import { api, directions, distance, euros, fullName, h, icon, plural, when } from "./util.js";
 import { answer, context, errorBox, fuelField, fuelName, loadLeaflet, placeField, readPlace, startFuel, stationInfo, theFuel, tiles, unit, writePlace } from "./parts.js";
 
 const RADII = [2, 5, 10, 20];
 const DISTRICT_ZOOM = 8;  // below this, one label per district
 const SPLIT_ZOOM = 15;    // from this, every station on its own
-const LIST = 25;
+const PAGE = 10;
+const LABEL = { x: 88, y: 54 };  // room one label needs, in pixels
 const MAINLAND = [[36.9, -9.55], [42.1, -6.15]];
-const ROOM = { paddingBottomRight: [0, 62] };  // the legend
+// Beside the list the legend lies on the map; on a phone it sits below.
+const room = () => ({ paddingBottomRight: [0, window.innerWidth < 900 ? 0 : 62] });
 // Label positions: the district's capital, and the side with room on a small screen.
 const CAPITALS = {
   "Viana do Castelo": [41.72, -8.83, "left"], Braga: [41.55, -8.43], Porto: [41.15, -8.61, "left"], "Vila Real": [41.3, -7.74, "right"],
@@ -64,7 +66,7 @@ export function home(root, params, setParams) {
     L.control.zoom({ position: "bottomright", zoomInTitle: "Aproximar", zoomOutTitle: "Afastar" }).addTo(map);
     tiles(L).addTo(map);
     layer = L.layerGroup().addTo(map);
-    map.fitBounds(MAINLAND, { ...ROOM, animate: false });
+    map.fitBounds(MAINLAND, { ...room(), animate: false });
     map.on("moveend", () => { if (!root.isConnected) return; draw(); if (!place) list(); });
     new ResizeObserver(() => map.invalidateSize()).observe(mapEl);
   }
@@ -78,11 +80,11 @@ export function home(root, params, setParams) {
     if (groups.has(zoom)) return groups.get(zoom);
     const cells = new Map(), found = [];
     for (const s of data.stations.filter((x) => !x.suspect)) {  // cheapest first
-      const p = map.project([s.lat, s.lon], zoom), cx = Math.floor(p.x / 92), cy = Math.floor(p.y / 44);
+      const p = map.project([s.lat, s.lon], zoom), cx = Math.floor(p.x / LABEL.x), cy = Math.floor(p.y / LABEL.y);
       let group;
       for (let i = -1; zoom < SPLIT_ZOOM && i < 2 && !group; i++) {
         for (let j = -1; j < 2 && !group; j++) {
-          group = cells.get(`${cx + i},${cy + j}`)?.find((g) => Math.abs(g.p.x - p.x) < 92 && Math.abs(g.p.y - p.y) < 44);
+          group = cells.get(`${cx + i},${cy + j}`)?.find((g) => Math.abs(g.p.x - p.x) < LABEL.x && Math.abs(g.p.y - p.y) < LABEL.y);
         }
       }
       if (group) { group.all.push(s); continue; }
@@ -96,8 +98,11 @@ export function home(root, params, setParams) {
     return found;
   }
 
+  /** The number of stations, in its own part of the label so it never reads as a price. */
+  const count = (n) => h("small", {}, plural(n, "posto", "postos"));
+
   function pin(at, className, parts, title, onpick, z = 0) {
-    const el = h("div", {}, ...parts);
+    const el = h("div", {}, h("div", {}, parts.filter((p) => p && p.tagName !== "SMALL")), parts.find((p) => p?.tagName === "SMALL"));
     const marker = L.marker(at, { icon: L.divIcon({ className: `pin ${className}`, iconSize: [0, 0], html: el }), title, alt: title, zIndexOffset: z, riseOnHover: true });
     marker.on("click keypress", (e) => { if (e.type === "click" || e.originalEvent.key === "Enter") onpick(); });
     return marker.addTo(layer);
@@ -112,20 +117,20 @@ export function home(root, params, setParams) {
       const ranked = byAverage();
       ranked.forEach((d, i) => {
         const [lat, lon, side = ""] = CAPITALS[d.name] || [];
-        if (lat) pin([lat, lon], `area ${i < 6 ? "low" : i < 12 ? "mid" : "high"} ${side}`, [h("span", {}, d.name), h("b", {}, number(d.average, 3))], `${d.name}, média ${euros(d.average)}`, () => open(d.name), 100 - i);
+        if (lat) pin([lat, lon], `area ${i < 6 ? "low" : i < 12 ? "mid" : "high"} ${side}`, [h("span", {}, d.name), h("b", {}, h("em", {}, "média "), euros(d.average)), count(d.n_stations)], `${d.name}: média ${euros(d.average)}, ${plural(d.n_stations, "posto", "postos")}`, () => open(d.name), 100 - i);
       });
+      spread([...mapEl.querySelectorAll(".pin.area > div")]);
     } else {
       const view = map.getBounds().pad(.15);
       const areas = grouped(zoom);
       for (const { all } of areas) {
         const [s] = all;
         if (!view.contains([s.lat, s.lon])) continue;
-        const more = all.length - 1;
-        pin([s.lat, s.lon], level(s.price, areas.limits), [h("b", {}, number(s.price, 3)), more > 0 && h("span", {}, `+${more}`)],
-          more ? `${plural(all.length, "posto", "postos")}, desde ${euros(s.price)}` : `${s.name}, ${euros(s.price)}`,
-          () => (more ? zoomTo(all, zoom) : select(s)), Math.round((3 - s.price) * 1000));
+        pin([s.lat, s.lon], level(s.price, areas.limits), [h("b", {}, euros(s.price)), all.length > 1 && count(all.length)],
+          all.length > 1 ? `${plural(all.length, "posto", "postos")}, desde ${euros(s.price)}` : `${s.name}, ${euros(s.price)}`,
+          () => (all.length > 1 ? zoomTo(all, zoom) : select(s)), Math.round((3 - s.price) * 1000));
       }
-      if (zoom >= SPLIT_ZOOM) data.stations.filter((s) => s.suspect && view.contains([s.lat, s.lon])).forEach((s) => pin([s.lat, s.lon], "odd", [h("b", {}, `${number(s.price, 3)}?`)], `${s.name}, preço suspeito`, () => select(s)));
+      if (zoom >= SPLIT_ZOOM) data.stations.filter((s) => s.suspect && view.contains([s.lat, s.lon])).forEach((s) => pin([s.lat, s.lon], "odd", [h("b", {}, `${euros(s.price)}?`)], `${s.name}, preço suspeito`, () => select(s)));
     }
     here?.remove(); here = null;
     if (place) {
@@ -134,7 +139,24 @@ export function home(root, params, setParams) {
     }
     key.replaceChildren(
       h("span", { class: "dot low" }, "Mais barato"), h("span", { class: "dot mid" }, "Médio"), h("span", { class: "dot high" }, "Mais caro"),
-      h("small", {}, country ? `Média de ${fuelName(data.fuel)} por distrito. ` : "Preço mais baixo de cada zona. ", `Fonte: DGEG, ${when(data.last_update)}.`));
+      h("small", {}, country ? `Preço médio por distrito (${fuelName(data.fuel)}). ` : "Preço mais baixo e número de postos de cada zona. ", `Fonte: DGEG, ${when(data.last_update)}.`));
+  }
+
+  /** Nudge labels apart, a little at a time, until none covers another. */
+  function spread(labels) {
+    const boxes = labels.map((el) => { const r = el.getBoundingClientRect(); return { el, x: r.x + r.width / 2, y: r.y + r.height / 2, w: r.width + 4, h: r.height + 4, dx: 0, dy: 0 }; });
+    for (let pass = 0, moved = true; moved && pass < 200; pass++) {
+      moved = false;
+      boxes.forEach((a, i) => boxes.slice(i + 1).forEach((b) => {
+        const x = b.x + b.dx - a.x - a.dx, y = b.y + b.dy - a.y - a.dy;
+        const overX = (a.w + b.w) / 2 - Math.abs(x), overY = (a.h + b.h) / 2 - Math.abs(y);
+        if (overX <= .5 || overY <= .5) return;
+        moved = true;
+        const [axis, push] = overX < overY ? ["dx", overX * Math.sign(x || 1)] : ["dy", overY * Math.sign(y || 1)];
+        a[axis] -= push / 4; b[axis] += push / 4;
+      }));
+    }
+    boxes.forEach((b) => { b.el.style.translate = `${b.dx.toFixed(1)}px ${b.dy.toFixed(1)}px`; });
   }
 
   function bounds(stations) {
@@ -149,15 +171,22 @@ export function home(root, params, setParams) {
   }
   function open(district) {
     if (!map) return;
+    show();
     const inside = data.stations.filter((s) => s.district === district);
     const zoom = Math.max(map.getBoundsZoom(bounds(inside), false, L.point(16, 16)), DISTRICT_ZOOM);
     map.flyTo(L.latLngBounds(bounds(inside)).getCenter(), zoom, { duration: .7 });
   }
   function country() {
-    place = null; field.clear(); save();
+    place = null; field.clear(); save(); show();
     map.closePopup();
-    map.flyToBounds(MAINLAND, { ...ROOM, duration: .6 });
+    map.flyToBounds(MAINLAND, { ...room(), duration: .6 });
     draw(); list();
+  }
+
+  /** After a choice, bring its result into view: the map on a phone, the list's start beside the map. */
+  function show() {
+    if (window.innerWidth < 900) root.querySelector(".stage").scrollIntoView({ behavior: "smooth", block: "start" });
+    else if (panel.getBoundingClientRect().top < 65) panel.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   /** Station bubble: what we know at once, the rest when it arrives. */
@@ -179,16 +208,30 @@ export function home(root, params, setParams) {
 
   const byAverage = () => data.districts.filter((d) => d.average != null).sort((a, b) => a.average - b.average);
   const row = (s, note) => h("li", {}, h("button", { type: "button", class: "row", onclick: () => select(s) },
-    h("span", { class: `price ${s.suspect ? "odd" : level(s.price)}` }, number(s.price, 3)),
+    h("span", { class: `price ${s.suspect ? "odd" : level(s.price)}` }, euros(s.price)),
     h("span", {}, h("strong", {}, fullName(s)), h("small", {}, note)), icon("next")));
+
+  /** The first few stations, and a button for more: the page stays short. */
+  function rows(stations, note) {
+    const items = h("ol", { class: "rows" });
+    const more = h("button", { type: "button", class: "secondary more", onclick: () => add() });
+    const add = () => {
+      const from = items.children.length;
+      items.append(...stations.slice(from, from + PAGE).map((s) => row(s, note(s))));
+      const left = stations.length - items.children.length;
+      more.hidden = !left; more.textContent = `Mostrar mais ${Math.min(left, PAGE)}`;
+    };
+    add();
+    return [items, more];
+  }
 
   function list() {
     if (!map || map.getZoom() < DISTRICT_ZOOM) return overview();
     const view = map.getBounds(), inside = data.stations.filter((s) => !s.suspect && view.contains([s.lat, s.lon]));
     if (!inside.length) return panel.replaceChildren(h("h2", {}, "Sem postos nesta zona"), h("p", { class: "meta" }, `Nenhum posto aqui vende ${fuelName(data.fuel)}. Afaste o mapa para ver mais.`));
     panel.replaceChildren(h("h2", {}, `${plural(inside.length, "posto", "postos")} nesta zona`),
-      h("p", { class: "meta" }, inside.length > LIST ? `Os ${LIST} mais baratos. Aproxime o mapa para ver menos.` : "Do mais barato para o mais caro."),
-      h("ol", { class: "rows" }, inside.slice(0, LIST).map((s) => row(s, [s.municipality, s.closed && "fechado agora"].filter(Boolean).join(", ")))));
+      h("p", { class: "meta" }, "Do mais barato para o mais caro."),
+      ...rows(inside, (s) => [s.municipality, s.closed && "fechado agora"].filter(Boolean).join(", ")));
   }
 
   function overview() {
@@ -201,7 +244,7 @@ export function home(root, params, setParams) {
         h("div", { class: "hit" }, h("b", {}, euros(national.cheapest)), h("span", {}, "Posto mais barato"))),
       h("h2", {}, "Distritos, do mais barato"), h("p", { class: "meta" }, `Preço médio d${theFuel(data.fuel)}.`),
       h("ol", { class: "rows" }, ranked.map((d) => h("li", {}, h("button", { type: "button", class: "row district", onclick: () => open(d.name) },
-        h("strong", {}, d.name), h("i", { class: "meter", "aria-hidden": "true" }, h("i", { style: `width:${12 + 88 * (d.average - low) / span}%` })), h("span", {}, number(d.average, 3)), icon("next"))))));
+        h("span", {}, h("strong", {}, d.name), h("small", {}, plural(d.n_stations, "posto", "postos"))), h("i", { class: "meter", "aria-hidden": "true" }, h("i", { style: `width:${12 + 88 * (d.average - low) / span}%` })), h("span", { class: "nb" }, euros(d.average)), icon("next"))))));
   }
 
   async function search() {
@@ -209,7 +252,7 @@ export function home(root, params, setParams) {
       place = await field.resolve();
       save();
       await around();
-      if (window.innerWidth < 900) root.querySelector(".stage").scrollIntoView({ behavior: "smooth", block: "start" });
+      show();
     } catch (e) { panel.replaceChildren(errorBox(e)); panel.scrollIntoView({ block: "nearest" }); }
   }
 
@@ -230,9 +273,7 @@ export function home(root, params, setParams) {
           nearest && h("p", {}, `O posto mais próximo é ${fullName(nearest)}, a ${distance(nearest.distance_km)}: `, h("b", {}, euros(nearest.price)), "."), also),
       h("fieldset", {}, h("legend", {}, "Distância máxima"), h("div", { class: "chips" }, RADII.map((r) => h("button", { type: "button", class: "chip", "aria-pressed": String(r === radius), onclick: () => { radius = r; save(); around().catch((e) => panel.replaceChildren(errorBox(e))); } }, `${r} km`)))),
       stations.length > 0 && h("h2", {}, `${plural(stations.length, "posto", "postos")} a menos de ${radius} km`),
-      stations.length > LIST && h("p", { class: "meta" }, `Os ${LIST} mais baratos. Os outros estão no mapa.`),
-      h("ol", { class: "rows" }, stations.slice(0, LIST).map((s) => row(s, [distance(s.distance_km), s.municipality, s.suspect && "preço suspeito", s.stale && "preço antigo", s.open_now === false && "fechado agora"].filter(Boolean).join(", ")))));
-    panel.parentElement.scrollTop = 0;
+      ...rows(stations, (s) => [distance(s.distance_km), s.municipality, s.suspect && "preço suspeito", s.stale && "preço antigo", s.open_now === false && "fechado agora"].filter(Boolean).join(", ")));
   }
 
   function below() {

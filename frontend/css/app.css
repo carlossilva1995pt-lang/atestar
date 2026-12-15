@@ -110,7 +110,8 @@ details.options summary { cursor: pointer; padding: 10px 0; font-weight: 650; co
 .row:hover { background: var(--mint); } .row .icon { color: #8fb3a1; }
 .row strong { display: block; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; } .row small { color: var(--soft); font-size: 14px; }
 .row .price { font-size: 17px; padding: 5px 9px 3px; border-radius: 9px; border: 1.5px solid var(--green); }
-.row.district { min-height: 48px; grid-template-columns: 8.2em minmax(0, 1fr) auto auto; } .row.district > span { font-weight: 750; }
+.row.district { grid-template-columns: 8.2em minmax(0, 1fr) auto auto; } .row.district > .nb { font-weight: 750; }
+.more { justify-self: stretch; }
 .meter { display: block; height: 8px; border-radius: 9px; background: var(--mint); } .meter i { display: block; height: 100%; border-radius: 9px; background: #6fcf97; }
 .ways { padding: 48px 16px; background: var(--mint); }
 .ways > * { max-width: 1132px; margin-inline: auto; } .ways > h2 { font-size: 28px; font-weight: 800; letter-spacing: -.02em; }
@@ -157,15 +158,18 @@ body .leaflet-container { font: inherit; font-size: 14px; background: #e6f1ea; }
 .leaflet-bar { border: 0 !important; border-radius: 12px; overflow: hidden; box-shadow: var(--lift) !important; }
 .leaflet-bar a { width: 44px !important; height: 44px !important; line-height: 44px !important; color: var(--green) !important; font-size: 22px !important; }
 body .pin { background: none; border: 0; }
-.pin > div { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 5px; padding: 5px 9px 3px; border-radius: 99px; background: #fff; border: 1.5px solid var(--green); color: #07592f; font-size: 14px; line-height: 1.25; white-space: nowrap; box-shadow: 0 2px 6px rgb(16 80 48 / .22); }
+/* A label: the price on colour, and the number of stations on white below it. */
+.pin > div { position: absolute; transform: translate(-50%, -50%); overflow: hidden; border-radius: 11px; background: #fff; border: 1.5px solid var(--green); color: #07592f; text-align: center; white-space: nowrap; line-height: 1.2; box-shadow: 0 2px 6px rgb(16 80 48 / .22); }
+.pin > div > div { padding: 5px 9px 3px; }
 .pin:hover > div { box-shadow: 0 0 0 3px rgb(24 165 88 / .35); }
-.pin b { font-weight: 800; } .pin span { font-size: 13px; font-weight: 600; opacity: .85; }
-.pin.low > div, .row .price.low { background: var(--green); border-color: var(--green); color: #fff; } .pin.low span { opacity: 1; }
+.pin b { display: block; font-size: 15px; font-weight: 800; } .pin span { display: block; font-size: 12px; font-weight: 650; }
+.pin em { font-size: 12px; font-style: normal; font-weight: 600; }
+.pin small { display: block; padding: 3px 8px 1px; background: #fff; color: var(--soft); font-size: 12px; font-weight: 600; border-top: 1px solid var(--line); }
+.pin.low > div, .row .price.low { background: var(--green); border-color: var(--green); color: #fff; }
 .pin.high > div, .row .price.high { background: var(--high-bg); border-color: #e3ae4f; color: var(--high); } .row .price.mid { color: #07592f; }
 .pin.odd > div, .row .price.odd { background: var(--bad-bg); border-color: #e7a39d; color: var(--bad); }
-.pin.area > div { flex-direction: column; gap: 0; border-radius: 12px; padding: 4px 8px 2px; line-height: 1.15; } .pin.area span { font-size: 12px; }
 .pin.left > div { transform: translate(-100%, -50%); } .pin.right > div { transform: translate(0, -50%); }
-.pin.best > div { font-size: 17px; } .pin.active > div { box-shadow: 0 0 0 3px #ffc65c; }
+.pin.best b { font-size: 17px; } .pin.active > div { box-shadow: 0 0 0 3px #ffc65c; }
 body .leaflet-popup-content-wrapper { border-radius: 16px; box-shadow: var(--lift); color: var(--ink); } body .leaflet-popup-content { margin: 16px; line-height: 1.4; font-size: 15px; }
 body .leaflet-popup-content p { margin: 0; } body .leaflet-container a.leaflet-popup-close-button { width: 44px; height: 44px; line-height: 44px; font-size: 22px; color: var(--soft); }
 .bubble .price { font-size: 26px; color: var(--green); margin-bottom: 6px; } .bubble .meta { font-size: 14px; } .leaflet-container .bubble .primary { color: #fff; width: 100%; margin-top: 4px; }
@@ -175,6 +179,8 @@ body .leaflet-popup-content p { margin: 0; } body .leaflet-container a.leaflet-p
 .prose p, .prose li { margin-bottom: 10px; } .prose .lead { font-size: 20px; color: #35564a; } .prose ul, .prose ol { margin: 0; padding-left: 22px; }
 .example { background: var(--mint); padding: 16px; border-radius: 14px; }
 
+@media (max-width: 899px) { .key { position: static; max-width: none; border-radius: 0; box-shadow: none; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .pin.area small, .pin.area em { display: none; } }  /* no room on a phone: the legend and the list say it */
 @media (max-width: 699px) {
   body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
   .top { height: 54px; padding: 0 16px; border: 0; } .logo { font-size: 23px; } .logo img { width: 28px; height: 28px; }
@@ -195,10 +201,12 @@ body .leaflet-popup-content p { margin: 0; } body .leaflet-container a.leaflet-p
   .ways ul { grid-template-columns: repeat(3, 1fr); } .intro { padding: 24px 24px 16px; } .panel-body { padding: 24px; }
 }
 @media (min-width: 900px) {
-  .home { height: calc(100vh - 65px); min-height: 600px; grid-template: auto minmax(0, 1fr) / 420px minmax(0, 1fr); }
+  /* One scroll for the whole page: the map waits beside the list until the list ends. */
+  .top { position: sticky; top: 0; z-index: 1300; }
+  .home { grid-template: auto 1fr / 420px minmax(0, 1fr); }
   .intro { grid-area: 1 / 1; padding-bottom: 18px; border-bottom: 1px solid var(--line); } .intro h1 { font-size: 32px; }
-  .stage { grid-area: 1 / 2 / 3 / 3; } .map.big { height: 100%; }
-  .panel { grid-area: 2 / 1; overflow: auto; } .key { left: 16px; bottom: 16px; } .whole { left: 16px; top: 16px; }
+  .stage { grid-area: 1 / 2 / 3 / 3; position: sticky; top: 64px; align-self: start; } .map.big { height: calc(100vh - 64px); min-height: 480px; }
+  .panel { grid-area: 2 / 1; } .panel-body { scroll-margin-top: 64px; } .key { left: 16px; bottom: 16px; } .whole { left: 16px; top: 16px; }
   .planner { grid-template-columns: 370px minmax(0, 1fr); align-items: start; gap: 28px; }
   .split .map { height: 420px; } .ways { padding-block: 64px; }
 }

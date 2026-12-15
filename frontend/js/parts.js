@@ -1,5 +1,5 @@
 // Interface pieces used by more than one screen.
-import { api, directions, euros, fullName, h, icon, number, store, when } from "./util.js";
+import { api, directions, euros, fullName, h, icon, store, when } from "./util.js";
 
 export const context = { fuels: [], meta: null };
 export const fuelById = (id) => context.fuels.find((f) => f.id === Number(id));
@@ -179,7 +179,7 @@ export async function drawMap(el, { stations, best, places = [], line, radiusKm 
     bounds.extend([s.lat, s.lon]);
     const isBest = s.id === best?.id;
     const marker = L.marker([s.lat, s.lon], {
-      icon: L.divIcon({ className: `pin ${isBest ? "low best" : "mid"}`, iconSize: [0, 0], html: h("div", {}, h("b", {}, number(s.price, 3))) }),
+      icon: L.divIcon({ className: `pin ${isBest ? "low best" : "mid"}`, iconSize: [0, 0], html: h("div", {}, h("div", {}, h("b", {}, euros(s.price)))) }),
       zIndexOffset: isBest ? 1000 : 0, title: `${s.name}, ${euros(s.price)}`, alt: `${s.name}, ${euros(s.price)}`,
     }).on("click keypress", (e) => { if (e.type === "click" || e.originalEvent.key === "Enter") choose(s, marker); }).addTo(map);
   });
