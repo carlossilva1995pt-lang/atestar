@@ -73,7 +73,13 @@ select.chip.on { background: var(--green) no-repeat right 13px center / 18px; ba
 .fuel .chip { padding-inline: 4px; width: 100%; white-space: nowrap; } .fuel select.chip { grid-column: span 2; padding-inline: 18px 40px; } select.chip option { color: var(--ink); background: #fff; }
 .slider-head { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; } .slider-head output { font-weight: 750; color: var(--green); }
 input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--green); cursor: pointer; }
-details.options summary { cursor: pointer; padding: 10px 0; font-weight: 650; color: var(--green); }
+details.options { border: 1.5px solid #b5d3c3; border-radius: 14px; background: var(--mint); }
+details.options summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 13px; }
+details.options summary::-webkit-details-marker { display: none; } details.options summary:hover { background: var(--mint2); }
+details.options summary > .icon { color: var(--green); } details.options summary > .icon:last-child { transition: transform .15s; transform: rotate(90deg); } details.options[open] summary > .icon:last-child { transform: rotate(-90deg); }
+details.options strong { display: block; font-weight: 700; color: var(--green); line-height: 1.3; } details.options small { display: block; color: var(--soft); font-size: 14px; line-height: 1.35; margin-top: 2px; }
+.invite { color: var(--green); font-weight: 650; } details[open] .invite { display: none; }
+.options-body { padding: 4px 14px 16px; } .options-body p { color: var(--soft); font-size: 14px; margin-bottom: 12px; }
 .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
 
 /* Searchable list */

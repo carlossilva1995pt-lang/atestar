@@ -1,11 +1,11 @@
-import { api, distance, duration, euros, h, number, store, when } from "./util.js";
+import { api, distance, duration, euros, h, icon, number, store, when } from "./util.js";
 import { answer, context, drawMap, errorBox, fuelField, fuelName, named, placeField, previewMap, readPlace, reveal, startFuel, stationCard, unit, writePlace } from "./parts.js";
 
 const MAX_DETOUR = 10;
 const OPTIONS = {
+  consumption: { label: "Consumo (L/100 km)", value: 6, min: 1, max: 50, step: .1 },
   litres: { label: "Litros a abastecer", value: 40, min: 1, max: 200 },
   fill_min: { label: "Minutos a abastecer", value: 5, min: 0, max: 60 },
-  consumption: { label: "Consumo (L/100 km)", value: 6, min: 1, max: 50, step: .1 },
   time_value: { label: "Valor do seu tempo (€/hora)", value: 10, min: 0, max: 200 },
   range_km: { label: "Autonomia atual (km)", value: "", min: 1, max: 2000, placeholder: "Opcional" },
 };
@@ -23,8 +23,15 @@ export function route(root, params, setParams) {
   const destination = placeField({ id: "to", label: "Destino", value: to, locate: false, onpick: chosen });
   const fuel = fuelField(startFuel(params.get("fuel")), () => { rerun(); if (!preview.hidden) dots(); });
   const options = Object.entries(OPTIONS).map(([name, o]) => h("div", { class: "field" }, h("label", { for: name }, o.label),
-    h("input", { type: "number", inputmode: "decimal", id: name, name, min: String(o.min), max: String(o.max), step: String(o.step || 1), placeholder: o.placeholder,
+    h("input", { type: "number", inputmode: "decimal", id: name, name, min: String(o.min), max: String(o.max), step: String(o.step || 1), placeholder: o.placeholder, oninput: describe, onchange: (e) => e.target.checkValidity() && rerun(),
       value: String(params.get(name) ?? saved.options?.[name] ?? o.value) })));
+  /** What the sums assume, on the closed box: shows there is something to adjust. */
+  const assumed = h("small", {});
+  function describe() {
+    const value = (name) => String(Number(options.map((el) => el.querySelector("input")).find((el) => el.name === name).value || OPTIONS[name].value)).replace(".", ",");
+    assumed.replaceChildren(`A contar com ${value("consumption")}\u00a0L/100\u00a0km e ${value("litres")}\u00a0litros. `, h("span", { class: "invite" }, "Toque para mudar."));
+  }
+  describe();
   const asked = params.get("desvio") ?? saved.detour ?? MAX_DETOUR;
   const detourText = (n) => (n === 0 ? "sem desvio" : `até ${n} min`);
   const output = h("output", { for: "detour" });
@@ -54,7 +61,8 @@ export function route(root, params, setParams) {
   }
   const form = h("form", { onsubmit: (e) => { e.preventDefault(); run(true); } }, origin.el, destination.el, fuel.el,
     h("div", { class: "field" }, h("div", { class: "slider-head" }, h("label", { for: "detour" }, "Desvio que aceita"), output), slider),
-    h("details", { class: "options wide" }, h("summary", {}, "Litros, consumo, tempo e autonomia"), h("div", { class: "options-grid" }, options)), button);
+    h("details", { class: "options wide" }, h("summary", {}, icon("car"), h("span", {}, h("strong", {}, "Ajuste ao seu carro"), assumed), icon("next")),
+      h("div", { class: "options-body" }, h("p", {}, "Quanto mais certos os valores, mais certa a poupança. O consumo costuma aparecer no computador de bordo."), h("div", { class: "options-grid" }, options))), button);
   root.append(h("header", { class: "page-head" }, h("h1", {}, "Onde compensa parar na sua viagem?"), h("p", {}, "Diga de onde parte e para onde vai. Comparamos o preço, o tempo do desvio e o que poupa.")));
   if (!context.meta.routing) {
     root.append(h("p", { class: "notice warn" }, "O cálculo de trajetos ainda não está disponível. Entretanto, veja os preços perto de si ou por região."));
