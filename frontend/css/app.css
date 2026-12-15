@@ -1,5 +1,7 @@
+/* Our copy of Overpass has its vertical metrics changed so capitals sit in the middle
+   of the line. The original sits a tenth of an em too high in buttons and labels. */
 @font-face {
-  font-family: Overpass; src: url(../fonts/overpass.woff2) format("woff2");
+  font-family: Overpass; src: url(../fonts/overpass.woff2?v=2) format("woff2");
   font-weight: 100 900; font-display: swap;
 }
 :root {
@@ -58,10 +60,17 @@ button { cursor: pointer; }
 .alternatives:empty { display: none; }
 .alternatives button { min-height: 44px; padding: 4px 12px; font-size: 15px; background: #fff; border: 1px solid var(--line); border-radius: 10px; text-align: left; color: var(--ink); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.chip { display: inline-flex; align-items: center; min-height: 44px; padding: 2px 15px; border-radius: 99px; border: 1.5px solid #b5d3c3; background: #fff; font-weight: 650; font-size: 16px; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 15px; border-radius: 99px; border: 1.5px solid #b5d3c3; background: #fff; font-weight: 650; font-size: 16px; }
 .chip:hover { background: var(--mint); }
 .chip[aria-pressed=true], .chip.on { background: var(--green); border-color: var(--green); color: #fff; }
-select.chip { max-width: 190px; } select.chip option { color: var(--ink); background: #fff; }
+select.chip {
+  appearance: none; width: 190px; padding-right: 40px; cursor: pointer; text-overflow: ellipsis;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b8043' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9.5 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 13px center / 18px;
+}
+select.chip.on { background: var(--green) no-repeat right 13px center / 18px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9.5 6 6 6-6'/%3E%3C/svg%3E"); }
+/* Fuels: two even rows, three on top and GPL plus the list below. */
+.fuel .chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.fuel .chip { padding-inline: 4px; width: 100%; white-space: nowrap; } .fuel select.chip { grid-column: span 2; padding-inline: 18px 40px; } select.chip option { color: var(--ink); background: #fff; }
 .slider-head { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; } .slider-head output { font-weight: 750; color: var(--green); }
 input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--green); cursor: pointer; }
 details.options summary { cursor: pointer; padding: 10px 0; font-weight: 650; color: var(--green); }
@@ -112,7 +121,7 @@ details.options summary { cursor: pointer; padding: 10px 0; font-weight: 650; co
 .row { width: 100%; min-height: 58px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 4px; background: none; border: 0; text-align: left; border-radius: 10px; }
 .row:hover { background: var(--mint); } .row .icon { color: #8fb3a1; }
 .row strong { display: block; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; } .row small { color: var(--soft); font-size: 14px; }
-.row .price { font-size: 17px; padding: 5px 9px 3px; border-radius: 9px; border: 1.5px solid var(--green); }
+.row .price { font-size: 17px; padding: 4px 9px; border-radius: 9px; border: 1.5px solid var(--green); }
 .row.district { grid-template-columns: 8.2em minmax(0, 1fr) auto auto; } .row.district > .nb { font-weight: 750; }
 .more { justify-self: stretch; }
 .meter { display: block; height: 8px; border-radius: 9px; background: var(--mint); } .meter i { display: block; height: 100%; border-radius: 9px; background: #6fcf97; }
@@ -137,7 +146,7 @@ details.options summary { cursor: pointer; padding: 10px 0; font-weight: 650; co
 .price { font-size: 23px; font-weight: 800; line-height: 1.1; white-space: nowrap; letter-spacing: -.02em; } .price small { font-size: 15px; font-weight: 600; letter-spacing: 0; }
 .card h3, .bubble h3 { font-size: 18px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; } .tags:empty { display: none; }
-.tag { font-size: 14px; font-weight: 650; padding: 3px 10px 2px; border-radius: 99px; background: #f1f5f3; }
+.tag { font-size: 14px; font-weight: 650; padding: 2px 10px; border-radius: 99px; background: #f1f5f3; }
 .tag.warn { background: var(--warn-bg); color: var(--warn); } .tag.bad { background: var(--bad-bg); color: var(--bad); } .tag.good { background: var(--green); color: #fff; }
 .card-foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-top: 10px; }
 .card details { flex: 1; min-width: 0; } .card summary, .bubble summary { cursor: pointer; padding: 10px 0; color: var(--green); font-weight: 650; font-size: 15px; }
@@ -164,11 +173,11 @@ body .leaflet-container { font: inherit; font-size: 14px; background: #e6f1ea; }
 body .pin { background: none; border: 0; }
 /* A label: the price on colour, and the number of stations on white below it. */
 .pin > div { position: absolute; transform: translate(-50%, -50%); overflow: hidden; border-radius: 11px; background: #fff; border: 1.5px solid var(--green); color: #07592f; text-align: center; white-space: nowrap; line-height: 1.2; box-shadow: 0 2px 6px rgb(16 80 48 / .22); }
-.pin > div > div { padding: 5px 9px 3px; }
+.pin > div > div { padding: 4px 9px; }
 .pin:hover > div { box-shadow: 0 0 0 3px rgb(24 165 88 / .35); }
 .pin b { display: block; font-size: 15px; font-weight: 800; } .pin span { display: block; font-size: 12px; font-weight: 650; }
 .pin em { font-size: 12px; font-style: normal; font-weight: 600; }
-.pin small { display: block; padding: 3px 8px 1px; background: #fff; color: var(--soft); font-size: 12px; font-weight: 600; border-top: 1px solid var(--line); }
+.pin small { display: block; padding: 2px 8px; background: #fff; color: var(--soft); font-size: 12px; font-weight: 600; border-top: 1px solid var(--line); }
 .pin.low > div, .row .price.low { background: var(--green); border-color: var(--green); color: #fff; }
 .pin.high > div, .row .price.high { background: var(--high-bg); border-color: #e3ae4f; color: var(--high); } .row .price.mid { color: #07592f; }
 .pin.odd > div, .row .price.odd { background: var(--bad-bg); border-color: #e7a39d; color: var(--bad); }
@@ -192,8 +201,7 @@ body .leaflet-popup-content p { margin: 0; } body .leaflet-container a.leaflet-p
   nav a { flex-direction: column; justify-content: center; gap: 1px; min-height: 55px; padding: 0; font-size: 13px; border-radius: 14px; }
   main { padding: 16px; } .page-head { margin-bottom: 18px; }
   .intro { padding-top: 6px; } .intro legend { position: absolute; clip-path: inset(50%); }
-  .intro .chips, .planner .fuel .chips, .across .fuel .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 3px 16px; scrollbar-width: none; } .intro .chips { margin-top: 0; } .chip { flex: none; }
-  .planner .fuel .chips, .across .fuel .chips { margin-inline: -20px; padding-inline: 20px; }
+  .intro .chips { margin-top: 0; } .fuel .chip { font-size: 15px; } .planner .fuel .chip, .across .fuel .chip { font-size: 14.5px; }
   .intro label { position: absolute; clip-path: inset(50%); } .intro .locate { min-height: 36px; }
   thead { position: absolute; clip-path: inset(50%); height: 1px; overflow: hidden; }
   tbody tr { display: grid; grid-template-columns: 1fr 1fr; padding: 14px 0; border-top: 1px solid var(--line); gap: 6px 14px; }
@@ -212,6 +220,10 @@ body .leaflet-popup-content p { margin: 0; } body .leaflet-container a.leaflet-p
   .stage { grid-area: 1 / 2 / 3 / 3; position: sticky; top: 64px; align-self: start; } .map.big { height: calc(100vh - 64px); min-height: 480px; }
   .panel { grid-area: 2 / 1; } .panel-body { scroll-margin-top: 64px; } .key { left: 16px; bottom: 16px; } .whole { left: 16px; top: 16px; }
   .planner { grid-template-columns: 370px minmax(0, 1fr); align-items: start; gap: 28px; }
+  .across .fuel .chips { grid-template-columns: repeat(3, auto) auto minmax(130px, 1fr); } .across .fuel .chip { padding-inline: 14px; } .across .fuel select.chip { grid-column: auto; padding-right: 38px; }
   .split .map { height: 420px; } .preview .map { height: 520px; } .ways { padding-block: 64px; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* Very small phones: two fuels per row, the list on its own row. */
+@media (max-width: 370px) { .fuel .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
