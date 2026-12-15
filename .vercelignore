@@ -6,3 +6,5 @@ backend/tests
 *.db-wal
 .env
 .venv
+.articles
+HANDOVER.md

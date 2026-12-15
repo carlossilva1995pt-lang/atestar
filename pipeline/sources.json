@@ -1,0 +1,25 @@
+{
+  "_note": "News sites searched for the weekly outlook. `group` joins titles of the same owner, so they count as one voice. robots.txt is checked again on every run; see HANDOVER.md for sites that must not be added.",
+  "sources": [
+    {"publisher": "ECO", "hosts": ["eco.sapo.pt"],
+     "feeds": ["https://eco.sapo.pt/topico/combustiveis/feed/", "https://eco.sapo.pt/sitemap-news.xml"]},
+    {"publisher": "Executive Digest", "hosts": ["executivedigest.sapo.pt"],
+     "feeds": ["https://executivedigest.sapo.pt/news-sitemap.xml"]},
+    {"publisher": "RTP", "hosts": ["www.rtp.pt"],
+     "feeds": ["https://www.rtp.pt/noticias/rss/economia"]},
+    {"publisher": "Observador", "hosts": ["observador.pt"],
+     "feeds": ["https://observador.pt/seccao/economia/feed/"]},
+    {"publisher": "Diário de Notícias", "group": "DN", "hosts": ["www.dn.pt"],
+     "feeds": ["https://www.dn.pt/news_sitemap.xml"]},
+    {"publisher": "Dinheiro Vivo", "group": "DN", "hosts": ["dinheirovivo.dn.pt"],
+     "feeds": ["https://dinheirovivo.dn.pt/feed"]},
+    {"publisher": "Jornal Económico", "hosts": ["jornaleconomico.sapo.pt"],
+     "feeds": ["https://jornaleconomico.sapo.pt/feed/"]},
+    {"publisher": "SAPO 24", "hosts": ["24noticias.sapo.pt"],
+     "feeds": ["https://24noticias.sapo.pt/tag/combustiveis/rss", "https://24noticias.sapo.pt/rss"]},
+    {"publisher": "Postal", "hosts": ["postal.pt"],
+     "feeds": ["https://postal.pt/news-sitemap.xml"]},
+    {"publisher": "Razão Automóvel", "hosts": ["www.razaoautomovel.com"],
+     "feeds": ["https://www.razaoautomovel.com/news-sitemap.xml"]}
+  ]
+}

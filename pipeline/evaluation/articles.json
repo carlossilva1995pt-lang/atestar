@@ -1,0 +1,2807 @@
+[
+ {
+  "url": "https://eco.sapo.pt/2026/03/02/%e2%9b%bd-gasoleo-ja-subiu-105-centimos-desde-o-inicio-do-ano-com-ataque-ao-irao-nao-fica-por-aqui/",
+  "publisher": "ECO",
+  "title": "⛽ Gasóleo já subiu 10,5 cêntimos desde o início do ano. Com ataque ao Irão não fica por aqui",
+  "published": "2026-03-02",
+  "is_forecast": true,
+  "effective_date": "2026-03-02",
+  "estimates": [
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 3,
+      "cents_high": 3
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 2,
+      "cents_high": 2
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 1.63,
+      "euros_high": 1.63
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 1.706,
+      "euros_high": 1.706
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://eco.sapo.pt/2026/03/03/combustiveis-devem-aumentar-dez-centimos-na-proxima-semana-apos-ataque-ao-irao/",
+  "publisher": "ECO",
+  "title": "Combustíveis devem aumentar dez cêntimos na próxima semana após ataque ao Irão",
+  "published": "2026-03-03",
+  "is_forecast": true,
+  "effective_date": "2026-03-09",
+  "estimates": [
+   {
+    "source": "Anarec",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 10,
+      "cents_high": 10
+     }
+    ],
+    "expected_prices": []
+   }
+  ]
+ },
+ {
+  "url": "http://dinheirovivo.dn.pt/economia/governo-faz-desconto-extraordinrio-de-355-cntimoslitro-no-isp-do-gasleo",
+  "publisher": "Dinheiro Vivo",
+  "title": "Governo faz desconto extraordinário de 3,55 cêntimos/litro no ISP do gasóleo. Montenegro admite mais medidas",
+  "published": "2026-03-06",
+  "is_forecast": true,
+  "effective_date": "2026-03-09",
+  "estimates": [
+   {
+    "source": "Government",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 23.4,
+      "cents_high": 23.4
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 7.4,
+      "cents_high": 7.4
+     }
+    ],
+    "expected_prices": []
+   }
+  ],
+  "note": "Above the 20-cent limit in the rules; the real rise was 18.7"
+ },
+ {
+  "url": "https://eco.sapo.pt/2026/03/06/%e2%9b%bd-combustiveis-disparam-diesel-sobe-23-centimos-e-gasolina-75-centimos-para-a-semana/",
+  "publisher": "ECO",
+  "title": "⛽ Combustíveis disparam. Diesel sobe 23 cêntimos e gasolina 7,5 cêntimos para a semana",
+  "published": "2026-03-06",
+  "is_forecast": true,
+  "effective_date": "2026-03-09",
+  "estimates": [
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 23,
+      "cents_high": 23
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 7.5,
+      "cents_high": 7.5
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 1.86,
+      "euros_high": 1.86
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 1.778,
+      "euros_high": 1.778
+     }
+    ]
+   },
+   {
+    "source": "sector",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 25,
+      "cents_high": 25
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 7,
+      "cents_high": 7
+     }
+    ],
+    "expected_prices": []
+   }
+  ],
+  "note": "Above the 20-cent limit in the rules; the real rise was 18.7"
+ },
+ {
+  "url": "https://eco.sapo.pt/2026/03/13/%e2%9b%bd-combustiveis-vao-subir-dez-centimos-na-proxima-semana/",
+  "publisher": "ECO",
+  "title": "⛽ Combustíveis voltam a disparar na próxima semana",
+  "published": "2026-03-13",
+  "is_forecast": true,
+  "effective_date": "2026-03-16",
+  "estimates": [
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 10,
+      "cents_high": 10
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 10,
+      "cents_high": 10
+     }
+    ],
+    "expected_prices": []
+   },
+   {
+    "source": "sector",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 10.5,
+      "cents_high": 10.5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 11,
+      "cents_high": 11
+     }
+    ],
+    "expected_prices": []
+   }
+  ]
+ },
+ {
+  "url": "https://eco.sapo.pt/2026/03/25/governo-vai-reduzir-em-dez-centimos-gasoleo-agricola/",
+  "publisher": "ECO",
+  "title": "Governo vai reduzir em dez cêntimos gasóleo agrícola",
+  "published": "2026-03-25",
+  "is_forecast": false,
+  "note": "Farm diesel tax"
+ },
+ {
+  "url": "http://dinheirovivo.dn.pt/economia/combustveis-devem-baixar-na-prxima-semana-mas-pouco",
+  "publisher": "Dinheiro Vivo",
+  "title": "Combustíveis devem baixar na próxima semana... mas pouco",
+  "published": "2026-03-27",
+  "is_forecast": true,
+  "effective_date": "2026-03-30",
+  "estimates": [
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -1,
+      "cents_high": -0.5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -2.5,
+      "cents_high": -2.5
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.055,
+      "euros_high": 2.06
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 1.904,
+      "euros_high": 1.904
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "http://dinheirovivo.dn.pt/economia/governo-mantm-desconto-no-isp-de-76-cntimos-no-gasleo-e-41-cntimos-na-gasolina",
+  "publisher": "Dinheiro Vivo",
+  "title": "Governo mantém desconto no ISP de 7,6 cêntimos no gasóleo e 4,1 cêntimos na gasolina",
+  "published": "2026-03-27",
+  "is_forecast": true,
+  "effective_date": "2026-03-30",
+  "estimates": [
+   {
+    "source": "Anarec",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -1,
+      "cents_high": -1
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -2.5,
+      "cents_high": -2.5
+     }
+    ],
+    "expected_prices": []
+   }
+  ]
+ },
+ {
+  "url": "https://jornaleconomico.sapo.pt/noticias/preco-dos-combustiveis-sobe-5-em-abril-em-cabo-verde/",
+  "publisher": "Jornal Económico",
+  "title": "Preço dos combustíveis sobe 5% em abril em Cabo Verde | Jornal Económico",
+  "published": "2026-04-02",
+  "is_forecast": false,
+  "note": "Cape Verde"
+ },
+ {
+  "url": "https://www.razaoautomovel.com/noticias/previsao-preco-combustiveis-gasoleo-gasolina-semana-14-2026-2/",
+  "publisher": "Razão Automóvel",
+  "title": "Gasóleo poderá bater recorde histórico na próxima semana",
+  "published": "2026-04-02",
+  "is_forecast": true,
+  "effective_date": "2026-04-06",
+  "estimates": [
+   {
+    "source": "sector",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 8,
+      "cents_high": 8
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 3.5,
+      "cents_high": 3.5
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.158,
+      "euros_high": 2.158
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 1.952,
+      "euros_high": 1.952
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "http://dinheirovivo.dn.pt/economia/gasleo-sobe-9-cntimos-e-gasolina-4-cntimos-na-prxima-semana",
+  "publisher": "Dinheiro Vivo",
+  "title": "Gasóleo sobe 9 cêntimos e gasolina 4 cêntimos na próxima semana",
+  "published": "2026-04-03",
+  "is_forecast": true,
+  "effective_date": "2026-04-06",
+  "estimates": [
+   {
+    "source": "Anarec",
+    "scope": "average",
+    "includes_tax_change": "yes",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 9,
+      "cents_high": 9
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 4,
+      "cents_high": 4
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.16,
+      "euros_high": 2.16
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 1.95,
+      "euros_high": 1.95
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://jornaleconomico.sapo.pt/noticias/combustiveis-gasoleo-sobe-8-centimos-e-gasolina-35-na-proxima-semana/",
+  "publisher": "Jornal Económico",
+  "title": "Combustíveis: Gasóleo sobe 8 cêntimos e gasolina 3,5 na próxima semana | Jornal Económico",
+  "published": "2026-04-03",
+  "is_forecast": true,
+  "effective_date": "2026-04-06",
+  "estimates": [
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 8,
+      "cents_high": 8
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 3.5,
+      "cents_high": 3.5
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.158,
+      "euros_high": 2.158
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 1.952,
+      "euros_high": 1.952
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://eco.sapo.pt/2026/04/08/revendedores-preveem-descida-dos-combustiveis-na-proxima-semana-apos-treguas-no-medio-oriente/",
+  "publisher": "ECO",
+  "title": "Revendedores já preveem descida dos combustíveis na próxima semana após tréguas no Médio Oriente",
+  "published": "2026-04-08",
+  "is_forecast": true,
+  "effective_date": "2026-04-13",
+  "estimates": [
+   {
+    "source": "Anarec",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": null,
+      "cents_high": null
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": null,
+      "cents_high": null
+     }
+    ],
+    "expected_prices": []
+   }
+  ]
+ },
+ {
+  "url": "https://postal.pt/auto/nova-descida-nos-combustiveis-ja-esta-em-vigor-mas-ha-locais-onde-os-precos-sao-ainda-mais-baixos/",
+  "publisher": "Postal",
+  "title": "Nova descida nos combustíveis já está em vigor, mas há locais onde os preços são ainda mais baixos",
+  "published": "2026-04-13",
+  "is_forecast": true,
+  "effective_date": "2026-04-13",
+  "estimates": [
+   {
+    "source": "Notícias ao Minuto",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -5.5,
+      "cents_high": -5.5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -3,
+      "cents_high": -3
+     }
+    ],
+    "expected_prices": []
+   }
+  ],
+  "note": "Second-hand: quotes Notícias ao Minuto; published on the Monday"
+ },
+ {
+  "url": "https://eco.sapo.pt/2026/04/15/galp-baixa-preco-dos-combustiveis-em-20-centimos-ate-15-maio/",
+  "publisher": "ECO",
+  "title": "Galp anuncia desconto de 20 cêntimos no preço dos combustíveis até 15 maio",
+  "published": "2026-04-15",
+  "is_forecast": false,
+  "note": "A brand's loyalty discount"
+ },
+ {
+  "url": "https://www.dn.pt/economia/gasleo-alivia-muito-esta-semana-mas-est-22-mais-caro-do-que-antes-da-guerra-e-a-gasolina-11-acima",
+  "publisher": "Diário de Notícias",
+  "title": "Gasóleo alivia muito esta semana, mas está 22% mais caro do que antes da guerra e a gasolina 11% acima",
+  "published": "2026-04-19",
+  "is_forecast": true,
+  "effective_date": "2026-04-20",
+  "estimates": [
+   {
+    "source": "publisher",
+    "scope": "average",
+    "includes_tax_change": "yes",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -13,
+      "cents_high": -13
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": null,
+      "cents_high": null
+     }
+    ],
+    "expected_prices": []
+   }
+  ]
+ },
+ {
+  "url": "https://www.rtp.pt/noticias/economia/preco-da-gasolina-sobe-25-centimos-e-do-gasoleo-desce-4-centimos-na-proxima-semana_n1736584",
+  "publisher": "RTP",
+  "title": "Preço da gasolina sobe 2,5 cêntimos e do gasóleo desce 4 cêntimos na próxima semana",
+  "published": "2026-04-24",
+  "is_forecast": true,
+  "effective_date": "2026-04-27",
+  "estimates": [
+   {
+    "source": "Anarec",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -4,
+      "cents_high": -4
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 2.5,
+      "cents_high": 2.5
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 1.928,
+      "euros_high": 1.928
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 1.921,
+      "euros_high": 1.921
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://postal.pt/auto/combustiveis-caros-onde-poupar-ate-20-centimos-por-litro/",
+  "publisher": "Postal",
+  "title": "Os combustíveis estão caros? Saiba onde pode poupar até quase 20 cêntimos por litro",
+  "published": "2026-04-28",
+  "is_forecast": false,
+  "note": "ERSE reference price and savings tips"
+ },
+ {
+  "url": "https://postal.pt/economia/combustiveis-disparar-partir-desta-data-estes-novos-precos/",
+  "publisher": "Postal",
+  "title": "Combustíveis vão 'disparar' a partir desta data e estes serão os novos preços",
+  "published": "2026-04-30",
+  "is_forecast": true,
+  "effective_date": "2026-05-04",
+  "estimates": [
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 9.5,
+      "cents_high": 9.5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 6,
+      "cents_high": 6
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.05,
+      "euros_high": 2.05
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 1.99,
+      "euros_high": 1.99
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://www.rtp.pt/noticias/economia/gasoleo-podera-baixar-nove-centimos-na-proxima-semana-e-a-gasolina-dois-centimos_n1739844",
+  "publisher": "RTP",
+  "title": "Gasóleo poderá baixar nove cêntimos na próxima semana e a gasolina dois cêntimos",
+  "published": "2026-05-08",
+  "is_forecast": true,
+  "effective_date": "2026-05-11",
+  "estimates": [
+   {
+    "source": "Anarec",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -9,
+      "cents_high": -9
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -2,
+      "cents_high": -2
+     }
+    ],
+    "expected_prices": []
+   }
+  ]
+ },
+ {
+  "url": "https://eco.sapo.pt/2026/05/15/%e2%9b%bdgasolina-vai-subir-mas-gasoleo-vai-descer-na-proxima-semana/",
+  "publisher": "ECO",
+  "title": "⛽Gasolina vai subir, mas gasóleo desce na próxima semana",
+  "published": "2026-05-15",
+  "is_forecast": true,
+  "effective_date": "2026-05-18",
+  "estimates": [
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -1,
+      "cents_high": -1
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 4,
+      "cents_high": 4
+     }
+    ],
+    "expected_prices": []
+   }
+  ]
+ },
+ {
+  "url": "https://jornaleconomico.sapo.pt/noticias/anarec-combustiveis-sobem-15-centimos-na-proxima-semana/",
+  "publisher": "Jornal Económico",
+  "title": "Anarec: Combustíveis sobem 1,5 cêntimos na próxima semana | Jornal Económico",
+  "published": "2026-05-22",
+  "is_forecast": true,
+  "effective_date": "2026-05-25",
+  "estimates": [
+   {
+    "source": "Anarec",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 1.5,
+      "cents_high": 1.5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 1.5,
+      "cents_high": 1.5
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 1.967,
+      "euros_high": 1.967
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 2.026,
+      "euros_high": 2.026
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://www.rtp.pt/noticias/economia/preco-do-gasoleo-e-da-gasolina-deve-descer-cerca-de-10-centimos-na-proxima-semana_n1744277",
+  "publisher": "RTP",
+  "title": "Preço do gasóleo e da gasolina deve descer cerca de 10 cêntimos na próxima semana",
+  "published": "2026-05-29",
+  "is_forecast": true,
+  "effective_date": "2026-06-01",
+  "estimates": [
+   {
+    "source": "Anarec",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -10,
+      "cents_high": -10
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -10,
+      "cents_high": -10
+     }
+    ],
+    "expected_prices": []
+   }
+  ]
+ },
+ {
+  "url": "http://dinheirovivo.dn.pt/economia/gasleo-baixa-trs-cntimos-e-gasolina-sobe-um-cntimo-na-prxima-semana-prev-anarec",
+  "publisher": "Dinheiro Vivo",
+  "title": "Gasóleo baixa três cêntimos e gasolina sobe um cêntimo na próxima semana, prevê Anarec",
+  "published": "2026-06-12",
+  "is_forecast": true,
+  "effective_date": "2026-06-15",
+  "estimates": [
+   {
+    "source": "Anarec",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -3,
+      "cents_high": -3
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 1,
+      "cents_high": 1
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 1.854,
+      "euros_high": 1.854
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 1.925,
+      "euros_high": 1.925
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://eco.sapo.pt/2026/06/12/%e2%9b%bdgasoleo-desce-para-a-semana-mas-gasolina-sobe/",
+  "publisher": "ECO",
+  "title": "⛽Gasóleo desce no inicio desta semana, mas gasolina sobe",
+  "published": "2026-06-12",
+  "is_forecast": true,
+  "effective_date": "2026-06-15",
+  "estimates": [
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -3,
+      "cents_high": -3
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 0.5,
+      "cents_high": 0.5
+     }
+    ],
+    "expected_prices": []
+   }
+  ]
+ },
+ {
+  "url": "https://www.dn.pt/economia/combustveis-sobem-na-prxima-semana-apesar-de-reduo-no-imposto-do-governo",
+  "publisher": "Diário de Notícias",
+  "title": "Combustíveis sobem na próxima semana apesar de redução no imposto do Governo",
+  "published": "2026-07-03",
+  "is_forecast": true,
+  "effective_date": "2026-07-06",
+  "estimates": [
+   {
+    "source": "sector",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 3,
+      "cents_high": 3
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 2,
+      "cents_high": 2
+     }
+    ],
+    "expected_prices": []
+   },
+   {
+    "source": "publisher",
+    "scope": "average",
+    "includes_tax_change": "yes",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 2.3,
+      "cents_high": 2.3
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 0.5,
+      "cents_high": 1.5
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 1.798,
+      "euros_high": 1.798
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 1.89,
+      "euros_high": 1.89
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://eco.sapo.pt/2026/07/07/ministra-do-ambiente-e-energia-espera-que-precos-dos-combustiveis-continuem-a-descer/",
+  "publisher": "ECO",
+  "title": "Ministra pede mais uma análise sobre descida dos preços dos combustíveis. Agora, ao regulador",
+  "published": "2026-07-07",
+  "is_forecast": false,
+  "note": "A hope, with no date or figure"
+ },
+ {
+  "url": "http://dinheirovivo.dn.pt/economia/preo-por-litro-de-gasleo-deve-subir-sete-cntimos-e-o-de-gasolina-trs-na-prxima-semana",
+  "publisher": "Dinheiro Vivo",
+  "title": "Preço por litro de gasóleo deve subir sete cêntimos e o de gasolina três na próxima semana",
+  "published": "2026-07-10",
+  "is_forecast": true,
+  "effective_date": "2026-07-13",
+  "estimates": [
+   {
+    "source": "Anarec",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 7,
+      "cents_high": 7
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 3,
+      "cents_high": 3
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 1.863,
+      "euros_high": 1.863
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 1.923,
+      "euros_high": 1.923
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://jornaleconomico.sapo.pt/noticias/preco-medio-semanal-da-erse-aumenta-15-na-gasolina-e-38-no-gasoleo/",
+  "publisher": "Jornal Económico",
+  "title": "Preço médio semanal da ERSE aumenta 1,5% na gasolina e 3,8% no gasóleo | Jornal Económico",
+  "published": "2026-07-13",
+  "is_forecast": false,
+  "note": "ERSE reference price"
+ },
+ {
+  "url": "https://jornaleconomico.sapo.pt/noticias/ministra-ameaca-impor-teto-aos-precos-dos-combustiveis/",
+  "publisher": "Jornal Económico",
+  "title": "Ministra ameaça impor teto aos preços dos combustíveis | Jornal Económico",
+  "published": "2026-07-18",
+  "is_forecast": false,
+  "note": "Politics"
+ },
+ {
+  "url": "https://jornaleconomico.sapo.pt/noticias/vem-ai-mais-subidas-nos-precos-dos-combustiveis-gasoleo-dispara/",
+  "publisher": "Jornal Económico",
+  "title": "Vêm aí mais subidas nos preços dos combustíveis: gasóleo dispara | Jornal Económico",
+  "published": "2026-07-24",
+  "is_forecast": true,
+  "effective_date": "2026-07-27",
+  "estimates": [
+   {
+    "source": "sector",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 9,
+      "cents_high": 9
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 3,
+      "cents_high": 3
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.057,
+      "euros_high": 2.057
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 2.0,
+      "euros_high": 2.0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://postal.pt/nacional/saiba-quanto-podem-mudar-os-precos-dos-combustiveis-na-proxima-semana/",
+  "publisher": "Postal",
+  "title": "Saiba quanto podem mudar os preços dos combustíveis na próxima semana",
+  "published": "2026-07-31",
+  "is_forecast": true,
+  "effective_date": "2026-08-03",
+  "estimates": [
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 2,
+      "cents_high": 2
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -1,
+      "cents_high": -1
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.063,
+      "euros_high": 2.063
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 2.15,
+      "euros_high": 2.15
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://www.rtp.pt/noticias/economia/gasoleo-devera-subir-2-centimos-e-gasolina-baixar-um-1-centimo-na-proxima-semana_n1756966",
+  "publisher": "RTP",
+  "title": "Gasóleo deverá subir 2 cêntimos e gasolina baixar um 1 cêntimo na próxima semana",
+  "published": "2026-07-31",
+  "is_forecast": true,
+  "effective_date": "2026-08-03",
+  "estimates": [
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 2,
+      "cents_high": 2
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -1,
+      "cents_high": -1
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.045,
+      "euros_high": 2.045
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 2.024,
+      "euros_high": 2.024
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://24noticias.sapo.pt/economia/artigos/combustiveis-deverao-baixar-ate-125-centimos-por-litro-na-proxima-semana",
+  "publisher": "SAPO 24",
+  "title": "Combustíveis deverão baixar até 12,5 cêntimos por litro na próxima semana - 24 Notícias",
+  "published": "2026-08-07",
+  "is_forecast": true,
+  "effective_date": "2026-08-10",
+  "estimates": [
+   {
+    "source": "sector",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -12,
+      "cents_high": -12
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -12.5,
+      "cents_high": -12.5
+     }
+    ],
+    "expected_prices": []
+   }
+  ]
+ },
+ {
+  "url": "https://observador.pt/2026/08/07/combustivel-devera-descer-mais-de-10-centimos-na-proxima-semana/",
+  "publisher": "Observador",
+  "title": "Combustível deverá descer mais de 10 cêntimos na próxima semana",
+  "published": "2026-08-07",
+  "is_forecast": true,
+  "effective_date": "2026-08-10",
+  "estimates": [
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -12,
+      "cents_high": -12
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -12.5,
+      "cents_high": -12.5
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 1.931,
+      "euros_high": 1.931
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 1.855,
+      "euros_high": 1.855
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://www.dn.pt/economia/preo-dos-combustveis-justificado-pelas-cotaes-internacionais-e-impostos",
+  "publisher": "Diário de Notícias",
+  "title": "Regulador não encontra abuso nas margens das gasolineiras e rejeita limites aos preços",
+  "published": "2026-08-14",
+  "is_forecast": false,
+  "note": "Regulator's study"
+ },
+ {
+  "url": "https://eco.sapo.pt/2026/08/28/%e2%9b%bdcombustiveis-com-tendencia-mista-saiba-como-ficarao-os-precos-na-proxima-semana/",
+  "publisher": "ECO",
+  "title": "⛽Combustíveis com tendência mista. Gasóleo desce 7,5 cêntimos e gasolina sobe 1,5 cêntimos na próxima semana",
+  "published": "2026-08-28",
+  "is_forecast": true,
+  "effective_date": "2026-08-31",
+  "estimates": [
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -7.5,
+      "cents_high": -7.5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 1.5,
+      "cents_high": 1.5
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 1.996,
+      "euros_high": 1.996
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 2.004,
+      "euros_high": 2.004
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://www.razaoautomovel.com/noticias/previsao-subida-preco-combustivies-semana-37-2026/",
+  "publisher": "Razão Automóvel",
+  "title": "Combustíveis podem ter aumento brutal para a semana",
+  "published": "2026-09-02",
+  "is_forecast": true,
+  "effective_date": "2026-09-07",
+  "estimates": [
+   {
+    "source": "SIC Notícias",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 14,
+      "cents_high": 14
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 7,
+      "cents_high": 7
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.162,
+      "euros_high": 2.162
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 2.091,
+      "euros_high": 2.091
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://observador.pt/2026/09/04/litro-de-gasoleo-deve-subir-15-centimos-e-gasolina-12-na-proxima-semana-segundo-estimativa-da-acp/",
+  "publisher": "Observador",
+  "title": "Litro de gasóleo deve subir 15 cêntimos e gasolina 12 na próxima semana, segundo estimativa da ACP",
+  "published": "2026-09-04",
+  "is_forecast": true,
+  "effective_date": "2026-09-07",
+  "estimates": [
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 15,
+      "cents_high": 15
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 12,
+      "cents_high": 12
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.169,
+      "euros_high": 2.169
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 2.142,
+      "euros_high": 2.142
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://eco.sapo.pt/2026/09/15/%e2%9b%bd-preco-eficiente-sobe-para-2239-euros-no-gasoleo-e-desce-para-209-euros-na-gasolina/",
+  "publisher": "ECO",
+  "title": "⛽ Preço eficiente sobe para 2,239 euros no gasóleo e desce para 2,09 euros na gasolina",
+  "published": "2026-09-15",
+  "is_forecast": false,
+  "note": "ERSE reference price, not a forecast"
+ },
+ {
+  "url": "https://eco.sapo.pt/2026/09/17/custo-de-reduzir-irs-e-bonus-nas-pensoes-podia-baixar-combustiveis-em-24-centimos/",
+  "publisher": "ECO",
+  "title": "Custo de reduzir IRS e bónus nas pensões “podia baixar combustíveis em 24 cêntimos”",
+  "published": "2026-09-17",
+  "is_forecast": false,
+  "note": "Hypothetical"
+ },
+ {
+  "url": "https://eco.sapo.pt/2026/09/18/%e2%9b%bdgasoleo-e-gasolina-com-subidas-quase-identicas-diesel-dispara-para-novos-maximos-na-proxima-semana/",
+  "publisher": "ECO",
+  "title": "⛽Gasóleo e gasolina com subidas quase idênticas. Diesel dispara para novos máximos na próxima semana",
+  "published": "2026-09-18",
+  "is_forecast": true,
+  "effective_date": "2026-09-21",
+  "estimates": [
+   {
+    "source": "Anecra",
+    "scope": "average",
+    "includes_tax_change": "yes",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 6.5,
+      "cents_high": 6.5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 5,
+      "cents_high": 5
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.217,
+      "euros_high": 2.217
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 2.122,
+      "euros_high": 2.122
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://www.razaoautomovel.com/noticias/preco-combustiveis-semana-40-2026/",
+  "publisher": "Razão Automóvel",
+  "title": "Combustíveis voltam a descer. Quanto vai pagar esta semana?",
+  "published": "2026-09-28",
+  "is_forecast": false,
+  "note": "Reports what already changed"
+ },
+ {
+  "url": "https://eco.sapo.pt/2026/10/02/consumo-de-combustiveis-cai-103-em-agosto-e-precos-sobem-ate-64/",
+  "publisher": "ECO",
+  "title": "Consumo de combustíveis cai 10,3% em agosto e preços sobem até 6,4%",
+  "published": "2026-10-02",
+  "is_forecast": true,
+  "effective_date": "2026-10-05",
+  "estimates": [
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -3,
+      "cents_high": -3
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -3,
+      "cents_high": -3
+     }
+    ],
+    "expected_prices": []
+   }
+  ],
+  "note": "Forecast is one sentence at the end"
+ },
+ {
+  "url": "https://observador.pt/2026/10/09/gasoleo-desce-ate-1-centimo-e-gasolina-sobe-cerca-de-5-centimos-na-proxima-semana/",
+  "publisher": "Observador",
+  "title": "Gasóleo desce até 1 cêntimo e gasolina sobe cerca de 5 cêntimos na próxima semana",
+  "published": "2026-10-09",
+  "is_forecast": true,
+  "effective_date": "2026-10-12",
+  "estimates": [
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -1,
+      "cents_high": -1
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 5,
+      "cents_high": 5
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.136,
+      "euros_high": 2.136
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 2.123,
+      "euros_high": 2.123
+     }
+    ]
+   },
+   {
+    "source": "Anarec",
+    "scope": "average",
+    "includes_tax_change": "yes",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -0.5,
+      "cents_high": -0.5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 4.5,
+      "cents_high": 4.5
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.141,
+      "euros_high": 2.141
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 2.118,
+      "euros_high": 2.118
+     }
+    ]
+   }
+  ],
+  "note": "Says diesel 'up to' one cent"
+ },
+ {
+  "url": "https://eco.sapo.pt/2026/10/12/gasolina-sobe-e-gasoleo-quase-nao-mexe/",
+  "publisher": "ECO",
+  "title": "Gasolina sobe e gasóleo quase não mexe",
+  "published": "2026-10-12",
+  "is_forecast": true,
+  "effective_date": "2026-10-12",
+  "estimates": [
+   {
+    "source": "Anarec",
+    "scope": "average",
+    "includes_tax_change": "yes",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -0.5,
+      "cents_high": -0.5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 4.5,
+      "cents_high": 4.5
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.15,
+      "euros_high": 2.15
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 2.126,
+      "euros_high": 2.126
+     }
+    ]
+   },
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -1,
+      "cents_high": -1
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 5,
+      "cents_high": 5
+     }
+    ],
+    "expected_prices": []
+   }
+  ]
+ },
+ {
+  "url": "https://jornaleconomico.sapo.pt/noticias/gasoleo-sobe-45-centimos-por-litro-a-partir-da-proxima-semana/",
+  "publisher": "Jornal Económico",
+  "title": "Gasóleo sobe 4 cêntimos por litro a esta segunda-feira | Jornal Económico",
+  "published": "2026-10-16",
+  "is_forecast": true,
+  "effective_date": "2026-10-19",
+  "estimates": [
+   {
+    "source": "Contas Poupança",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 4.5,
+      "cents_high": 4.5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -1.5,
+      "cents_high": -1.5
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.189,
+      "euros_high": 2.189
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 2.1,
+      "euros_high": 2.1
+     }
+    ]
+   },
+   {
+    "source": "publisher",
+    "scope": "average",
+    "includes_tax_change": "yes",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 4,
+      "cents_high": 4
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -0.5,
+      "cents_high": -0.5
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.189,
+      "euros_high": 2.189
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 2.1,
+      "euros_high": 2.1
+     }
+    ]
+   }
+  ],
+  "note": "The article's own dates are wrong (12 to 18 October); published Friday 16"
+ },
+ {
+  "url": "http://dinheirovivo.dn.pt/economia/preo-do-gasleo-sobe-ligeiramente-mas-alvio-na-gasolina-atenuado-pelo-isp",
+  "publisher": "Dinheiro Vivo",
+  "title": "Preço do gasóleo sobe ligeiramente mas alívio na gasolina é atenuado pelo ISP",
+  "published": "2026-10-23",
+  "is_forecast": true,
+  "effective_date": "2026-10-26",
+  "estimates": [
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 1,
+      "cents_high": 1
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -8,
+      "cents_high": -8
+     }
+    ],
+    "expected_prices": []
+   },
+   {
+    "source": "publisher",
+    "scope": "average",
+    "includes_tax_change": "yes",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 0.8,
+      "cents_high": 0.8
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -6.7,
+      "cents_high": -6.7
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.184,
+      "euros_high": 2.184
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 2.027,
+      "euros_high": 2.027
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "http://dinheirovivo.dn.pt/economia/preo-dos-combustveis-sobe-314-na-ue-em-setembro",
+  "publisher": "Dinheiro Vivo",
+  "title": "Preço dos combustíveis sobe 31,4% na UE em setembro",
+  "published": "2026-10-23",
+  "is_forecast": false,
+  "note": "Past EU statistics"
+ },
+ {
+  "url": "https://eco.sapo.pt/2026/10/23/gasolina-vai-descer-e-o-gasoleo-vai-subir-ligeiramente-na-proxima-semana/",
+  "publisher": "ECO",
+  "title": "⛽Gasolina vai descer e gasóleo vai subir ligeiramente na próxima semana",
+  "published": "2026-10-23",
+  "is_forecast": true,
+  "effective_date": "2026-10-26",
+  "estimates": [
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 1,
+      "cents_high": 1
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -8,
+      "cents_high": -8
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.185,
+      "euros_high": 2.185
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 2.015,
+      "euros_high": 2.015
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://observador.pt/2026/10/23/gasolina-tera-descida-acentuada-na-proxima-semana/",
+  "publisher": "Observador",
+  "title": "Gasolina terá descida acentuada na próxima semana",
+  "published": "2026-10-23",
+  "is_forecast": true,
+  "effective_date": "2026-10-26",
+  "estimates": [
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -8,
+      "cents_high": -8
+     }
+    ],
+    "expected_prices": []
+   }
+  ],
+  "note": "Final figure after tax is not given"
+ },
+ {
+  "url": "https://24noticias.sapo.pt/atualidade/artigos/gasoleo-volta-a-subir-na-proxima-semana-gasolina-fica-mais-barata",
+  "publisher": "SAPO 24",
+  "title": "Gasóleo volta a subir na próxima semana. Gasolina fica mais barata - 24 Notícias",
+  "published": "2026-10-29",
+  "is_forecast": true,
+  "effective_date": "2026-11-02",
+  "estimates": [
+   {
+    "source": "CNN Portugal",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 3.5,
+      "cents_high": 3.5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -2,
+      "cents_high": -2
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.219,
+      "euros_high": 2.219
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 2.095,
+      "euros_high": 2.095
+     }
+    ]
+   }
+  ],
+  "note": "Second-hand: quotes CNN Portugal"
+ },
+ {
+  "url": "https://executivedigest.sapo.pt/um-sobe-outro-desce-o-que-esperar-dos-precos-dos-combustiveis-para-a-semana/",
+  "publisher": "Executive Digest",
+  "title": "Um sobe, outro desce: O que esperar dos preços dos combustíveis para a semana?",
+  "published": "2026-10-30",
+  "is_forecast": true,
+  "effective_date": "2026-11-02",
+  "estimates": [
+   {
+    "source": "sector",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 2,
+      "cents_high": 2
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -3.5,
+      "cents_high": -3.5
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.21,
+      "euros_high": 2.21
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 1.998,
+      "euros_high": 1.998
+     }
+    ]
+   },
+   {
+    "source": "sector",
+    "scope": "low_cost",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 1.95,
+      "cents_high": 1.95
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -2.15,
+      "cents_high": -2.15
+     }
+    ],
+    "expected_prices": []
+   }
+  ]
+ },
+ {
+  "url": "https://eco.sapo.pt/2026/11/02/gasoleo-e-gasolina-persistem-acima-dos-dois-euros-por-litro-mas-um-desce-e-o-outro-sobe/",
+  "publisher": "ECO",
+  "title": "Gasóleo e gasolina persistem acima dos dois euros por litro, mas um desce e o outro sobe",
+  "published": "2026-11-02",
+  "is_forecast": true,
+  "effective_date": "2026-11-02",
+  "estimates": [
+   {
+    "source": "Anarec",
+    "scope": "average",
+    "includes_tax_change": "yes",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 2,
+      "cents_high": 2
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -2.5,
+      "cents_high": -2.5
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.209,
+      "euros_high": 2.209
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 2.015,
+      "euros_high": 2.015
+     }
+    ]
+   },
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 2.5,
+      "cents_high": 2.5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -2.5,
+      "cents_high": -2.5
+     }
+    ],
+    "expected_prices": []
+   },
+   {
+    "source": "sector",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 2,
+      "cents_high": 2
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -3.5,
+      "cents_high": -3.5
+     }
+    ],
+    "expected_prices": []
+   }
+  ],
+  "note": "Published on the Monday itself"
+ },
+ {
+  "url": "https://jornaleconomico.sapo.pt/noticias/gasoleo-agricola-mais-15-milhoes-desconto-fica-em-10-centimos-leia-aqui-o-je-diario/",
+  "publisher": "Jornal Económico",
+  "title": "Gasóleo agrícola: mais 15 milhões, desconto fica em 10 cêntimos. Leia aqui o JE Diário | Jornal Económico",
+  "published": "2026-11-05",
+  "is_forecast": false,
+  "note": "Farm diesel subsidy"
+ },
+ {
+  "url": "https://jornaleconomico.sapo.pt/noticias/litro-de-gasolina-desce-125-centimos-e-de-gasoleo-11-centimos-na-proxima-semana-diz-acp/",
+  "publisher": "Jornal Económico",
+  "title": "Gasóleo e gasolina ficam mais baratos esta segunda-feira | Jornal Económico",
+  "published": "2026-11-09",
+  "is_forecast": true,
+  "effective_date": "2026-11-09",
+  "estimates": [
+   {
+    "source": "publisher",
+    "scope": "average",
+    "includes_tax_change": "yes",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -9,
+      "cents_high": -9
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -9.5,
+      "cents_high": -9.5
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.075,
+      "euros_high": 2.075
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 1.846,
+      "euros_high": 1.846
+     }
+    ]
+   },
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -11,
+      "cents_high": -11
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -12.5,
+      "cents_high": -12.5
+     }
+    ],
+    "expected_prices": []
+   }
+  ],
+  "note": "Published on the Monday itself"
+ },
+ {
+  "url": "https://executivedigest.sapo.pt/menos-42-euros-por-deposito-gasoleo-deve-descer-7-centimos-na-proxima-segunda-feira-gasolina-tambem-baixa/",
+  "publisher": "Executive Digest",
+  "title": "Menos 4,2 euros por depósito: gasóleo deve descer 7 cêntimos na próxima segunda-feira. Gasolina também baixa",
+  "published": "2026-11-13",
+  "is_forecast": true,
+  "effective_date": "2026-11-16",
+  "estimates": [
+   {
+    "source": "sector",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -7,
+      "cents_high": -7
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -2,
+      "cents_high": -2
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.055,
+      "euros_high": 2.055
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 1.891,
+      "euros_high": 1.891
+     }
+    ]
+   },
+   {
+    "source": "sector",
+    "scope": "low_cost",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -5.97,
+      "cents_high": -5.97
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -1.83,
+      "cents_high": -1.83
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.065,
+      "euros_high": 2.065
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 1.893,
+      "euros_high": 1.893
+     }
+    ]
+   }
+  ],
+  "note": "Says 'up to'"
+ },
+ {
+  "url": "https://executivedigest.sapo.pt/quanto-deveria-pagar-pela-gasolina-e-pelo-gasoleo-esta-semana-preco-eficiente-desce-e-erse-mostra-as-contas/",
+  "publisher": "Executive Digest",
+  "title": "Quanto deveria pagar pela gasolina e pelo gasóleo esta semana? Preço eficiente desce e ERSE mostra as contas",
+  "published": "2026-11-16",
+  "is_forecast": false,
+  "note": "ERSE reference price"
+ },
+ {
+  "url": "https://executivedigest.sapo.pt/tres-semanas-consecutivas-de-descidas-gasolina-e-gasoleo-ficam-mais-baratos-a-partir-da-proxima-segunda-feira/",
+  "publisher": "Executive Digest",
+  "title": "Três semanas consecutivas de descidas: gasolina e gasóleo ficam mais baratos a partir da próxima segunda-feira",
+  "published": "2026-11-19",
+  "is_forecast": true,
+  "effective_date": "2026-11-23",
+  "estimates": [
+   {
+    "source": "sector",
+    "scope": "low_cost",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -2.76,
+      "cents_high": -2.76
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -3.57,
+      "cents_high": -3.57
+     }
+    ],
+    "expected_prices": []
+   },
+   {
+    "source": "SIC Notícias",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -3,
+      "cents_high": -3
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -4.5,
+      "cents_high": -4.5
+     }
+    ],
+    "expected_prices": []
+   }
+  ]
+ },
+ {
+  "url": "https://executivedigest.sapo.pt/gasoleo-e-gasolina-voltam-a-baixar-esta-segunda-feira-encher-o-deposito-passa-a-custar-quase-10-euros-menos-do-que-ha-um-mes/",
+  "publisher": "Executive Digest",
+  "title": "Gasóleo e gasolina voltam a baixar esta segunda-feira: encher o depósito passa a custar quase 10 euros menos do que há um mês",
+  "published": "2026-11-23",
+  "is_forecast": true,
+  "effective_date": "2026-11-23",
+  "estimates": [
+   {
+    "source": "sector",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -5,
+      "cents_high": -5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -4.5,
+      "cents_high": -4.5
+     }
+    ],
+    "expected_prices": []
+   },
+   {
+    "source": "sector",
+    "scope": "low_cost",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -3.84,
+      "cents_high": -3.84
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -3.71,
+      "cents_high": -3.71
+     }
+    ],
+    "expected_prices": []
+   }
+  ],
+  "note": "Published on the Monday itself"
+ },
+ {
+  "url": "https://executivedigest.sapo.pt/preco-dos-combustiveis-sobe-295-na-ue-e-327-em-portugal-em-outubro/",
+  "publisher": "Executive Digest",
+  "title": "Preço dos combustíveis sobe 29,5% na UE e 32,7% em Portugal em outubro",
+  "published": "2026-11-23",
+  "is_forecast": false,
+  "note": "Past EU statistics"
+ },
+ {
+  "url": "https://executivedigest.sapo.pt/combustiveis-voltam-a-descer-na-proxima-semana-gasoleo-devera-ficar-abaixo-dos-dois-euros-por-litro/",
+  "publisher": "Executive Digest",
+  "title": "Combustíveis voltam a descer na próxima semana: gasóleo deverá ficar abaixo dos dois euros por litro",
+  "published": "2026-11-26",
+  "is_forecast": true,
+  "effective_date": "2026-11-30",
+  "estimates": [
+   {
+    "source": "sector",
+    "scope": "low_cost",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -7.31,
+      "cents_high": -7.31
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -3.53,
+      "cents_high": -3.53
+     }
+    ],
+    "expected_prices": []
+   },
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -4.5,
+      "cents_high": -4.5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -4.5,
+      "cents_high": -4.5
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 1.99,
+      "euros_high": 1.99
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://executivedigest.sapo.pt/governo-mexe-no-desconto-do-isp-e-altera-descida-dos-combustiveis-saiba-quanto-vao-baixar/",
+  "publisher": "Executive Digest",
+  "title": "Governo mexe no desconto do ISP e altera descida dos combustíveis. Saiba quanto vão baixar",
+  "published": "2026-11-27",
+  "is_forecast": true,
+  "effective_date": "2026-11-30",
+  "estimates": [
+   {
+    "source": "sector",
+    "scope": "average",
+    "includes_tax_change": "yes",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -7.5,
+      "cents_high": -7.5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -4.3,
+      "cents_high": -4.3
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 1.96,
+      "euros_high": 1.96
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 1.808,
+      "euros_high": 1.808
+     }
+    ]
+   },
+   {
+    "source": "sector",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -7.5,
+      "cents_high": -7.5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -4.5,
+      "cents_high": -4.5
+     }
+    ],
+    "expected_prices": []
+   }
+  ],
+  "note": "Net and first figure for diesel are the same in the article"
+ },
+ {
+  "url": "https://observador.pt/2026/11/27/gasoleo-desce-85-centimos-e-gasolina-5-centimos-na-proxima-semana/",
+  "publisher": "Observador",
+  "title": "Gasóleo desce 8,5 cêntimos e gasolina 5 cêntimos na próxima semana",
+  "published": "2026-11-27",
+  "is_forecast": true,
+  "effective_date": "2026-11-30",
+  "estimates": [
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -8.5,
+      "cents_high": -8.5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -5,
+      "cents_high": -5
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 1.95,
+      "euros_high": 1.95
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 1.801,
+      "euros_high": 1.801
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://www.dn.pt/economia/governo-corta-desconto-nos-combustveis-e-trava-descida-dos-preos-na-segunda-feira",
+  "publisher": "Diário de Notícias",
+  "title": "Governo corta desconto nos combustíveis e trava descida dos preços na segunda-feira",
+  "published": "2026-11-27",
+  "is_forecast": true,
+  "effective_date": "2026-11-30",
+  "estimates": [
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -8.5,
+      "cents_high": -8.5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -5,
+      "cents_high": -5
+     }
+    ],
+    "expected_prices": []
+   },
+   {
+    "source": "publisher",
+    "scope": "average",
+    "includes_tax_change": "yes",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -7.22,
+      "cents_high": -7.22
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -4.15,
+      "cents_high": -4.15
+     }
+    ],
+    "expected_prices": []
+   }
+  ]
+ },
+ {
+  "url": "https://executivedigest.sapo.pt/acabou-a-tregua-nos-combustiveis-gasoleo-e-gasolina-invertem-tendencia-e-vao-subir-de-preco-na-proxima-semana/",
+  "publisher": "Executive Digest",
+  "title": "Acabou a trégua nos combustíveis: gasóleo e gasolina invertem tendência e vão subir de preço na próxima semana",
+  "published": "2026-12-03",
+  "is_forecast": true,
+  "effective_date": "2026-12-07",
+  "estimates": [
+   {
+    "source": "sector",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 2.16,
+      "cents_high": 2.16
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 2.86,
+      "cents_high": 2.86
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.003,
+      "euros_high": 2.003
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 1.848,
+      "euros_high": 1.848
+     }
+    ]
+   }
+  ],
+  "note": "Rounded to 'up to 2' and 'up to 3' in the first paragraph"
+ },
+ {
+  "url": "http://dinheirovivo.dn.pt/economia/combustveis-voltam-a-subir-na-segunda-feira-apesar-do-reforo-no-desconto-do-isp",
+  "publisher": "Dinheiro Vivo",
+  "title": "Combustíveis voltam a subir na segunda-feira apesar do reforço no desconto do ISP",
+  "published": "2026-12-04",
+  "is_forecast": true,
+  "effective_date": "2026-12-07",
+  "estimates": [
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "yes",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 1.5,
+      "cents_high": 1.5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 4,
+      "cents_high": 4
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 1.994,
+      "euros_high": 1.994
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 1.858,
+      "euros_high": 1.858
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://postal.pt/nacional/vai-abastecer-gasolina-e-gasoleo-devem-subir-na-segunda-feira-mas-a-diferenca-no-deposito-depende-do-combustivel/",
+  "publisher": "Postal",
+  "title": "Vai abastecer? Gasolina e gasóleo devem subir na segunda-feira, mas a diferença no depósito depende do combustível",
+  "published": "2026-12-04",
+  "is_forecast": true,
+  "effective_date": "2026-12-07",
+  "estimates": [
+   {
+    "source": "Contas Poupança",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 1.5,
+      "cents_high": 1.5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 4,
+      "cents_high": 4
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 1.996,
+      "euros_high": 1.996
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 1.859,
+      "euros_high": 1.859
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://eco.sapo.pt/2026/12/05/gasoleo-vai-voltar-a-superar-os-dois-euros-por-litro-gasolina-tambem-sobe-para-a-semana/",
+  "publisher": "ECO",
+  "title": "Gasóleo vai voltar a superar os dois euros por litro. Gasolina também sobe para a semana",
+  "published": "2026-12-05",
+  "is_forecast": true,
+  "effective_date": "2026-12-07",
+  "estimates": [
+   {
+    "source": "Anarec",
+    "scope": "average",
+    "includes_tax_change": "yes",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 1.5,
+      "cents_high": 1.5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 4,
+      "cents_high": 4
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 2.001,
+      "euros_high": 2.001
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 1.863,
+      "euros_high": 1.863
+     }
+    ]
+   },
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 1.5,
+      "cents_high": 1.5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 4,
+      "cents_high": 4
+     }
+    ],
+    "expected_prices": []
+   },
+   {
+    "source": "sector",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 0.5,
+      "cents_high": 0.5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 3.5,
+      "cents_high": 3.5
+     }
+    ],
+    "expected_prices": []
+   }
+  ]
+ },
+ {
+  "url": "https://jornaleconomico.sapo.pt/noticias/ja-atestou-precos-dos-combustiveis-voltam-a-subir-esta-segunda-feira/",
+  "publisher": "Jornal Económico",
+  "title": "Já atestou? Preços dos combustíveis voltam a subir esta segunda-feira | Jornal Económico",
+  "published": "2026-12-06",
+  "is_forecast": true,
+  "effective_date": "2026-12-07",
+  "estimates": [
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "unknown",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "up",
+      "cents_low": 1.5,
+      "cents_high": 1.5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "up",
+      "cents_low": 4,
+      "cents_high": 4
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 1.994,
+      "euros_high": 1.994
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 1.858,
+      "euros_high": 1.858
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://executivedigest.sapo.pt/gasolina-35-centimos-mais-barata-do-que-o-preco-eficiente-gasoleo-tambem-fica-abaixo-do-referencial-da-erse/",
+  "publisher": "Executive Digest",
+  "title": "Gasolina 3,5 cêntimos mais barata do que o Preço Eficiente; gasóleo também fica abaixo do referencial da ERSE",
+  "published": "2026-12-07",
+  "is_forecast": false,
+  "note": "ERSE reference price"
+ },
+ {
+  "url": "https://eco.sapo.pt/2026/12/11/combustiveis-vao-descer-na-proxima-semana-gasoleo-vai-ter-queda-acentuada/",
+  "publisher": "ECO",
+  "title": "⛽Combustíveis vão descer na próxima semana. Gasóleo vai ter queda acentuada",
+  "published": "2026-12-11",
+  "is_forecast": true,
+  "effective_date": "2026-12-14",
+  "estimates": [
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -8,
+      "cents_high": -8
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -1.5,
+      "cents_high": -1.5
+     }
+    ],
+    "expected_prices": []
+   }
+  ]
+ },
+ {
+  "url": "https://eco.sapo.pt/2026/12/11/governo-corta-desconto-sobre-isp-do-gasoleo-e-gasolina-com-perspetiva-de-descida-dos-precos/",
+  "publisher": "ECO",
+  "title": "⛽ Governo corta desconto sobre ISP do gasóleo e gasolina com perspetiva de descida dos preços",
+  "published": "2026-12-11",
+  "is_forecast": true,
+  "effective_date": "2026-12-14",
+  "estimates": [
+   {
+    "source": "ACP",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -8,
+      "cents_high": -8
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -1.5,
+      "cents_high": -1.5
+     }
+    ],
+    "expected_prices": []
+   },
+   {
+    "source": "Anarec",
+    "scope": "average",
+    "includes_tax_change": "yes",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -5,
+      "cents_high": -5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -0.5,
+      "cents_high": -0.5
+     }
+    ],
+    "expected_prices": []
+   }
+  ]
+ },
+ {
+  "url": "https://www.razaoautomovel.com/noticias/previsao-preco-combustiveis-semana-51-2026/",
+  "publisher": "Razão Automóvel",
+  "title": "Queda grande no preço do gasóleo para a semana",
+  "published": "2026-12-11",
+  "is_forecast": true,
+  "effective_date": "2026-12-14",
+  "estimates": [
+   {
+    "source": "sector",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -8,
+      "cents_high": -8
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -1.5,
+      "cents_high": -1.5
+     }
+    ],
+    "expected_prices": [
+     {
+      "fuel": "gasoleo_simples",
+      "euros_low": 1.9,
+      "euros_high": 1.9
+     },
+     {
+      "fuel": "gasolina_95",
+      "euros_low": 1.83,
+      "euros_high": 1.83
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "url": "https://executivedigest.sapo.pt/combustiveis-descem-hoje-mas-governo-trava-parte-da-poupanca-saiba-quanto-vai-pagar-pelo-gasoleo-e-pela-gasolina/",
+  "publisher": "Executive Digest",
+  "title": "Combustíveis descem hoje, mas Governo trava parte da poupança: saiba quanto vai pagar pelo gasóleo e pela gasolina",
+  "published": "2026-12-14",
+  "is_forecast": true,
+  "effective_date": "2026-12-14",
+  "estimates": [
+   {
+    "source": "Anarec",
+    "scope": "average",
+    "includes_tax_change": "yes",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -5,
+      "cents_high": -5
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -0.5,
+      "cents_high": -0.5
+     }
+    ],
+    "expected_prices": []
+   },
+   {
+    "source": "sector",
+    "scope": "average",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -8,
+      "cents_high": -8
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -1.5,
+      "cents_high": -1.5
+     }
+    ],
+    "expected_prices": []
+   },
+   {
+    "source": "sector",
+    "scope": "low_cost",
+    "includes_tax_change": "no",
+    "changes": [
+     {
+      "fuel": "gasoleo_simples",
+      "direction": "down",
+      "cents_low": -6.38,
+      "cents_high": -6.38
+     },
+     {
+      "fuel": "gasolina_95",
+      "direction": "down",
+      "cents_low": -1.02,
+      "cents_high": -1.02
+     }
+    ],
+    "expected_prices": []
+   }
+  ]
+ },
+ {
+  "url": "https://eco.sapo.pt/2026/12/15/portugueses-ainda-pagam-mais-335-centimos-pelo-gasoleo-e-14-pela-gasolina-com-a-guerra-do-irao/",
+  "publisher": "ECO",
+  "title": "Portugueses ainda pagam mais 33,5 cêntimos pelo gasóleo e 14 pela gasolina com a guerra do Irão",
+  "published": "2026-12-15",
+  "is_forecast": false,
+  "note": "Comparison with February"
+ }
+]

@@ -162,3 +162,52 @@ CREATE TABLE IF NOT EXISTS collector_runs (
     status        TEXT NOT NULL CHECK (status IN ('ok', 'partial', 'error')),
     message       TEXT
 );
+
+-- Weekly outlook (outlook.py). Only facts, headlines and links; never article text.
+CREATE TABLE IF NOT EXISTS news_items (
+    url          TEXT PRIMARY KEY,
+    publisher    TEXT NOT NULL,
+    title        TEXT NOT NULL,
+    published_at TEXT NOT NULL,
+    week         TEXT NOT NULL,       -- the Monday being forecast when it was found
+    status       TEXT NOT NULL CHECK (status IN ('new', 'read', 'failed', 'skipped')),
+    tries        INTEGER NOT NULL DEFAULT 0,
+    note         TEXT,
+    model        TEXT,
+    facts        TEXT                 -- JSON from extract.validate()
+);
+CREATE INDEX IF NOT EXISTS idx_news_week ON news_items (week);
+
+CREATE TABLE IF NOT EXISTS weekly_outlook (
+    week       TEXT NOT NULL,         -- the Monday it applies from
+    fuel       INTEGER NOT NULL,
+    cents      REAL NOT NULL,         -- signed, cents per litre
+    tax        TEXT NOT NULL CHECK (tax IN ('before', 'after')),  -- the ISP adjustment
+    status     TEXT NOT NULL CHECK (status IN ('auto', 'approved', 'manual')),
+    sources    TEXT NOT NULL,         -- JSON: publisher, title, url, origin, cents
+    updated_at TEXT NOT NULL,
+    PRIMARY KEY (week, fuel)
+);
+
+CREATE TABLE IF NOT EXISTS weekly_actuals (
+    week        TEXT NOT NULL,
+    fuel        INTEGER NOT NULL,
+    cents       REAL NOT NULL,
+    before      REAL NOT NULL,        -- average price on Friday evening
+    after       REAL NOT NULL,
+    n_stations  INTEGER NOT NULL,
+    status      TEXT NOT NULL CHECK (status IN ('provisional', 'confirmed')),
+    computed_at TEXT NOT NULL,
+    PRIMARY KEY (week, fuel)
+);
+
+CREATE TABLE IF NOT EXISTS outlook_weeks (
+    week         TEXT PRIMARY KEY,
+    searched_at  TEXT,
+    issue        INTEGER,             -- GitHub issue where Carlos reviews the week
+    body         TEXT,                -- what the issue says now, to edit it only on change
+    last_comment INTEGER NOT NULL DEFAULT 0,
+    rejected     INTEGER NOT NULL DEFAULT 0,
+    closed       INTEGER NOT NULL DEFAULT 0,
+    problems     TEXT                 -- JSON list, from the last search
+);

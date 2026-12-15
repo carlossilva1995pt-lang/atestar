@@ -12,6 +12,7 @@ concurrency: collect
 permissions:
   contents: write
   actions: write
+  issues: write
 
 jobs:
   collect:
@@ -48,6 +49,14 @@ jobs:
       - name: Refresh some opening hours
         continue-on-error: true
         run: python pipeline/enrich.py --limit 150
+
+      # Searches the news from Thursday noon to Sunday and measures the real change on
+      # Monday and Tuesday; at other times it ends at once. On trial: not on the site.
+      - name: Weekly outlook
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python pipeline/outlook.py
 
       - name: Save the database
         run: |

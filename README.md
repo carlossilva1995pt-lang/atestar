@@ -102,6 +102,31 @@ FROM collector_runs ORDER BY run_id DESC LIMIT 24;
 
 `partial` means at least one fuel was incomplete; `message` says which.
 
+### Weekly outlook (on trial, not used by the site yet)
+
+`articles.py` reads news articles for the fuel price outlook. It obeys robots.txt, skips sites that
+block AI services and subscriber-only pages, and waits 1 second between requests. Article text is
+never published: the accuracy test keeps a local copy in `.articles/`, which git ignores.
+
+`evaluation/articles.json` holds the hand-made labels. To check them against the articles:
+`.venv/bin/python pipeline/evaluation/check.py`
+
+`extract.py` sends one article to an OpenAI model, which returns the forecasts as JSON, and then
+checks every figure by rule. It needs `OPENAI_API_KEY` in `.env`. Run the accuracy test whenever
+the prompt or model changes. It is paid (about $0.05 for all articles), but repeats are free:
+`.venv/bin/python pipeline/evaluation/run.py --details`
+
+`outlook.py` is the weekly job, run every hour by `collect.yml`:
+
+- Thursday 12:00 to Sunday: `discover.py` searches the feeds in `sources.json`, `extract.py` reads new
+  articles and `consensus.py` compares the publishers. At most 60 articles are read per week.
+- Friday 18:00: it opens a GitHub issue with the evidence (`review.py`). Only the repository owner's
+  comments count: `approve`, `reject`, or a figure such as `diesel +2.0`.
+- Monday and Tuesday: it measures the real change from our own price log and closes the issue.
+
+To try it without saving anything (paid, less than $0.01):
+`.venv/bin/python pipeline/outlook.py --dry-run --at 2026-12-12T13:00`
+
 ## Portal decisions
 
 - **No live DGEG calls.** The API keeps the current prices in memory and reloads them after each collector run.
