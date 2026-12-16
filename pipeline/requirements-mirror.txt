@@ -1,0 +1,2 @@
+# Only for mirror.py. The rest of the pipeline needs nothing but Python.
+psycopg[binary]==3.2.13

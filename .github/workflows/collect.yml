@@ -77,6 +77,18 @@ jobs:
           cp out/atestar.db.gz "atestar-$(date -u +%G-W%V).db.gz"
           gh release upload backups atestar-*.db.gz --clobber
 
+      # After everything is saved, so a problem here never holds up the prices. Without
+      # the secret it does nothing. If a copy is missed, the next one catches up.
+      - name: Copy the history to Supabase
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: |
+          pip install -q --disable-pip-version-check -r pipeline/requirements-mirror.txt
+          python pipeline/mirror.py
+
       # GitHub turns schedules off after 60 quiet days; this resets the clock.
       - name: Keep the schedule on
         run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/collect.yml/enable"

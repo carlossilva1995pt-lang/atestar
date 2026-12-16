@@ -12,9 +12,12 @@ The README explains how the code works. This file records what was decided, and 
   starts `collect.yml` every hour. Its GitHub token exists only in cron-job.org.
 - Secrets are in `.env` on the Mac (git-ignored): `ORS_API_KEY`, `OPENAI_API_KEY`.
 - Hosting (chosen 16 December 2026): Render for the site, set up in `render.yaml`, then Supabase
-  (PostgreSQL) for the price history. Accounts and subscriptions come later, not now.
+  (PostgreSQL) for the price history. The site is live at https://atestar.onrender.com. Accounts and subscriptions come later, not now.
   GitHub Actions keeps collecting. Until Supabase holds the history, the `data` branch is the
   only live copy, with one backup per week under the `backups` release.
+- Supabase: `pipeline/mirror.py` copies the history every hour (free plan, 500 MB). The site
+  switches to it only after a few days of matching copies, and Carlos decides when. Before customer
+  accounts: move to the Pro plan and give the copy its own database user instead of `postgres`.
 - Each publish is approved by Carlos, one by one.
 
 ## Product rules

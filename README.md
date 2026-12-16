@@ -146,11 +146,22 @@ To try it without saving anything (paid, less than $0.01):
 - The only setting to type in is `ORS_API_KEY`. Render asks for it when the Blueprint is created.
 - Nothing is stored on the server: its files are lost at each restart.
 - Render checks `/api/live` and restarts the server when it stops answering. `/api/health` is different: it fails when no prices have arrived for 3 hours. Point a free uptime monitor at that one.
-- Visitor limits use the `cf-connecting-ip` header. Render does not document it, so check on the live site that a made-up `x-forwarded-for` or `cf-connecting-ip` does not get around the limits.
+- Visitor limits use the `cf-connecting-ip` header. Render does not document it; checked on the live site on 16 December 2026: made-up `x-forwarded-for` and `true-client-ip` values are ignored, and requests with a made-up `cf-connecting-ip` are refused.
 - Caches and visitor limits live in memory. With more than one instance they become looser.
 - The map uses OpenStreetMap's own tiles, meant for light use. To switch, change `frontend/js/parts.js` and the `CSP` in `backend/app.py`.
 
 The site also still runs on Vercel (`vercel.json`), whose free plan is only for personal, non-commercial sites.
+
+## The permanent copy on Supabase
+
+After each collection, `pipeline/mirror.py` copies what is new to PostgreSQL, in a private schema called `atestar`. The site does not read it yet.
+
+- **All or nothing.** If anything goes wrong, the copy stays as it was, the run's page shows a warning and the next hour catches up. Prices on the site are not affected.
+- **Checked.** Row counts are compared every hour and every value once a night. A price log shorter than the copy is refused.
+- **Left out:** the daily tables. They grow by about 27,000 rows a day and `daily.py` can rebuild them.
+- **Settings:** the GitHub secrets `SUPABASE_DB_URL` (the "Session pooler" address exactly as Supabase shows it, placeholder included) and `SUPABASE_DB_PASSWORD`. `supabase-ca.crt` is Supabase's public certificate, valid until April 2031.
+
+Its tests need an empty PostgreSQL in `TEST_POSTGRES_URL`; without one they are skipped. GitHub always runs them.
 
 ## Addresses
 
