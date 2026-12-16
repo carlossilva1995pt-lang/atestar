@@ -54,8 +54,7 @@ def create_app(data, geocoder, provider=None, now=lambda: datetime.now(timezone.
         return response
 
     def limit(name, request):
-        # Vercel sets x-real-ip itself; elsewhere a visitor could fake it.
-        who = config.ON_VERCEL and request.headers.get("x-real-ip") or \
+        who = config.VISITOR_HEADER and request.headers.get(config.VISITOR_HEADER) or \
             (request.client.host if request.client else "?")
         if not limits[name].allow(who):
             raise error(429, "slow_down", "Demasiados pedidos seguidos. Tente daqui a um minuto.")
@@ -97,6 +96,11 @@ def create_app(data, geocoder, provider=None, now=lambda: datetime.now(timezone.
                     delayed=now() - seen > DATA_DELAYED_AFTER, n_stations=len(snap.stations),
                     n_prices=sum(len(s.prices) for s in snap.stations.values()),
                     routing=planner is not None)
+
+    @app.get("/api/live")
+    async def live():
+        """For the host: the server answers. `async`, so slow requests cannot hold it up."""
+        return dict(ok=True)
 
     @app.get("/api/health")
     def health():

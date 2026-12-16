@@ -200,10 +200,16 @@ class RemoteData(Data):
         super().__init__(os.path.join(self._folder, "none.db"))
 
     def _keep_fresh(self):
-        with self._download:
+        # One request downloads. The others use the prices already loaded, and only
+        # wait when there are none yet.
+        if not self._download.acquire(blocking=self._n == 0):
+            return
+        try:
             if self.clock() >= self._next:
                 ok = self._refresh()
                 self._next = self.clock() + (self.CHECK_EVERY if ok else self.RETRY_AFTER)
+        finally:
+            self._download.release()
 
     def connect(self):
         self._keep_fresh()

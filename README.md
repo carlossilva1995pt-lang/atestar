@@ -2,7 +2,7 @@
 
 A free, public site that answers "where is fuel cheapest for me right now?" in mainland Portugal, using DGEG's open price data.
 
-Prices are collected every hour by GitHub Actions, and the site runs on Vercel. No server.
+Prices are collected every hour by GitHub Actions, and the site is set up to run on Render.
 
 | Folder | What it holds |
 |---|---|
@@ -139,19 +139,22 @@ To try it without saving anything (paid, less than $0.01):
 - **Privacy:** access logs are off, because query strings contain locations.
 - **Limits per visitor:** 20 route searches, 20 address searches and 60 suggestions a minute.
 
-## The site on Vercel
+## The site on Render
 
-Vercel runs `app.py` and deploys on every push to `main`. The site downloads `current.db.gz` from the `data` branch and checks for a new one every 5 minutes, so new prices need no deploy. `history.db.gz` is only downloaded when someone opens a trend.
+`render.yaml` describes the server: one small always-on instance in Frankfurt that deploys from `main` once the tests pass. The site downloads `current.db.gz` from the `data` branch and checks for a new one every 5 minutes, so new prices need no deploy. `history.db.gz` is only downloaded when someone opens a trend.
 
-- The only setting is `ORS_API_KEY`, under Settings > Environment Variables.
-- Caches and visitor limits live in each instance's memory, so they are looser than on a single server.
-- `/api/health` fails when no prices have arrived for 3 hours. Point a free uptime monitor at it.
-- The free plan is meant for personal, non-commercial sites.
+- The only setting to type in is `ORS_API_KEY`. Render asks for it when the Blueprint is created.
+- Nothing is stored on the server: its files are lost at each restart.
+- Render checks `/api/live` and restarts the server when it stops answering. `/api/health` is different: it fails when no prices have arrived for 3 hours. Point a free uptime monitor at that one.
+- Visitor limits use the `cf-connecting-ip` header. Render does not document it, so check on the live site that a made-up `x-forwarded-for` or `cf-connecting-ip` does not get around the limits.
+- Caches and visitor limits live in memory. With more than one instance they become looser.
 - The map uses OpenStreetMap's own tiles, meant for light use. To switch, change `frontend/js/parts.js` and the `CSP` in `backend/app.py`.
+
+The site also still runs on Vercel (`vercel.json`), whose free plan is only for personal, non-commercial sites.
 
 ## Addresses
 
-- **Suggestions while typing** come from Photon, whose free server is for light use with no guarantees. Each visitor waits for a pause in typing, answers are cached for a day, and the whole site (each instance on Vercel) is capped at 90 lookups a minute. With real traffic, run your own Photon or switch to a paid service in `backend/geocode.py`.
+- **Suggestions while typing** come from Photon, whose free server is for light use with no guarantees. Each visitor waits for a pause in typing, answers are cached for a day, and the whole site (each server instance) is capped at 90 lookups a minute. With real traffic, run your own Photon or switch to a paid service in `backend/geocode.py`.
 - **Submitted text** falls back to Nominatim when no suggestion was used. Its policy forbids using it while typing.
 
 ## How the data works

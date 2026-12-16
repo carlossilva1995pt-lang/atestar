@@ -11,7 +11,11 @@ The README explains how the code works. This file records what was decided, and 
 - GitHub runs scheduled jobs from `main`. GitHub's own timer never fired, so cron-job.org
   starts `collect.yml` every hour. Its GitHub token exists only in cron-job.org.
 - Secrets are in `.env` on the Mac (git-ignored): `ORS_API_KEY`, `OPENAI_API_KEY`.
-- Hosting on Vercel is on hold. Each publish is approved by Carlos, one by one.
+- Hosting (chosen 16 December 2026): Render for the site, set up in `render.yaml`, then Supabase
+  (PostgreSQL) for the price history. Accounts and subscriptions come later, not now.
+  GitHub Actions keeps collecting. Until Supabase holds the history, the `data` branch is the
+  only live copy, with one backup per week under the `backups` release.
+- Each publish is approved by Carlos, one by one.
 
 ## Product rules
 

@@ -1,0 +1,18 @@
+# The site on Render. Prices are still collected by GitHub Actions.
+services:
+  - type: web
+    name: atestar
+    runtime: python
+    plan: 0.5c-512mb  # the smallest always-on size, formerly "starter"
+    region: frankfurt  # cannot be changed later
+    branch: main
+    autoDeployTrigger: checksPass  # only after the tests pass on GitHub
+    buildCommand: pip install -r requirements.txt
+    # No access log: addresses in it would contain visitors' locations.
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT --no-access-log
+    # Not /api/health: Render restarts a server that fails this, and late prices
+    # are not fixed by a restart.
+    healthCheckPath: /api/live
+    envVars:
+      - key: ORS_API_KEY
+        sync: false  # typed into Render, never stored here

@@ -1,4 +1,5 @@
 import io
+import threading
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -9,6 +10,7 @@ from fastapi.testclient import TestClient
 import collector
 import common
 import publish
+from backend import config
 from backend import data as portal
 from backend.app import create_app
 from backend.cache import RateLimit, TTLCache
@@ -218,9 +220,39 @@ def test_remote_prices(make_client, tmp_path, monkeypatch):
     assert remote.snapshot().run["seen_at"] == "2026-12-15T14:40:00Z"
 
 
+def test_visitors_do_not_wait_for_a_download(make_client, tmp_path, monkeypatch):
+    make_client(FUELS)
+    publish.publish(tmp_path / "test.db", tmp_path / "out")
+    started, finish, clock = threading.Event(), threading.Event(), [0.0]
+
+    def serve(request, timeout):
+        if clock[0]:
+            started.set()
+            finish.wait(5)
+        response = io.BytesIO((tmp_path / "out/current.db.gz").read_bytes())
+        response.headers = {}
+        return response
+    monkeypatch.setattr(urllib.request, "urlopen", serve)
+    remote = portal.RemoteData("https://x", clock=lambda: clock[0])
+    remote.snapshot()
+    clock[0] = 301
+    slow = threading.Thread(target=remote.snapshot)
+    slow.start()
+    assert started.wait(5)
+    other = threading.Thread(target=remote.snapshot)
+    other.start()
+    other.join(2)
+    waited = other.is_alive()
+    finish.set()
+    slow.join(5)
+    other.join(5)
+    assert not waited
+
+
 def test_no_database(tmp_path):
     client = TestClient(create_app(portal.Data(str(tmp_path / "none.db")), Geocoder(":memory:")))
     assert client.get("/api/meta").status_code == 503
+    assert client.get("/api/live").status_code == 200  # a restart would not bring prices
 
 
 # --- geocoding ---
@@ -324,3 +356,17 @@ def test_route_is_rate_limited(make_client):
     q = {"from": "38.7,-9.1", "to": "37.7,-9.1", "fuel": 2101}
     codes = [client.get("/api/route", params=q).status_code for _ in range(21)]
     assert codes == [200] * 20 + [429]
+
+
+def test_rate_limit_uses_the_address_from_the_host(make_client, monkeypatch):
+    client = make_client(FUELS, FakeProvider())
+    q = {"from": "38.7,-9.1", "to": "37.7,-9.1", "fuel": 2101}
+
+    def calls(n, header, value):
+        return [client.get("/api/route", params=q, headers={header: value(i)}).status_code
+                for i in range(n)]
+    monkeypatch.setattr(config, "VISITOR_HEADER", "cf-connecting-ip")
+    assert calls(21, "cf-connecting-ip", lambda i: "1.1.1.1")[-1] == 429
+    assert calls(1, "cf-connecting-ip", lambda i: "2.2.2.2") == [200]
+    # A header the host does not write is ignored.
+    assert calls(21, "x-real-ip", str)[-1] == 429
