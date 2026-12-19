@@ -7,6 +7,7 @@ import outlook
 import review
 from articles import ArticleError
 from common import LISBON, connect, to_iso
+import consensus
 from consensus import decide
 from discover import discover, load_sources, looks_relevant, parse_feed
 from extract import ModelError, ModelUnavailable
@@ -377,3 +378,41 @@ def test_issue_gets_the_result_once_and_closes(conn, prices):
     for hour in (12, 13):
         outlook.step(conn, at(22, hour), None, None, github)
     assert len(github.replies) == 1 and github.edits == [{"state": "closed"}]
+
+
+# --- Direction only, for the site ----------------------------------------------------------
+
+def way(*items):
+    t = consensus.trend(items, "gasoleo_simples")
+    return t and (t["direction"], t["publishers"])
+
+
+def test_direction_from_the_news():
+    assert way() is None
+    assert way(item("A", (-2, "no"))) == ("down", 1)                      # one voice is enough
+    assert way(item("A", (-2, "no")), item("B", (-4, "no"))) == ("down", 2)  # figures may differ
+    assert way(item("A", (-2, "no")), item("B", (1, "no"))) == ("mixed", 2)  # opposite: no advice
+    assert way(item("A", (-2, "no")), item("B", (0.3, "no"))) == ("mixed", 2)  # not more than half
+    assert way(item("A", (-2, "no")), item("B", (-1, "no")), item("C", (0.2, "no"))) == ("down", 2)
+    assert way(item("A", (0.4, "no")), item("B", (-0.2, "no"))) == ("same", 2)
+    # A publisher's newest view, with the tax change counted, replaces its older one.
+    assert way(item("A", (-2, "no")), item("A", (1, "yes"), published="2026-12-18T09:00:00Z"),
+               item("B", (2, "no"))) == ("up", 2)
+    assert way(item("A", (-2, "no"), (1, "yes"))) == ("up", 1)
+    # Two figures in one article that point different ways.
+    assert way(item("A", (-2, "no"), (1, "no"))) == ("mixed", 1)
+
+
+def test_direction_is_saved_and_follows_the_news(conn, world):
+    reader, facts = world
+    run(conn, at(18, 12), reader)
+    rows = [dict(r) for r in conn.execute("SELECT * FROM weekly_trend")]
+    assert [(r["week"], r["fuel"], r["direction"]) for r in rows] == [(WEEK.isoformat(), 2101, "down")]
+    assert {s["publisher"] for s in json.loads(rows[0]["sources"])} == {"A", "B"}
+    changed = {"is_forecast": True, "effective_date": WEEK.isoformat(), **item("B", (3, "no"))["facts"]}
+    conn.execute("UPDATE news_items SET facts = ? WHERE publisher = 'B'", (json.dumps(changed),))
+    run(conn, at(18, 13), reader)
+    assert conn.execute("SELECT direction FROM weekly_trend").fetchone()[0] == "mixed"
+    conn.execute("UPDATE outlook_weeks SET rejected = 1")
+    run(conn, at(18, 14), reader)
+    assert conn.execute("SELECT COUNT(*) FROM weekly_trend").fetchone()[0] == 0   # "reject" hides it

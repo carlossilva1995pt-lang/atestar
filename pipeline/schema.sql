@@ -236,3 +236,13 @@ CREATE TABLE IF NOT EXISTS exchange_rates (
     date TEXT PRIMARY KEY,
     usd  REAL NOT NULL                    -- dollars for one euro (ECB reference rate)
 ) WITHOUT ROWID;
+
+-- What the site shows: only whether prices should go up, down or stay, from the news.
+CREATE TABLE IF NOT EXISTS weekly_trend (
+    week       TEXT NOT NULL,         -- the Monday it applies from
+    fuel       INTEGER NOT NULL,
+    direction  TEXT NOT NULL CHECK (direction IN ('up', 'down', 'same', 'mixed')),
+    sources    TEXT NOT NULL,         -- JSON: publisher, title, url
+    updated_at TEXT NOT NULL,
+    PRIMARY KEY (week, fuel)
+);

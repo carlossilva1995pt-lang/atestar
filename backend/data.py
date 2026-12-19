@@ -132,6 +132,13 @@ class Snapshot:
             self.eurusd = row and dict(date=row["date"], rate=row["usd"])
         except sqlite3.OperationalError:
             pass
+        # Whether the news expects prices to go up or down next Monday.
+        self.trends = []
+        try:
+            self.trends = [dict(r, sources=json.loads(r["sources"])) for r in conn.execute(
+                "SELECT * FROM weekly_trend ORDER BY week, fuel")]
+        except sqlite3.OperationalError:
+            pass
         # Closed stations have no current price left.
         self.stations = {k: s for k, s in self.stations.items() if s.prices}
 

@@ -116,3 +116,53 @@ def _result(found, tax, agreed, reason):
     return {"cents": round(cents, 2), "tax": tax, "agreed": agreed, "reason": reason,
             "sources": [{k: v[k] for k in ("publisher", "title", "url", "origin", "cents")}
                         for v in chosen]}
+
+
+# --- Direction only: what the site shows -----------------------------------
+
+STEADY = 0.5  # cents: a smaller change counts as "about the same"
+# One publisher is enough for a direction when nobody says otherwise: on 66 past fuel-weeks a
+# lone publisher had it right 39 times in 40, and every miss was a change under 1.2 cents.
+TREND_MIN = 1
+OPPOSITE = {"up": "down", "down": "up"}
+
+
+def _way(v):
+    if v["direction"] == "same" or (v["cents"] is not None and abs(v["cents"]) < STEADY):
+        return "same"
+    return v["direction"]
+
+
+def trend(items, fuel):
+    """-> {"direction", "publishers", "sources"} or None when no publisher has a view.
+
+    Each publisher's latest view, preferring one that counts the tax (ISP) change. The direction
+    is "up", "down" or "same" when publishers say it, they are more than half of
+    those with a view and nobody says the opposite; otherwise "mixed". No figure is kept.
+    """
+    best = {}
+    for v in votes(items, fuel):
+        rank = (v["tax"] == "yes", v["published"])
+        if v["group"] not in best or rank > best[v["group"]][0]:
+            best[v["group"]] = (rank, [v])
+        elif rank == best[v["group"]][0]:
+            best[v["group"]][1].append(v)
+    if not best:
+        return None
+    view = {}
+    for group, (_, entries) in best.items():
+        ways = {_way(v) for v in entries}
+        view[group] = ways.pop() if len(ways) == 1 else "mixed"
+    counts = {w: sum(1 for x in view.values() if x == w) for w in ("up", "down", "same")}
+    way = max(counts, key=counts.get)
+    agreed = counts[way] >= TREND_MIN and 2 * counts[way] > len(view) \
+        and "mixed" not in view.values() and OPPOSITE.get(way) not in view.values()
+    direction = way if agreed else "mixed"
+    chosen = [g for g, w in view.items() if w == way] if agreed else list(view)
+    sources, seen = [], set()
+    for g in sorted(chosen):
+        for v in best[g][1]:
+            if v["url"] not in seen:
+                seen.add(v["url"])
+                sources.append({"publisher": v["publisher"], "title": v["title"], "url": v["url"]})
+    return {"direction": direction, "publishers": len(chosen), "sources": sources}

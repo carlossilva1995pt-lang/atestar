@@ -6,6 +6,7 @@ import { route } from "./route.js";
 import { region } from "./region.js";
 import { trends } from "./trends.js";
 import { price } from "./price.js";
+import { outlookStrip } from "./outlook.js";
 
 const SCREENS = {
   mapa: ["Mapa de preços", home],
@@ -58,4 +59,5 @@ try {
   failure = e;
 }
 window.addEventListener("hashchange", show);
+if (context.meta) outlookStrip(document.getElementById("outlook"));
 show();

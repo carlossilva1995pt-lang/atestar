@@ -139,6 +139,22 @@ def apply_automatic(conn, week, decisions, now):
                          (week.isoformat(), fuel))
 
 
+def save_trend(conn, week, items, rejected, now):
+    """The direction the site shows. Kept even while the figure waits for review."""
+    for fuel, name in FUELS.items():
+        found = None if rejected else consensus.trend(items, name)
+        key = (week.isoformat(), fuel)
+        if found is None:
+            conn.execute("DELETE FROM weekly_trend WHERE week = ? AND fuel = ?", key)
+            continue
+        sources = json.dumps(found["sources"], ensure_ascii=False)
+        old = conn.execute("SELECT direction, sources FROM weekly_trend WHERE week = ? AND fuel = ?",
+                           key).fetchone()
+        if not old or (old["direction"], old["sources"]) != (found["direction"], sources):
+            conn.execute("INSERT OR REPLACE INTO weekly_trend VALUES (?, ?, ?, ?, ?)",
+                         (*key, found["direction"], sources, to_iso(now)))
+
+
 def apply_command(conn, week, text, decisions, now):
     """Carry out one comment. Returns the reply, or None if it was not a command."""
     command, values = review.parse_command(text)
@@ -179,6 +195,7 @@ def step_review(conn, week, now, github, sources=None):
         row = week_row(conn, week)
     if not row["rejected"]:
         apply_automatic(conn, week, decisions, now)
+    save_trend(conn, week, items, bool(row["rejected"]), now)
     here = now.astimezone(LISBON)
     if github and (row["issue"] or (here.weekday(), here.time()) >= ISSUE_FROM):
         text = review.body(week, decisions, saved_outlook(conn, week), items,

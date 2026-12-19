@@ -24,7 +24,7 @@ TREND_DAYS = 100  # daily averages and station prices on the trends screen
 HISTORY = ("trend_series", "trend_daily", "trend_weekly", "dgeg_average")
 SITE_DROPS = ("daily_brand_region", "daily_station_price", "price_changes", "station_brands",
               "trend_daily", "trend_weekly", "trend_series", "dgeg_average",
-              # The outlook is on trial: the site does not read it yet.
+              # The site shows only the direction (weekly_trend), not the figures.
               "news_items", "weekly_outlook", "weekly_actuals", "outlook_weeks")
 
 

@@ -28,7 +28,7 @@ The README explains how the code works. This file records what was decided, and 
 - Price changes are always in cents per litre and euros per tank. Never percentages.
 - No accounts, chatbot, queue data, toll prices or islands. No tracking.
 - DGEG: at most one full refresh per hour, 1 second between requests, never from a visitor's request.
-- Existing screens must not visibly change, except for the ticker, the Tendências tab and the Preço tab (the bottom bar on phones now has six tabs).
+- Existing screens must not visibly change, except for the outlook strip under the header, the Tendências tab and the Preço tab (the bottom bar on phones now has six tabs).
 - The electric vehicle phase was dropped.
 - Ask Carlos before adding paid services, changing the stack or scope, or anything hard to reverse.
 
@@ -42,7 +42,11 @@ The README explains how the code works. This file records what was decided, and 
 ## Phase in progress: outlook, ticker, alerts, trends
 
 Order: trends (done) → outlook back end → ticker and card → alerts → Como funciona and docs.
-Carlos must see the accuracy results and one live week before the outlook appears on the site.
+**Changed 19 December 2026 (Carlos):** the site always shows a simple indicator under the header:
+prices should go up ("abasteça antes de segunda-feira"), go down ("espere por segunda-feira") or stay
+the same, from what the news says. No figure is shown; it is informative, not a precise prediction.
+Before Thursday it says there is no news yet, and when the news disagrees it says so. The trial-week
+condition no longer applies to this indicator. The figures and the review issue continue as before.
 
 ### Weekly outlook ("Abastecer hoje ou esperar?")
 

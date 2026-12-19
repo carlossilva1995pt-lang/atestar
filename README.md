@@ -103,7 +103,7 @@ FROM collector_runs ORDER BY run_id DESC LIMIT 24;
 
 `partial` means at least one fuel was incomplete; `message` says which.
 
-### Weekly outlook (on trial, not used by the site yet)
+### Weekly outlook (the site shows the direction only)
 
 `articles.py` reads news articles for the fuel price outlook. It obeys robots.txt, skips sites that
 block AI services and subscriber-only pages, and waits 1 second between requests. Article text is
@@ -124,6 +124,17 @@ the prompt or model changes. It is paid (about $0.05 for all articles), but repe
 - Friday 18:00: it opens a GitHub issue with the evidence (`review.py`). Only the repository owner's
   comments count: `approve`, `reject`, or a figure such as `diesel +2.0`.
 - Monday and Tuesday: it measures the real change from our own price log and closes the issue.
+
+What the site shows: only whether prices should go up, down or stay the same next Monday
+(`consensus.trend`, table `weekly_trend`), in a strip under the header on every screen
+(`frontend/js/outlook.js`, `/api/outlook`). Each publisher's newest view counts once. A direction
+is shown when more than half of the publishers with a view give it and none says the opposite; one
+publisher is enough. Otherwise the strip says the news does not agree, and before Thursday that
+there is no news yet. A `reject` comment on the week's issue hides it. The figures
+(`weekly_outlook`) stay in the issue for review and are not published.
+
+On 66 past fuel-weeks of labelled articles the direction was right 62 times; the 4 misses were all
+real changes under 1.2 cents.
 
 To try it without saving anything (paid, less than $0.01):
 `.venv/bin/python pipeline/outlook.py --dry-run --at 2026-12-12T13:00`

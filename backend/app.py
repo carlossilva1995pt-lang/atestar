@@ -17,6 +17,7 @@ from fastapi.staticfiles import StaticFiles
 from . import config
 from .addresses import Addresses
 from . import breakdown as costs
+from .outlook import outlook as news_outlook
 from .cache import RateLimit
 from .data import (COUNTERPART, DATA_DELAYED_AFTER, LISBON, MAIN_FUELS, Data, RemoteData, nearby,
                    parse_utc, price_map, region_summary, regions, station_json)
@@ -145,6 +146,11 @@ def create_app(data, geocoder, provider=None, now=lambda: datetime.now(timezone.
         if found is None:
             raise error(503, "no_taxes", "Ainda não temos as taxas em vigor. Tente mais tarde.")
         return dict(**found, last_update=snap.run["seen_at"])
+
+    @app.get("/api/outlook")
+    def price_outlook():
+        snap = current(None)
+        return dict(**news_outlook(snap.trends, now()), last_update=snap.run["seen_at"])
 
     @app.get("/api/map")
     def station_map(fuel: int):
