@@ -62,7 +62,8 @@ def test_every_table_is_copied_or_left_out_on_purpose(tmp_path):
     tables = {r[0] for r in conn.execute(
         "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'")}
     assert tables == {t.name for t in mirror.TABLES} | {
-        "daily_station_price", "daily_brand_region", "trend_daily"}
+        "daily_station_price", "daily_brand_region", "trend_daily",
+        "isp_rejected"}  # only remembers which portarias were already reported
 
 
 @needs_postgres

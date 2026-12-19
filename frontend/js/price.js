@@ -46,8 +46,8 @@ function layers(d) {
       what: `Um valor fixo por litro, igual em todos os postos do continente: ${cents(a.isp)} por litro desde ${date(d.isp.since)}. Não depende do preço: se o combustível ficar mais caro, o ISP fica igual.`,
       inside: [
         ["Rede de estradas", `${cents(a.road)} de cada litro estão reservados para a Infraestruturas de Portugal, para construir e manter as estradas.`],
-        ["Desconto em vigor", `Desde março, o Governo baixa o ISP quando o preço sobe muito, para devolver o IVA a mais que cobra. Neste momento o ISP e o IVA estão ${cents(d.isp.relief)} por litro abaixo do normal.`],
-      ],
+        d.isp.relief > 0 && ["Desconto em vigor", `Desde março, o Governo baixa o ISP quando o preço sobe muito, para devolver o IVA a mais que cobra. Neste momento o ISP e o IVA estão ${cents(d.isp.relief)} por litro abaixo do normal.`],
+      ].filter(Boolean),
       who: "O Governo, por portaria dos ministros das Finanças e do Ambiente, dentro dos limites que a Assembleia da República aprova no Orçamento do Estado. Muitas vezes é revisto à sexta-feira, para valer a partir de segunda.",
       moves: ["Decisões do Governo, quase todas as semanas enquanto houver desconto", "O Orçamento do Estado de cada ano", "As regras mínimas da União Europeia"],
     },
@@ -221,7 +221,7 @@ export async function price(root, params, setParams) {
           oil.el,
           h("p", { class: "hint" }, `Cada 10 dólares a mais por barril somam cerca de ${cents(ten)} por litro, ou ${number(ten * TANK, 2)} € por depósito.`),
           margin.el,
-          h("label", { class: "check", for: "sim-relief" }, relief, h("span", {}, "E se o desconto extraordinário no ISP acabasse?")),
+          d.isp.relief > 0 && h("label", { class: "check", for: "sim-relief" }, relief, h("span", {}, "E se o desconto extraordinário no ISP acabasse?")),
           reset)),
       h("p", { class: "aside" }, `Uma conta simples, não uma previsão: supõe que ${state.fuel === 2101 ? "o gasóleo acompanha" : "a gasolina acompanha"} o petróleo cêntimo a cêntimo, com 1 € a valer ${number(d.eurusd.rate, 4)} dólares (Banco Central Europeu, ${date(d.eurusd.date)}). Na prática, as refinarias e a procura fazem os produtos subir ou descer um pouco mais ou menos do que o petróleo, e com alguns dias de atraso.`));
   }
@@ -266,9 +266,10 @@ export async function price(root, params, setParams) {
     return h("section", { class: "block sources" },
       h("h2", {}, "De onde vêm estes números"),
       d.isp.old && h("p", { class: "notice warn" }, `O ISP usado aqui está em vigor desde ${date(d.isp.since)}. O Governo costuma revê-lo todas as semanas, por isso pode já ter mudado.`),
+      d.co2.old && h("p", { class: "notice warn" }, "A taxa de carbono usada aqui é a do ano passado. A deste ano ainda não foi acrescentada."),
       h("ul", {},
         h("li", {}, `Preços: média simples dos preços atuais de ${d.n_stations} postos de Portugal continental, comunicados à DGEG, sem os preços suspeitos.`),
-        h("li", {}, `ISP desde ${date(d.isp.since)}: `, link(d.isp), d.isp.official ? "." : ". A portaria com estes valores ainda não foi confirmada por nós no Diário da República."),
+        h("li", {}, `ISP desde ${date(d.isp.since)}: `, link(d.isp), d.isp.official ? ". Lemos cada nova portaria no Diário da República uma vez por hora." : ". A portaria com estes valores ainda não foi confirmada por nós no Diário da República."),
         h("li", {}, "Taxa de carbono: ", link(d.co2), ", e o fator de emissão do ", link(d.sources.co2_factor), "."),
         h("li", {}, "IVA: ", link(d.sources.vat), "."),
         h("li", {}, "Câmbio: ", link(d.eurusd), `, ${date(d.eurusd.date)}.`),

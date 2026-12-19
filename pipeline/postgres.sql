@@ -160,3 +160,23 @@ CREATE TABLE IF NOT EXISTS atestar.outlook_weeks (
     closed       integer NOT NULL,
     problems     text
 );
+
+CREATE TABLE IF NOT EXISTS atestar.isp_rates (
+    starts            date PRIMARY KEY,
+    name              text NOT NULL,
+    url               text NOT NULL,
+    gasolina          double precision NOT NULL,
+    gasoleo           double precision NOT NULL,
+    road_gasolina     double precision NOT NULL,
+    road_gasoleo      double precision NOT NULL,
+    discount_gasolina double precision NOT NULL,
+    discount_gasoleo  double precision NOT NULL,
+    relief_gasolina   double precision,
+    relief_gasoleo    double precision,
+    found_at          timestamptz NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS atestar.exchange_rates (
+    date date PRIMARY KEY,
+    usd  double precision NOT NULL
+);

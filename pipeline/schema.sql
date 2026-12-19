@@ -211,3 +211,28 @@ CREATE TABLE IF NOT EXISTS outlook_weeks (
     closed       INTEGER NOT NULL DEFAULT 0,
     problems     TEXT                 -- JSON list, from the last search
 );
+
+-- Fuel tax rates read from the Diário da República by taxes.py, for the Preço screen.
+CREATE TABLE IF NOT EXISTS isp_rates (
+    starts            TEXT PRIMARY KEY,   -- first day in force (Lisbon)
+    name              TEXT NOT NULL,      -- 'Portaria n.º 579-A/2026/1, de 18 de dezembro'
+    url               TEXT NOT NULL,
+    gasolina          REAL NOT NULL,      -- euros per 1000 litres, discount already taken off
+    gasoleo           REAL NOT NULL,
+    road_gasolina     REAL NOT NULL,      -- part of the rate for the road network
+    road_gasoleo      REAL NOT NULL,
+    discount_gasolina REAL NOT NULL,      -- 0 when there is none
+    discount_gasoleo  REAL NOT NULL,
+    relief_gasolina   REAL,               -- «Redução do ISP+IVA», euros per litre
+    relief_gasoleo    REAL,
+    found_at          TEXT NOT NULL
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS isp_rejected (
+    name   TEXT PRIMARY KEY,
+    reason TEXT NOT NULL,
+    issue  INTEGER
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS exchange_rates (
+    date TEXT PRIMARY KEY,
+    usd  REAL NOT NULL                    -- dollars for one euro (ECB reference rate)
+) WITHOUT ROWID;

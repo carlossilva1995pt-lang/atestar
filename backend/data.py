@@ -124,6 +124,14 @@ class Snapshot:
         for r in conn.execute("SELECT * FROM current_prices"):
             self.stations[r["station_id"]].prices[r["fuel"]] = Price(
                 r["price"], r["valid_from"], r["dgeg_updated_at"])
+        # Tax rates read from the Diário da República; a database from before them has none.
+        self.isp_rates, self.eurusd = [], None
+        try:
+            self.isp_rates = [dict(r) for r in conn.execute("SELECT * FROM isp_rates ORDER BY starts")]
+            row = conn.execute("SELECT date, usd FROM exchange_rates ORDER BY date DESC LIMIT 1").fetchone()
+            self.eurusd = row and dict(date=row["date"], rate=row["usd"])
+        except sqlite3.OperationalError:
+            pass
         # Closed stations have no current price left.
         self.stations = {k: s for k, s in self.stations.items() if s.prices}
 

@@ -47,9 +47,10 @@ ATESTAR_LIVE=1 .venv/bin/python -m pytest backend/tests/test_live_trips.py
 | `weekly.py` | Hourly: weekly averages for the trends screen, from the daily tables |
 | `dgeg_average.py` | Daily: copies DGEG's own national average, since 2015 |
 | `enrich.py` | Hourly, a few stations at a time: opening hours, services, payment methods |
+| `taxes.py` | Hourly: new ISP portarias from the Diário da República, and the ECB's euro-dollar rate |
 | `common.py`, `schema.sql` | Shared helpers and the database schema (created automatically) |
 
-It needs Python 3.9+ and nothing else.
+It needs Python 3.9+ and nothing else, except `taxes.py`, which reads PDFs with `requirements-taxes.txt` (installed by the job only when a new portaria appears).
 
 Data goes to `atestar.db` in this folder; every script takes `--db` to change that.
 
@@ -173,9 +174,11 @@ Its tests need an empty PostgreSQL in `TEST_POSTGRES_URL`; without one they are 
 
 `#/preco` splits today's national average price of gasolina 95 and gasóleo into the product with transport and margins, ISP, the carbon tax and VAT, and lets visitors try "what if" changes. `backend/breakdown.py` does the sums; `/api/price-breakdown?fuel=` serves them.
 
-- **The taxes are in `backend/taxes.json`** and are kept by hand. The Government usually changes the ISP on a Friday for the following Monday. Add a new entry to `isp` each time, with the portaria's rate, road-service share, discount and "Redução do ISP+IVA", its name and link. After 7 days without a new entry the screen says the rate may be out of date.
-- **Each January:** check the carbon rate for the year (the AT publishes it by 30 November) and the VAT. Without a carbon rate for the current year the screen shows an error rather than a wrong figure.
-- The euro-dollar rate (ECB) only feeds the oil slider's estimate. Refresh it with the taxes.
+- **The ISP is read automatically.** Every hour `pipeline/taxes.py` reads the Diário da República's Série I feed (`files.diariodarepublica.pt/rss/serie1.xml`, one small request). A portaria that fixes the ISP for petrol and diesel on the mainland is downloaded and read: the rates, road-service share, discount, «Redução do ISP+IVA» and start date. They go into the `isp_rates` table, which reaches the site with the hourly prices.
+- **Checks before use:** every figure must be found exactly once and be within sensible limits; the text must be the portaria the feed names; the start date must follow the last one and be close to publication; no fuel may move more than 10 cents a litre at once. Otherwise the portaria is not used and a GitHub issue explains why. If rate plus discount changes (it has stayed at 497,52 € for petrol and 361,60 € for diesel), the rates are used and an issue asks for a look.
+- **The feed only lists the latest day.** If the job misses a whole day, that portaria is not found again. After 7 days without a new rate the screen says it may be out of date; add the portaria by hand to `isp` in `backend/taxes.json`, which is also the fallback for the rates before automation.
+- **The euro-dollar rate** (ECB) is taken once a working day, after 16:00 in Lisbon. It only feeds the oil slider's estimate.
+- **Each January:** add the year's carbon rate to `backend/taxes.json` (the AT publishes it by 30 November). Until then the screen uses last year's with a warning. Check the VAT too.
 - Everything that is not tax is worked out as what is left. No public source splits it per litre each day; ENSE's daily reference price covers part of it.
 - Changes are shown in cents per litre and euros per 50-litre tank. Percentages appear only for each part's share of the price.
 

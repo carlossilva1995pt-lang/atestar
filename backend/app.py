@@ -140,7 +140,8 @@ def create_app(data, geocoder, provider=None, now=lambda: datetime.now(timezone.
         if fuel not in costs.KIND:
             raise error(404, "no_breakdown", "Só explicamos o preço da gasolina e do gasóleo.")
         found = costs.breakdown(region_summary(snap, "national", "Portugal", fuel, now()), fuel,
-                                now().astimezone(LISBON).date(), taxes)
+                                now().astimezone(LISBON).date(),
+                                costs.merge(taxes, snap.isp_rates, snap.eurusd))
         if found is None:
             raise error(503, "no_taxes", "Ainda não temos as taxas em vigor. Tente mais tarde.")
         return dict(**found, last_update=snap.run["seen_at"])

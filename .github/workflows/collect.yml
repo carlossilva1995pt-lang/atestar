@@ -58,6 +58,20 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python pipeline/outlook.py
 
+      # Looks in the Diário da República's daily feed for a new ISP portaria (most weeks on
+      # a Friday) and takes the ECB's euro-dollar rate once a day, for the Preço screen.
+      # The PDF reader is installed only when a new portaria needs it (exit code 10).
+      - name: Fuel tax rates
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          python pipeline/taxes.py || {
+            code=$?
+            [ "$code" -eq 10 ] || exit "$code"
+            pip install -q --disable-pip-version-check -r pipeline/requirements-taxes.txt
+            python pipeline/taxes.py
+          }
+
       - name: Save the database
         run: |
           python pipeline/publish.py --out out --previous previous.db

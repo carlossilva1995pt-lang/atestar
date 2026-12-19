@@ -37,6 +37,8 @@ TABLES = [  # parents first
     Table("weekly_outlook", "week, fuel", None, 0, True),
     Table("weekly_actuals", "week, fuel", None, 0, False),
     Table("outlook_weeks", "week", None, 0, False),
+    Table("isp_rates", "starts", None, 0, False),
+    Table("exchange_rates", "date", None, 0, False),
 ]
 
 

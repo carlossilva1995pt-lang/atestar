@@ -1,7 +1,8 @@
 """What a litre of fuel is made of: taxes set by law, and everything else.
 
-The taxes come from backend/taxes.json (official rates, updated by hand when a new
-portaria comes out). The price is DGEG's: today's simple average of the country's
+The ISP comes from the portarias the hourly job reads from the Diário da República
+(pipeline/taxes.py), stored with the prices, with backend/taxes.json as the fallback.
+The other taxes are in that file. The price is DGEG's: today's simple average of the country's
 stations, never changed. Whatever is left after the taxes is the fuel itself,
 transport, storage, reserves, biofuels and the sellers' margins, which no public
 source splits per litre for each day.
@@ -22,6 +23,32 @@ LITRES_PER_BARREL = 158.987
 
 def load(path=TAXES):
     return json.loads(Path(path).read_text("utf-8"))
+
+
+def merge(taxes, rows=(), eurusd=None):
+    """The hand-kept file, plus the rates the hourly job read from the Diário da República.
+
+    For the same start date, the rates read from the portaria win.
+    """
+    periods = {p["from"]: p for p in taxes["isp"]}
+    for r in rows:
+        periods[r["starts"]] = {
+            "from": r["starts"], "name": r["name"], "url": r["url"], "official": True,
+            **{key: {k: r[f"{field}_{k}" if field else k] for k in ("gasolina", "gasoleo")}
+               for key, field in (("rate", None), ("road", "road"), ("discount", "discount"),
+                                  ("relief_per_litre", "relief"))}}
+    merged = dict(taxes, isp=sorted(periods.values(), key=lambda p: p["from"]))
+    if eurusd and eurusd["date"] > taxes["eurusd"]["date"]:
+        merged["eurusd"] = dict(taxes["eurusd"], **eurusd)
+    return merged
+
+
+def carbon_rate(taxes, year):
+    """This year's carbon rate, or the latest one marked as old."""
+    years = sorted(int(y) for y in taxes["co2_rate"] if int(y) <= year)
+    if not years:
+        return None
+    return dict(taxes["co2_rate"][str(years[-1])], old=years[-1] != year)
 
 
 def in_force(taxes, today):
@@ -46,7 +73,7 @@ def breakdown(summary, fuel, today, taxes=None) -> Optional[dict]:
     taxes = taxes or load()
     kind = KIND.get(fuel)
     period = in_force(taxes, today)
-    co2_rate = taxes["co2_rate"].get(str(today.year))
+    co2_rate = carbon_rate(taxes, today.year)
     if kind is None or period is None or co2_rate is None or summary["average"] is None:
         return None
     vat = taxes["vat"]
@@ -64,10 +91,10 @@ def breakdown(summary, fuel, today, taxes=None) -> Optional[dict]:
         average=parts(summary["average"]), **ends,
         vat_rate=vat,
         isp=dict(since=period["from"], official=period["official"], name=period["name"], url=period["url"],
-                 discount=period["discount"][kind] / 1000, relief=period["relief_per_litre"][kind],
+                 discount=period["discount"][kind] / 1000, relief=period["relief_per_litre"][kind] or 0,
                  old=today - date.fromisoformat(period["from"]) > RATES_OLD_AFTER),
         co2=dict(eur_per_tonne=co2_rate["eur_per_tonne"], factor=taxes["co2_factor"][kind],
-                 name=co2_rate["name"], url=co2_rate["url"]),
+                 name=co2_rate["name"], url=co2_rate["url"], old=co2_rate["old"]),
         eurusd=taxes["eurusd"], litres_per_barrel=LITRES_PER_BARREL,
         sources=dict(vat=taxes["vat_source"], co2_factor=taxes["co2_factor_source"]),
     )

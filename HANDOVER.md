@@ -35,8 +35,8 @@ The README explains how the code works. This file records what was decided, and 
 ## Price screen (O preço), added 19 December 2026
 
 - Carlos asked for a separate, interactive tab explaining what a litre is made of, who controls each part and what moves it. It is the sixth tab, "Preço". The README explains how it works.
-- Taxes are kept by hand in `backend/taxes.json`, with the source for each figure. **The ISP entry needs updating most weeks** while the extraordinary discount lasts.
-- The entry from 21 December 2026 comes from the Government's announcement (news, 18 December). Its portaria number was not found yet. Replace the name and link and check the figures once it is.
+- The ISP is read automatically from the Diário da República every hour (Carlos asked for it on 19 December 2026). A portaria the job cannot read safely is not used: a GitHub issue says why, and it can be added by hand to `backend/taxes.json`.
+- **Once a year, by hand:** the carbon rate in `backend/taxes.json`, published by the AT by 30 November.
 - Shares of the price are shown as percentages because Carlos asked for that. Every change stays in cents per litre and euros per tank.
 
 ## Phase in progress: outlook, ticker, alerts, trends
