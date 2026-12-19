@@ -5,12 +5,14 @@ import { home } from "./home.js";
 import { route } from "./route.js";
 import { region } from "./region.js";
 import { trends } from "./trends.js";
+import { price } from "./price.js";
 
 const SCREENS = {
   mapa: ["Mapa de preços", home],
   trajeto: ["Planear viagem", route],
   regiao: ["Comparar preços", region],
   tendencias: ["Tendências", trends],
+  preco: ["O que compõe o preço", price],
   "como-funciona": ["Como funciona", about],
 };
 const main = document.getElementById("main");

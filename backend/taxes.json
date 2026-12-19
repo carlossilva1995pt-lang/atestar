@@ -1,0 +1,35 @@
+{
+  "_about": "Taxes on road fuel in mainland Portugal, for the Preço screen. Update the ISP list each time a new portaria comes out (often on Friday, in force from Monday). Amounts in euros per 1000 litres unless the key says otherwise.",
+  "vat": 0.23,
+  "vat_source": {"name": "Código do IVA, artigo 18.º (taxa normal no continente)", "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva18.aspx"},
+  "co2_factor": {"gasolina": 2.271654, "gasoleo": 2.474862},
+  "co2_factor_source": {"name": "Código dos Impostos Especiais de Consumo, artigo 92.º-A", "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2010-34497175"},
+  "co2_rate": {
+    "2026": {"eur_per_tonne": 70.0405, "name": "Ofício Circulado n.º 25086/2025 da AT", "url": "https://info-aduaneiro.portaldasfinancas.gov.pt/pt/legislacao_aduaneira/oficios_circulados_doclib/Documents/Oficio_circulado_25086_2025.pdf"},
+    "2027": {"eur_per_tonne": 78.2859, "name": "Ofício Circulado n.º 25126/2026 da AT", "url": "https://info-aduaneiro.portaldasfinancas.gov.pt/pt/legislacao_aduaneira/oficios_circulados_doclib/Documents/Oficio-circulado-25126-2026.pdf"}
+  },
+  "isp": [
+    {
+      "from": "2026-12-14",
+      "rate": {"gasolina": 471.51, "gasoleo": 307.18},
+      "road": {"gasolina": 87, "gasoleo": 111},
+      "discount": {"gasolina": 26.01, "gasoleo": 54.42},
+      "relief_per_litre": {"gasolina": 0.175, "gasoleo": 0.181},
+      "name": "Portaria n.º 563-B/2026/1, de 11 de dezembro",
+      "url": "https://diariodarepublica.pt/dr/detalhe/portaria/563-b-2026-1204392185",
+      "official": true
+    },
+    {
+      "from": "2026-12-21",
+      "rate": {"gasolina": 474.57, "gasoleo": 309.92},
+      "road": {"gasolina": 87, "gasoleo": 111},
+      "discount": {"gasolina": 22.95, "gasoleo": 51.68},
+      "relief_per_litre": {"gasolina": 0.171, "gasoleo": 0.178},
+      "_note": "Discounts as announced by the Government on 18 December 2026. Rates and relief worked out from the previous portaria (rate + discount cut; relief - cut x 1,23). Replace with the portaria's own figures once its number is known.",
+      "name": "Anúncio do Governo de 18 de dezembro de 2026",
+      "url": "https://www.jornaldenegocios.pt/empresas/energia/detalhe/governo-volta-a-reduzir-desconto-do-isp-devido-a-provavel-queda-nos-precos-do-petroleo",
+      "official": false
+    }
+  ],
+  "eurusd": {"rate": 1.0704, "date": "2026-12-18", "name": "Taxa de referência do Banco Central Europeu", "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.pt.html"}
+}

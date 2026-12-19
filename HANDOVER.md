@@ -28,9 +28,16 @@ The README explains how the code works. This file records what was decided, and 
 - Price changes are always in cents per litre and euros per tank. Never percentages.
 - No accounts, chatbot, queue data, toll prices or islands. No tracking.
 - DGEG: at most one full refresh per hour, 1 second between requests, never from a visitor's request.
-- Existing screens must not visibly change, except for the ticker and the Tendências tab.
+- Existing screens must not visibly change, except for the ticker, the Tendências tab and the Preço tab (the bottom bar on phones now has six tabs).
 - The electric vehicle phase was dropped.
 - Ask Carlos before adding paid services, changing the stack or scope, or anything hard to reverse.
+
+## Price screen (O preço), added 19 December 2026
+
+- Carlos asked for a separate, interactive tab explaining what a litre is made of, who controls each part and what moves it. It is the sixth tab, "Preço". The README explains how it works.
+- Taxes are kept by hand in `backend/taxes.json`, with the source for each figure. **The ISP entry needs updating most weeks** while the extraordinary discount lasts.
+- The entry from 21 December 2026 comes from the Government's announcement (news, 18 December). Its portaria number was not found yet. Replace the name and link and check the figures once it is.
+- Shares of the price are shown as percentages because Carlos asked for that. Every change stays in cents per litre and euros per tank.
 
 ## Phase in progress: outlook, ticker, alerts, trends
 

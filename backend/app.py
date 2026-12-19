@@ -16,9 +16,10 @@ from fastapi.staticfiles import StaticFiles
 
 from . import config
 from .addresses import Addresses
+from . import breakdown as costs
 from .cache import RateLimit
-from .data import (COUNTERPART, DATA_DELAYED_AFTER, MAIN_FUELS, Data, RemoteData, nearby, parse_utc,
-                   price_map, region_summary, regions, station_json)
+from .data import (COUNTERPART, DATA_DELAYED_AFTER, LISBON, MAIN_FUELS, Data, RemoteData, nearby,
+                   parse_utc, price_map, region_summary, regions, station_json)
 from .geocode import GeocodeError, Geocoder, in_mainland
 from .history import (DAILY_PERIODS, MAX_BRANDS, local_history, remote_history,
                       station_trend, trends)
@@ -37,7 +38,8 @@ def error(status, code, message):
 
 
 def create_app(data, geocoder, provider=None, now=lambda: datetime.now(timezone.utc), history=None,
-               addresses=None):
+               addresses=None, taxes=None):
+    taxes = taxes or costs.load()
     app = FastAPI(title="Atestar", docs_url="/api/docs", openapi_url="/api/openapi.json",
                   redoc_url=None)
     app.add_middleware(GZipMiddleware, minimum_size=1000)
@@ -131,6 +133,17 @@ def create_app(data, geocoder, provider=None, now=lambda: datetime.now(timezone.
             raise error(404, "unknown_region", "Região desconhecida.")
         return dict(**region_summary(snap, level, region, fuel, now()),
                     last_update=snap.run["seen_at"])
+
+    @app.get("/api/price-breakdown")
+    def price_breakdown(fuel: int):
+        snap = current(fuel)
+        if fuel not in costs.KIND:
+            raise error(404, "no_breakdown", "Só explicamos o preço da gasolina e do gasóleo.")
+        found = costs.breakdown(region_summary(snap, "national", "Portugal", fuel, now()), fuel,
+                                now().astimezone(LISBON).date(), taxes)
+        if found is None:
+            raise error(503, "no_taxes", "Ainda não temos as taxas em vigor. Tente mais tarde.")
+        return dict(**found, last_update=snap.run["seen_at"])
 
     @app.get("/api/map")
     def station_map(fuel: int):
