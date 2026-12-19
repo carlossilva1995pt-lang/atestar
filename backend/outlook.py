@@ -29,12 +29,14 @@ def outlook(trends, now):
         state = clear.pop()
     else:
         state = "split"
-    sources, seen = [], set()
+    sources, seen = [], {}
     for r in rows:
         for s in r["sources"]:
             if s["url"] not in seen:
-                seen.add(s["url"])
-                sources.append(s)
+                seen[s["url"]] = dict(s)
+                sources.append(seen[s["url"]])
+            elif seen[s["url"]].get("direction") != s.get("direction"):
+                seen[s["url"]]["direction"] = "mixed"   # one way for one fuel, another for the other
     return dict(week=week, state=state, fuels=fuels, sources=sources,
                 publishers=sorted({s["publisher"] for s in sources}),
                 updated_at=max((r["updated_at"] for r in rows), default=None))

@@ -42,7 +42,7 @@ function layers(d) {
       moves: ["O preço do petróleo e dos produtos refinados", "O valor do euro face ao dólar", "Guerras, cortes de produção da OPEP+ e paragens de refinarias", "A procura: verão, inverno rigoroso, crescimento económico", "A concorrência entre postos perto uns dos outros"],
     },
     {
-      id: "isp", name: "Imposto sobre os produtos petrolíferos (ISP)", label: "ISP", short: "ISP", colour: "#e07b00", value: a.isp,
+      id: "isp", name: "Imposto sobre os produtos petrolíferos (ISP)", label: "ISP", short: "ISP", colour: "#af6000", value: a.isp,
       what: `Um valor fixo por litro, igual em todos os postos do continente: ${cents(a.isp)} por litro desde ${date(d.isp.since)}. Não depende do preço: se o combustível ficar mais caro, o ISP fica igual.`,
       inside: [
         ["Rede de estradas", `${cents(a.road)} de cada litro estão reservados para a Infraestruturas de Portugal, para construir e manter as estradas.`],
@@ -59,7 +59,7 @@ function layers(d) {
       moves: ["Muda uma vez por ano, a 1 de janeiro", "O preço do carbono na Europa"],
     },
     {
-      id: "vat", name: "IVA", label: "IVA", short: "IVA", colour: "#2a78d6", value: a.vat,
+      id: "vat", name: "IVA", label: "IVA", short: "IVA", colour: "#2974d0", value: a.vat,
       what: `${number(d.vat_rate * 100, 0)} % sobre tudo o resto, incluindo os outros impostos. Ao contrário do ISP, cresce quando o preço sobe.`,
       inside: [["Imposto sobre imposto", `${cents(a.vat_on_taxes)} de cada litro são IVA cobrado sobre o ISP e a taxa de carbono.`]],
       who: "A Assembleia da República, no Código do IVA. A taxa normal no continente é 23 % e raramente muda.",
@@ -94,7 +94,7 @@ const smooth = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "
 
 export async function price(root, params, setParams) {
   const kept = Number(params.get("fuel") || store.get("fuel"));
-  const state = { fuel: DIESEL.includes(kept) ? 2101 : 3201, unit: params.get("em") === "deposito" ? "deposito" : "litro", open: "product" };
+  const state = { fuel: !kept || DIESEL.includes(kept) ? 2101 : 3201, unit: params.get("em") === "deposito" ? "deposito" : "litro", open: "product" };  // diesel first, as on every other screen
   const fuels = choice(FUELS, () => state.fuel, (id) => { state.fuel = id; load(); });
   const units = choice(UNITS, () => state.unit, (id) => { state.unit = id; draw(); });
   const body = h("div", { "aria-live": "polite" });
@@ -150,7 +150,7 @@ export async function price(root, params, setParams) {
         `${money(taxes)} são impostos: ${taxPct > 50 ? "mais de metade" : taxPct > 40 ? "quase metade" : "uma grande parte"} do preço.`,
         [[money(taxes), `impostos (${taxPct} %)`], [money(a.product), `combustível, transporte e margens (${pct[0]} %)`]],
         h("p", { class: "meta" }, `Média simples de ${d.n_stations} postos, com os preços comunicados à DGEG. Fonte: DGEG, recolhidos ${when(d.last_update)}.`)),
-      toc, ...sections);
+      toc.mark, toc, ...sections);
     onScroll();
   }
 
@@ -159,7 +159,7 @@ export async function price(root, params, setParams) {
     watcher?.disconnect();
     const buttons = sections.map((el, i) => h("button", { type: "button", "data-for": el.id,
       onclick: () => el.scrollIntoView({ behavior: smooth(), block: "start" }) },
-    h("span", { class: "n" }, String(i + 1)), el.dataset.title));
+    h("span", { class: "n" }, String(i + 1)), h("span", { class: "t" }, el.dataset.title)));
     const list = h("div", { class: "toc-list" }, buttons);
     watcher = new IntersectionObserver((seen) => {
       for (const e of seen) {
@@ -170,9 +170,14 @@ export async function price(root, params, setParams) {
       }
     }, { rootMargin: "-35% 0px -60% 0px" });
     sections.forEach((el) => watcher.observe(el));
-    return h("div", { class: "toc", role: "navigation", "aria-label": "Nesta página" },
+    const toc = h("div", { class: "toc", role: "navigation", "aria-label": "Nesta página" },
       h("p", { class: "toc-head" }, h("strong", {}, "Nesta página"), h("span", {}, `${sections.length} partes`)),
       list, h("div", { class: "toc-progress", "aria-hidden": "true" }, h("i")));
+    // Once it sticks, a phone keeps it to one slim row: the part numbers, and the name of the one being read.
+    const mark = h("div", { class: "toc-mark", "aria-hidden": "true" });
+    new IntersectionObserver(([e]) => toc.classList.toggle("stuck", !e.isIntersecting && e.boundingClientRect.top < 0)).observe(mark);
+    toc.mark = mark;
+    return toc;
   }
 
   /** The bar, a card for each part, and the chosen part explained below. */
@@ -275,7 +280,7 @@ export async function price(root, params, setParams) {
     ];
     return section("semana", "Porque é que os preços mudam à segunda-feira?",
       h("ol", { class: "week" }, steps.map(([when_, text], i) => h("li", {}, h("span", { class: "step" }, String(i + 1)), h("div", {}, h("strong", {}, when_), h("p", {}, text))))),
-      h("p", { class: "aside" }, h("a", { href: "#/tendencias" }, "Veja nas Tendências"), " como o preço médio mudou semana a semana."));
+      h("p", { class: "aside" }, h("a", { href: "#/tendencias" }, "Veja no Histórico"), " como o preço médio mudou semana a semana."));
   }
 
   /** The cheapest and the dearest station pay the same fixed taxes. */

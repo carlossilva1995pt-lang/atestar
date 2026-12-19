@@ -34,7 +34,9 @@ export function icon(name) {
   return box;
 }
 
-export class ApiError extends Error {}
+export class ApiError extends Error {
+  constructor(message, code) { super(message); this.code = code; }
+}
 
 export async function api(path, params = {}) {
   const query = new URLSearchParams(
@@ -47,7 +49,7 @@ export async function api(path, params = {}) {
   }
   const body = await response.json().catch(() => null);
   if (!response.ok || body === null) {
-    throw new ApiError(body?.detail?.message || "Algo correu mal. Verifique os dados e tente de novo.");
+    throw new ApiError(body?.detail?.message || "Algo correu mal. Verifique os dados e tente de novo.", body?.detail?.code);
   }
   return body;
 }
@@ -75,6 +77,20 @@ const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Lisbon" });
 const shortDay = new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", day: "2-digit", month: "2-digit" });
 const clock = new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
+const fullDay = new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", day: "2-digit", month: "2-digit", year: "numeric" });
+
+/** How long a station's price has held, so an old date reads as "still valid", not "stale":
+ * "Em vigor desde hoje às 15:40", "Em vigor desde ontem às 15:40", "Em vigor desde 15/12 (há 4 dias)". */
+export function since(iso) {
+  if (!iso) return "Data do preço desconhecida";
+  const date = new Date(iso), now = new Date();
+  const days = Math.round((Date.parse(day.format(now)) - Date.parse(day.format(date))) / 864e5);
+  if (days <= 0) return `Em vigor desde hoje às ${clock.format(date)}`;
+  if (days === 1) return `Em vigor desde ontem às ${clock.format(date)}`;
+  const year = day.format(date).slice(0, 4) !== day.format(now).slice(0, 4);
+  return `Em vigor desde ${(year ? fullDay : shortDay).format(date)} (há\u00a0${days}\u00a0dias)`;
+}
+
 /** "hoje às 15:40", "ontem às 15:40", "em 03/12 às 15:40" */
 export function when(iso) {
   if (!iso) return "em data desconhecida";
@@ -88,10 +104,37 @@ export function when(iso) {
 export const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 export const fold = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
-/** Station name, with the brand when the name does not already say it. */
+const LEGAL = /\b(unipessoal|lda|limitada|s\.\s?a)\b\.?|\bsa$/i;
+const SMALL = new Set(["de", "da", "do", "dos", "das", "e"]);
+const ROMAN = /^(i{1,3}|iv|v|vi{1,3}|ix|x)$/i;
+/** DGEG's registered names, for reading: without legal forms (Lda, Unipessoal, S.A.), the company
+ * part of a "Station - Company Lda" name, a repeated brand in brackets or all capitals. The official
+ * name stays in the station's details. */
+export function tidyName(name, brand = "") {
+  let n = name.trim();
+  const b = fold(brand).split(" ")[0];
+  n = n.replace(/\s*\(([^)]*)\)\s*$/, (m, inner) => (b && fold(inner).includes(b) ? "" : m));
+  const parts = n.split(/\s+-\s+/);
+  const plain = parts.filter((p) => !LEGAL.test(p));
+  if (plain.length && plain.length < parts.length) n = plain.join(" - ");
+  n = n.replace(/,?\s*\b(unipessoal|lda|limitada)\b\.?/gi, "").replace(/,?\s*\bs\.\s?a\.?(?=\s|$|\()/gi, "").replace(/[\s,.-]+$/, "").replace(/\s{2,}/g, " ").trim();
+  const letters = n.replace(/[^\p{L}]/gu, ""), upper = n.replace(/[^\p{Lu}]/gu, "");
+  if (letters.length > 4 && upper.length / letters.length > .8) {
+    n = n.split(" ").map((w, i) => {
+      const bare = w.replace(/[^\p{L}]/gu, "");
+      if (i > 0 && SMALL.has(bare.toLowerCase())) return w.toLowerCase();
+      if (bare.length <= 2 || ROMAN.test(bare) || /\d/.test(w.replace(/\(.*$/, ""))) return w;
+      return w.toLowerCase().replace(/(^|[-/(&'.])(\p{L})/gu, (m, p, c) => p + c.toUpperCase());
+    }).join(" ");
+  }
+  return n || name;
+}
+
+/** Station name, tidied, with the brand when the name does not already say it. */
 export function fullName(s) {
-  const known = s.brand === "Genérico" || s.brand === "Sem marca" || fold(s.name).includes(fold(s.brand).split(" ")[0]);
-  return known ? s.name : `${s.name} (${s.brand})`;
+  const name = tidyName(s.name, s.brand);
+  const known = s.brand === "Genérico" || s.brand === "Sem marca" || fold(name).includes(fold(s.brand).split(" ")[0]);
+  return known ? name : `${name} (${s.brand})`;
 }
 
 export const directions = (s) =>

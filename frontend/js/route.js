@@ -1,5 +1,6 @@
 import { logo } from "./brands.js";
-import { api, distance, duration, euros, fullName, h, icon, number, plural, store, when } from "./util.js";
+import { api, distance, duration, euros, fullName, h, icon, number, plural, since, store } from "./util.js";
+import { nextWeek, outlookData } from "./outlook.js";
 import { answer, context, errorBox, fuelField, fuelName, named, placeField, previewMap, readPlace, reveal, startFuel, stationInfo, stationMore, thirds, tripMap, unit, writePlace } from "./parts.js";
 
 const MAX_DETOUR = 10;
@@ -14,7 +15,7 @@ const OPTIONS = {
 
 export function route(root, params, setParams) {
   // Places come only from a link: every new trip starts empty. Car settings are remembered,
-  // except for a shared link, which describes the whole search.
+  // except for a shared link, which describes the whole search, and the range, which is only true today.
   const saved = (!params.has("de") && store.get("route")) || {};
   const from = readPlace(params.get("de")), to = readPlace(params.get("para"));
   let searched = false, turn = 0;
@@ -26,13 +27,21 @@ export function route(root, params, setParams) {
   const fuel = fuelField(startFuel(params.get("fuel")), () => { rerun(); if (!preview.hidden) dots(); });
   const options = Object.entries(OPTIONS).map(([name, o]) => h("div", { class: "field" }, h("label", { for: name }, o.label),
     h("input", { type: "number", inputmode: "decimal", id: name, name, min: String(o.min), max: String(o.max), step: String(o.step || 1), placeholder: o.placeholder, oninput: describe, onchange: (e) => e.target.checkValidity() && rerun(),
-      value: String(params.get(name) ?? saved.options?.[name] ?? o.value) })));
+      value: String(params.get(name) ?? (name === "range_km" ? null : saved.options?.[name]) ?? o.value) })));
+  const input = (name) => options.map((el) => el.querySelector("input")).find((el) => el.name === name);
   /** What the sums assume, on the closed box: shows there is something to adjust. */
   const assumed = h("small", {});
   function describe() {
-    const value = (name) => String(Number(options.map((el) => el.querySelector("input")).find((el) => el.name === name).value || OPTIONS[name].value)).replace(".", ",");
-    assumed.replaceChildren(`A contar com ${value("consumption")}\u00a0L/100\u00a0km e ${value("litres")}\u00a0litros. `, h("span", { class: "invite" }, "Toque para mudar."));
+    const value = (name) => String(Number(input(name).value || OPTIONS[name].value)).replace(".", ",");
+    const range = input("range_km").value && `, com ${value("range_km")}\u00a0km de autonomia`;
+    assumed.replaceChildren(`A contar com ${value("consumption")}\u00a0L/100\u00a0km e ${value("litres")}\u00a0litros${range || ""}. `, h("span", { class: "invite" }, "Toque para mudar."));
+    reset.hidden = Object.entries(OPTIONS).every(([name, o]) => String(input(name).value) === String(o.value));
   }
+  function defaults() {
+    Object.entries(OPTIONS).forEach(([name, o]) => { input(name).value = String(o.value); });
+    describe(); rerun();
+  }
+  const reset = h("button", { type: "button", class: "link", onclick: defaults }, "Repor valores");
   describe();
   const asked = params.get("desvio") ?? saved.detour ?? MAX_DETOUR;
   const detourText = (n) => (n === 0 ? "sem desvio" : `até ${n} min`);
@@ -64,7 +73,7 @@ export function route(root, params, setParams) {
   const form = h("form", { onsubmit: (e) => { e.preventDefault(); run(true); } }, origin.el, destination.el, fuel.el,
     h("div", { class: "field" }, h("div", { class: "slider-head" }, h("label", { for: "detour" }, "Desvio que aceita"), output), slider),
     h("details", { class: "options wide" }, h("summary", {}, icon("car"), h("span", {}, h("strong", {}, "Ajuste ao seu carro"), assumed), icon("next")),
-      h("div", { class: "options-body" }, h("p", {}, "Quanto mais certos os valores, mais certa a poupança. O consumo costuma aparecer no computador de bordo."), h("div", { class: "options-grid" }, options))), button);
+      h("div", { class: "options-body" }, h("p", {}, "Quanto mais certos os valores, mais certa a poupança. O consumo costuma aparecer no computador de bordo."), h("div", { class: "options-grid" }, options), reset)), button);
   root.append(h("header", { class: "page-head" }, h("h1", {}, "Onde compensa parar na sua viagem?"), h("p", {}, "Diga de onde parte e para onde vai. Comparamos o preço, o tempo do desvio e o que poupa.")));
   if (!context.meta.routing) {
     root.append(h("p", { class: "notice warn" }, "O cálculo de trajetos ainda não está disponível. Entretanto, veja os preços perto de si ou por região."));
@@ -86,7 +95,8 @@ export function route(root, params, setParams) {
       const data = await api("route", { from: `${a.lat},${a.lon}`, to: `${b.lat},${b.lon}`, fuel: fuel.value, max_detour_min: slider.value, ...values });
       if (mine !== turn) return;
       searched = true;
-      store.set("route", { detour: Number(slider.value), options: values });
+      const { range_km: _today, ...car } = values;  // the range changes with every fill: never carried to the next trip
+      store.set("route", { detour: Number(slider.value), options: car });
       const changed = Object.entries(values).filter(([k, v]) => v !== "" && Number(v) !== OPTIONS[k].value);
       setParams({ de: writePlace(a), para: writePlace(b), fuel: fuel.value, ...(Number(slider.value) !== MAX_DETOUR && { desvio: slider.value }), ...Object.fromEntries(changed) });
       results.replaceChildren(); rest.replaceChildren();
@@ -114,10 +124,13 @@ export function route(root, params, setParams) {
         h("p", {}, data.must_stop ? "Abasteça antes de partir." : `Viagem de ${duration(data.fastest_min)}, ${number(data.distance_km)} km.`)));
     } else {
       const saves = best.net_saving >= .05;
-      results.append(answer(saves || !best.on_route ? "Melhor paragem" : "Nenhum desvio compensa. Pare em", named(best),
-        [[`${euros(best.price)}/${unit(data.fuel)}`, `Atualizado ${when(best.updated_at)}`], [`+${minutes(best.total_min)} min`, `${best.detour_min} de desvio + ${minutes(best.fill_min)} a abastecer`], saves && [`~${euros(best.net_saving, 2)}`, "Poupança"]],
+      const box = answer(saves || !best.on_route ? "Melhor paragem" : "Nenhum desvio compensa. Pare em", named(best),
+        [[`${euros(best.price)}/${unit(data.fuel)}`, since(best.updated_at)], [`+${minutes(best.total_min)} min`, `${best.detour_min} de desvio + ${minutes(best.fill_min)} a abastecer`], saves && [`~${euros(best.net_saving, 2)}`, "Poupança"]],
         h("p", {}, `Viagem de ${duration(data.fastest_min)}. Com esta paragem, ${duration(best.trip_min)}.`, saves && ` Poupança ${versus}.`),
-        h("a", { class: "primary", href: mapsLink(a, b, best), target: "_blank", rel: "noopener" }, "Abrir trajeto com paragem")));
+        h("a", { class: "primary", href: mapsLink(a, b, best), target: "_blank", rel: "noopener" }, "Abrir trajeto com paragem"));
+      results.append(box);
+      // Next Monday's direction, beside the stop it may change; not when the range forces a stop anyway.
+      if (!data.must_stop) outlookData().then((o) => { const line = nextWeek(o, data.fuel); if (line && box.isConnected) box.querySelector(".primary").before(line); });
     }
     if (set.range_km && data.must_stop && best) {
       results.append(h("p", { class: "notice warn" }, `A viagem tem ${number(data.distance_km)} km e a sua autonomia é de ${number(set.range_km)} km, por isso tem de parar. Só mostramos postos que consegue alcançar.`));
@@ -172,7 +185,7 @@ export function route(root, params, setParams) {
     }
     function stop(s) {
       const level = s.price <= limits[0] ? "low" : s.price <= limits[1] ? "mid" : "high";
-      const details = h("details", { ontoggle: () => { if (details.open && details.children.length === 1) details.append(h("div", { class: "row-more" }, h("p", { class: "meta" }, `Atualizado ${when(s.updated_at)}`), stationMore(s, data.fuel, { ...more(s), action: h("button", { type: "button", class: "secondary small", onclick: () => drawn.then((m) => m?.show(s)) }, "Ver no mapa") }))); } },
+      const details = h("details", { ontoggle: () => { if (details.open && details.children.length === 1) details.append(h("div", { class: "row-more" }, h("p", { class: "meta" }, since(s.updated_at)), stationMore(s, data.fuel, { ...more(s), action: h("button", { type: "button", class: "secondary small", onclick: () => drawn.then((m) => m?.show(s)) }, "Ver no mapa") }))); } },
         h("summary", { class: "row" }, h("span", { class: `price ${level}` }, euros(s.price)), logo(s.brand),
           h("span", {}, h("strong", {}, fullName(s)), s === top && h("span", { class: "tag good" }, "Melhor opção"),
             h("small", {}, [s.municipality, s.detour_min ? `+${s.detour_min} min de desvio` : "sem desvio", s.net_saving >= .05 ? `poupa ~${euros(s.net_saving, 2)}` : s.net_saving <= -.05 && `~${euros(-s.net_saving, 2)} mais caro`, s.open_now === false && "fechado agora"].filter(Boolean).join(", "))), icon("next")));

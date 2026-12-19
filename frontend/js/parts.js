@@ -1,5 +1,5 @@
 // Interface pieces used by more than one screen.
-import { api, directions, euros, fullName, h, icon, store, when } from "./util.js";
+import { api, directions, euros, fullName, h, icon, since, store, tidyName, when } from "./util.js";
 
 import { logo, pinBrand } from "./brands.js";
 import { stationTrend } from "./station-trend.js";
@@ -44,7 +44,11 @@ export const startFuel = (param) => [param, store.get("fuel"), 2101].map(Number)
 export const answer = (kicker, title, figures = [], ...rest) => h("section", { class: "answer" },
   kicker && h("p", { class: "kicker" }, kicker), h("h2", {}, title),
   figures.length > 0 && h("div", { class: "figures" }, figures.filter(Boolean).map(([value, what]) => h("div", {}, h("b", {}, value), h("span", {}, what)))), rest);
-export const errorBox = (error) => h("p", { class: "notice error", role: "alert" }, error.message);
+/** Something not there yet is not something broken: those get the calm notice, not the red one. */
+const NOT_YET = new Set(["no_data", "no_history", "no_taxes", "routing_off"]);
+export const errorBox = (error, ...more) => (NOT_YET.has(error.code)
+  ? h("p", { class: "notice", role: "status" }, error.message, ...more)
+  : h("p", { class: "notice error", role: "alert" }, error.message, ...more));
 
 // --- places ---
 
@@ -100,7 +104,7 @@ const HERE = "A minha localização";
 /** Address box with suggestions and "use my location". `onpick` runs when a place was chosen. */
 export function placeField({ id, label, value, locate = true, submit, onpick }) {
   let place = value, timer, suggested = { text: "", found: [] };
-  const input = h("input", { type: "text", id, enterkeyhint: "search", placeholder: "Rua, código postal ou localidade", oninput: typed,
+  const input = h("input", { type: "text", id, enterkeyhint: "search", placeholder: "Ex.: Porto ou 4000-322", oninput: typed,
     onkeydown: (e) => list.key(e), onblur: () => list.close(), onfocus: () => { if (!place && suggested.text === text()) list.open(suggested.found); } });
   const list = listbox(input, { name: "Moradas sugeridas", show: (p) => [h("strong", {}, p.title), p.detail && h("small", {}, p.detail)], pick: choose });
   input.value = place?.label || "";
@@ -202,7 +206,8 @@ export const stationMore = (s, fuel, { tags = [], body, link, action } = {}) => 
 export function stationInfo(s, fuel, { tags = [], body, link } = {}) {
   const text = h("div", { class: "bubble-text", onscroll: cue }, priceTag(s, fuel), h("h3", {}, named(s)),
     h("p", { class: "meta" }, [s.locality || s.municipality, s.open_now && "aberto agora"].filter(Boolean).join(", ")),
-    h("p", { class: "meta" }, `Fonte: DGEG. Atualizado ${when(s.updated_at)}.`), body,
+    tidyName(s.name, s.brand) !== s.name && h("p", { class: "meta" }, `Nome registado: ${s.name}`),
+    h("p", { class: "meta" }, `Fonte: DGEG. ${since(s.updated_at)}.`), body,
     h("div", { class: "tags" }, s.on_motorway && h("span", { class: "tag" }, "Autoestrada"), tags, stationTags(s)), stationDetails(s, fuel), stationTrend(s, fuel));
   const below = h("button", { type: "button", class: "below", hidden: true, onclick: () => text.scrollBy({ top: text.clientHeight * .8, behavior: "smooth" }) }, "Ver mais", icon("next"));
   /** "Ver mais" shows only while there is something further down. */
@@ -222,7 +227,7 @@ export function followGrowth(map, box, room = 12) {
 
 export function stationCard(s, fuel, { line, tags } = {}) {
   return h("li", { class: "card" },
-    h("div", { class: "card-head" }, logo(s.brand), h("div", {}, h("h3", {}, fullName(s)), h("p", { class: "meta" }, line), h("p", { class: "meta" }, `Atualizado ${when(s.updated_at)}`)), priceTag(s, fuel)),
+    h("div", { class: "card-head" }, logo(s.brand), h("div", {}, h("h3", {}, fullName(s)), h("p", { class: "meta" }, line), h("p", { class: "meta" }, since(s.updated_at))), priceTag(s, fuel)),
     stationMore(s, fuel, { tags }));
 }
 

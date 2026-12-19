@@ -47,3 +47,18 @@ def test_the_site_reads_it_with_the_prices(make_client, tmp_path):
 def test_every_screen_has_the_strip():
     page = (Path(__file__).parents[2] / "frontend" / "index.html").read_text("utf-8")
     assert '<aside id="outlook"' in page
+
+
+def test_each_source_says_its_direction():
+    saturday = parse_utc("2026-12-19T15:00:00Z")
+    said = lambda d: [{**SOURCE, "direction": d}]
+    same = outlook([dict(trend(2101, "down"), sources=said("down")), dict(trend(3201, "down"), sources=said("down"))], saturday)
+    assert same["sources"] == [{**SOURCE, "direction": "down"}]
+    split = outlook([dict(trend(2101, "up"), sources=said("up")), dict(trend(3201, "down"), sources=said("down"))], saturday)
+    assert split["sources"][0]["direction"] == "mixed"   # one article, one way per fuel
+    assert "direction" not in outlook([trend(2101, "down")], saturday)["sources"][0]   # rows saved before this
+
+
+def test_answers_carry_the_outlook():
+    js = Path(__file__).resolve().parents[2] / "frontend" / "js"
+    assert "nextWeek" in (js / "home.js").read_text() and "nextWeek" in (js / "route.js").read_text()

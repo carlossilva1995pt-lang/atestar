@@ -12,7 +12,7 @@ const SCREENS = {
   mapa: ["Mapa de preços", home],
   trajeto: ["Planear viagem", route],
   regiao: ["Comparar preços", region],
-  tendencias: ["Tendências", trends],
+  tendencias: ["Histórico", trends],
   preco: ["O que compõe o preço", price],
   "como-funciona": ["Como funciona", about],
 };
@@ -24,7 +24,7 @@ function about(root) {
   button.addEventListener("click", () => { store.clear(); button.textContent = "Apagada"; button.disabled = true; });
 }
 
-document.querySelectorAll("nav a").forEach((a) => a.prepend(icon(a.dataset.icon)));
+document.querySelectorAll("nav a, .help-link").forEach((a) => a.prepend(icon(a.dataset.icon)));
 
 let first = true;
 function show() {
@@ -34,7 +34,7 @@ function show() {
   const [title, screen] = SCREENS[name];
   document.title = `${title} · Atestar`;
   document.body.dataset.screen = name;
-  document.querySelectorAll("nav a").forEach((a) => (a.hash === `#/${name}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  document.querySelectorAll("nav a, .help-link").forEach((a) => (a.hash === `#/${name}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   // A fresh container per visit, so late answers from the old screen go nowhere.
   const root = h("div");
   main.replaceChildren(root);

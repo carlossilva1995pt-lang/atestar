@@ -19,10 +19,12 @@
     <a href="#/mapa" data-icon="pin">Mapa</a>
     <a href="#/trajeto" data-icon="route">Viagem</a>
     <a href="#/regiao" data-icon="bars">Comparar</a>
-    <a href="#/tendencias" data-icon="trend">Tendências</a>
+    <a href="#/tendencias" data-icon="trend">Histórico</a>
     <a href="#/preco" data-icon="layers">Preço</a>
-    <a href="#/como-funciona" data-icon="help">Ajuda</a>
+    <a href="#/como-funciona" data-icon="help" class="nav-help">Ajuda</a>
   </nav>
+  <!-- On a phone, help sits up here, so the bottom bar keeps five tabs with room for their names. -->
+  <a class="help-link" href="#/como-funciona" data-icon="help" aria-label="Ajuda: como funciona"></a>
 </header>
 <p id="delayed" class="notice warn" role="status" hidden></p>
 <aside id="outlook" aria-label="Preços na próxima semana" hidden></aside>
@@ -72,7 +74,7 @@
   <h2>Comparar regiões</h2>
   <p>A média de uma região é a média simples dos preços atuais dos seus postos, e cada posto conta o mesmo. A DGEG publica outra média, ponderada pelos litros vendidos, por isso os valores não coincidem.</p>
 
-  <h2>Tendências</h2>
+  <h2>Histórico</h2>
   <p>Calculamos o preço médio de cada dia em cada posto, ponderado pelo tempo: se um posto vendeu a 1,60 € até ao meio-dia e a 1,50 € depois, o preço do dia é 1,55 €. A média de uma região é a média simples dos seus postos, sem os preços suspeitos.</p>
   <p>A média da semana é a média dos seus dias, de segunda a domingo, porque os preços costumam mudar à segunda-feira. A semana em curso só conta os dias até agora, por isso ainda pode mudar. Mostramos as variações em cêntimos por litro e no custo de um depósito de 50 litros.</p>
   <p>O nosso histórico começa a 15 de dezembro de 2026. Para o país, pode ver também a média publicada pela DGEG desde 2015. É outra medida, antes de descontos e ponderada pelos litros vendidos, por isso nunca a juntamos à nossa na mesma linha.</p>

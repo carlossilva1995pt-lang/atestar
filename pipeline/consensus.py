@@ -164,5 +164,5 @@ def trend(items, fuel):
         for v in best[g][1]:
             if v["url"] not in seen:
                 seen.add(v["url"])
-                sources.append({"publisher": v["publisher"], "title": v["title"], "url": v["url"]})
+                sources.append({"publisher": v["publisher"], "title": v["title"], "url": v["url"], "direction": view[g]})
     return {"direction": direction, "publishers": len(chosen), "sources": sources}

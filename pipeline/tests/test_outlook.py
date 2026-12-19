@@ -401,6 +401,8 @@ def test_direction_from_the_news():
     assert way(item("A", (-2, "no"), (1, "yes"))) == ("up", 1)
     # Two figures in one article that point different ways.
     assert way(item("A", (-2, "no"), (1, "no"))) == ("mixed", 1)
+    mixed = consensus.trend([item("A", (-2, "no")), item("B", (1, "no"))], "gasoleo_simples")   # each source says which way
+    assert sorted(s["direction"] for s in mixed["sources"]) == ["down", "up"]
 
 
 def test_direction_is_saved_and_follows_the_news(conn, world):

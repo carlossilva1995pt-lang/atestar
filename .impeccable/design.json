@@ -1,0 +1,544 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T16:23:38Z",
+  "title": "Design System: Atestar",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#16352a",
+        "tonalRamp": [
+          "#050d0a",
+          "#192923",
+          "#31483f",
+          "#4c695d",
+          "#6c8a7e",
+          "#93aca1",
+          "#bbcfc6",
+          "#e4f2ec"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#557066",
+        "tonalRamp": [
+          "#060d0a",
+          "#1b2824",
+          "#344740",
+          "#4f675e",
+          "#70897f",
+          "#96aba2",
+          "#bdcec7",
+          "#e6f2ed"
+        ]
+      },
+      "ink-body": {
+        "role": "neutral",
+        "displayName": "Ink Body",
+        "canonical": "#35564a",
+        "tonalRamp": [
+          "#040e0a",
+          "#192923",
+          "#31483f",
+          "#4a695d",
+          "#6b8a7e",
+          "#92aca2",
+          "#bacfc6",
+          "#e4f3ec"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "mint": {
+        "role": "neutral",
+        "displayName": "Mint",
+        "canonical": "#eff9f3",
+        "tonalRamp": [
+          "#090c0a",
+          "#222624",
+          "#3e4440",
+          "#5c635f",
+          "#7c8580",
+          "#a0a7a3",
+          "#c5cbc7",
+          "#ecf0ed"
+        ]
+      },
+      "mint-deep": {
+        "role": "neutral",
+        "displayName": "Mint Deep",
+        "canonical": "#d8f2e2",
+        "tonalRamp": [
+          "#070d09",
+          "#1d2821",
+          "#37463d",
+          "#52675b",
+          "#73887b",
+          "#98aa9f",
+          "#bfcdc4",
+          "#e7f1eb"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#dcebe2",
+        "tonalRamp": [
+          "#080c0a",
+          "#202723",
+          "#3c453f",
+          "#59655e",
+          "#79867e",
+          "#9ea8a2",
+          "#c3cbc6",
+          "#eaf0ed"
+        ]
+      },
+      "field-edge": {
+        "role": "neutral",
+        "displayName": "Field Edge",
+        "canonical": "#8fb3a1",
+        "tonalRamp": [
+          "#050e09",
+          "#192921",
+          "#31483d",
+          "#4b695a",
+          "#6b8b7b",
+          "#92ac9f",
+          "#bacfc4",
+          "#e4f3eb"
+        ]
+      },
+      "chip-edge": {
+        "role": "neutral",
+        "displayName": "Chip Edge",
+        "canonical": "#b5d3c3",
+        "tonalRamp": [
+          "#060d09",
+          "#1b2922",
+          "#34473d",
+          "#4f685b",
+          "#70897c",
+          "#96aba0",
+          "#bdcec5",
+          "#e6f2eb"
+        ]
+      },
+      "pump-green": {
+        "role": "primary",
+        "displayName": "Pump Green",
+        "canonical": "#0b8043",
+        "tonalRamp": [
+          "#001102",
+          "#002f11",
+          "#005026",
+          "#10743d",
+          "#3e975e",
+          "#73b787",
+          "#a4d8b2",
+          "#d5fade"
+        ]
+      },
+      "pump-green-pressed": {
+        "role": "primary",
+        "displayName": "Pump Green Pressed",
+        "canonical": "#096b38",
+        "tonalRamp": [
+          "#001003",
+          "#012e15",
+          "#124f2b",
+          "#257243",
+          "#4a9563",
+          "#7ab58b",
+          "#a9d6b5",
+          "#d8f8e0"
+        ]
+      },
+      "forest": {
+        "role": "primary",
+        "displayName": "Forest",
+        "canonical": "#07592f",
+        "tonalRamp": [
+          "#001004",
+          "#082d17",
+          "#1c4d2f",
+          "#317048",
+          "#539269",
+          "#80b390",
+          "#add5b8",
+          "#dbf7e2"
+        ]
+      },
+      "leaf": {
+        "role": "primary",
+        "displayName": "Leaf",
+        "canonical": "#18a558",
+        "tonalRamp": [
+          "#001200",
+          "#00300c",
+          "#00531f",
+          "#007734",
+          "#239a55",
+          "#66ba80",
+          "#9cdbad",
+          "#cffcda"
+        ]
+      },
+      "amber": {
+        "role": "signal",
+        "displayName": "Amber",
+        "canonical": "#9a5b00",
+        "tonalRamp": [
+          "#180600",
+          "#3b1c00",
+          "#613600",
+          "#8a5204",
+          "#af7333",
+          "#cc9a69",
+          "#e9c19b",
+          "#ffe9ce"
+        ]
+      },
+      "amber-wash": {
+        "role": "signal",
+        "displayName": "Amber Wash",
+        "canonical": "#fff1d6",
+        "tonalRamp": [
+          "#0e0b05",
+          "#2a2419",
+          "#494131",
+          "#6b604b",
+          "#8c816b",
+          "#aea491",
+          "#d0c8b9",
+          "#f3eee3"
+        ]
+      },
+      "caution": {
+        "role": "signal",
+        "displayName": "Caution",
+        "canonical": "#8a5200",
+        "tonalRamp": [
+          "#170600",
+          "#391d00",
+          "#5f3804",
+          "#875415",
+          "#ab753b",
+          "#c89b6e",
+          "#e6c29f",
+          "#ffe9d0"
+        ]
+      },
+      "caution-wash": {
+        "role": "signal",
+        "displayName": "Caution Wash",
+        "canonical": "#fff3dc",
+        "tonalRamp": [
+          "#0e0b06",
+          "#29241b",
+          "#484133",
+          "#69604e",
+          "#8b816e",
+          "#aca494",
+          "#cfc8bc",
+          "#f3eee5"
+        ]
+      },
+      "alarm": {
+        "role": "signal",
+        "displayName": "Alarm",
+        "canonical": "#b3261e",
+        "tonalRamp": [
+          "#210000",
+          "#4b0403",
+          "#791812",
+          "#aa2d24",
+          "#d25346",
+          "#ec8374",
+          "#ffb0a3",
+          "#ffddd4"
+        ]
+      },
+      "alarm-wash": {
+        "role": "signal",
+        "displayName": "Alarm Wash",
+        "canonical": "#fdecea",
+        "tonalRamp": [
+          "#0e0a09",
+          "#2a2322",
+          "#493f3e",
+          "#6b5e5c",
+          "#8c7f7d",
+          "#aea2a0",
+          "#d0c7c5",
+          "#f3edec"
+        ]
+      },
+      "part-isp": {
+        "role": "data",
+        "displayName": "ISP Orange",
+        "canonical": "#af6000",
+        "tonalRamp": [
+          "#1d0200",
+          "#441400",
+          "#6e2c00",
+          "#9c4500",
+          "#c16800",
+          "#dd9153",
+          "#f7bb8c",
+          "#ffe5c4"
+        ]
+      },
+      "part-carbon": {
+        "role": "data",
+        "displayName": "Carbon Violet",
+        "canonical": "#7a5cd0",
+        "tonalRamp": [
+          "#0d0325",
+          "#281750",
+          "#45307f",
+          "#664ab1",
+          "#866dd7",
+          "#a795ee",
+          "#cabeff",
+          "#efe7ff"
+        ]
+      },
+      "part-vat": {
+        "role": "data",
+        "displayName": "VAT Blue",
+        "canonical": "#2974d0",
+        "tonalRamp": [
+          "#000925",
+          "#002351",
+          "#074080",
+          "#1860b3",
+          "#3e83d9",
+          "#70a7ef",
+          "#a1ccff",
+          "#d2f1ff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "One page title per screen."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The answer and section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Subsections and card groups."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Prices and key numbers."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels, chips and buttons."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Sources, update times and notes."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lift",
+        "value": "0 2px 6px rgb(16 80 48 / .08), 0 10px 30px rgb(16 80 48 / .08)",
+        "purpose": "Only for elements that float above the page or are selected: planning forms, dropdowns, map popups and controls, the simulator."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 3px #18a558",
+        "purpose": "Focus outline (3px Leaf, 2px offset) on everything focusable."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-change",
+        "value": "0.15s",
+        "purpose": "Chevrons and small state changes."
+      },
+      {
+        "name": "bar-resize",
+        "value": "0.2s",
+        "purpose": "Bars resizing in the simulator."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "scroll-behavior: auto",
+        "purpose": "Smooth scrolling is turned off when reduced motion is requested."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tiny",
+        "value": "360px"
+      },
+      {
+        "name": "two-fuel-rows",
+        "value": "370px"
+      },
+      {
+        "name": "small-phone",
+        "value": "420px"
+      },
+      {
+        "name": "tablet",
+        "value": "700px"
+      },
+      {
+        "name": "desktop",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action on a screen, such as Procurar.",
+      "html": "<button class=\"ds-primary\">Procurar</button>",
+      "css": ".ds-primary { font-family: Overpass, system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 4px 22px; border: 0; border-radius: 12px; background: #0b8043; color: #fff; font-size: 17px; font-weight: 750; cursor: pointer; } .ds-primary:hover { background: #096b38; } .ds-primary:focus-visible { outline: 3px solid #18a558; outline-offset: 2px; } .ds-primary:active { background: #07592f; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A second, quieter action beside a primary one.",
+      "html": "<button class=\"ds-secondary\">Ver todo o histórico</button>",
+      "css": ".ds-secondary { font-family: Overpass, system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 4px 22px; border: 1.5px solid #8fb3a1; border-radius: 12px; background: #fff; color: #16352a; font-size: 17px; font-weight: 750; cursor: pointer; } .ds-secondary:hover { background: #eff9f3; } .ds-secondary:focus-visible { outline: 3px solid #18a558; outline-offset: 2px; } .ds-secondary:active { background: #d8f2e2; }"
+    },
+    {
+      "name": "Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Choosing a fuel, a unit or a period; the selected one is solid green.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Gasóleo</button><button class=\"ds-chip\" aria-pressed=\"false\">Gasolina 95</button><button class=\"ds-chip\" aria-pressed=\"false\">GPL</button></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 6px; } .ds-chip { font-family: Overpass, system-ui, sans-serif; display: inline-flex; align-items: center; min-height: 44px; padding: 0 15px; border-radius: 99px; border: 1.5px solid #b5d3c3; background: #fff; color: #16352a; font-size: 16px; font-weight: 650; cursor: pointer; } .ds-chip:hover { background: #eff9f3; } .ds-chip:focus-visible { outline: 3px solid #18a558; outline-offset: 2px; } .ds-chip:active { background: #d8f2e2; } .ds-chip[aria-pressed=true] { background: #0b8043; border-color: #0b8043; color: #fff; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Address or place search.",
+      "html": "<label class=\"ds-field\"><span>Onde está?</span><input class=\"ds-input\" placeholder=\"Rua, código postal ou localidade\"></label>",
+      "css": ".ds-field { font-family: Overpass, system-ui, sans-serif; display: grid; gap: 6px; color: #16352a; font-size: 15px; font-weight: 650; } .ds-input { font-family: Overpass, system-ui, sans-serif; width: 100%; min-height: 50px; padding: 8px 14px; border: 1.5px solid #8fb3a1; border-radius: 12px; background: #fff; color: #16352a; font-size: 17px; font-weight: 400; } .ds-input::placeholder { color: #6b857a; } .ds-input:hover { border-color: #557066; } .ds-input:focus-visible { outline: 3px solid #18a558; outline-offset: 2px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "The six tabs; the current one in Mint Deep.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"/></svg>Mapa</a><a href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 3 9 4.5-9 4.5-9-4.5z\"/><path d=\"m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5\"/></svg>Preço</a></nav>",
+      "css": ".ds-nav { font-family: Overpass, system-ui, sans-serif; display: flex; gap: 4px; } .ds-nav a { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px; border-radius: 99px; text-decoration: none; color: #557066; font-size: 17px; font-weight: 650; } .ds-nav a:hover { background: #eff9f3; } .ds-nav a:focus-visible { outline: 3px solid #18a558; outline-offset: 2px; } .ds-nav a:active { background: #d8f2e2; } .ds-nav a[aria-current] { background: #d8f2e2; color: #07592f; }"
+    },
+    {
+      "name": "The Answer",
+      "kind": "card",
+      "refersTo": "answer",
+      "description": "The first thing on every screen: the answer, its figures and its source.",
+      "html": "<section class=\"ds-answer\"><p class=\"ds-kicker\">Mais barato perto de si</p><h2>Intermarché, Almeida</h2><div class=\"ds-figures\"><div><b>1,595 €/l</b><span>Atualizado hoje às 15:01</span></div><div><b>2,4 km</b><span>Em linha reta</span></div></div><p class=\"ds-meta\">Fonte: DGEG</p></section>",
+      "css": ".ds-answer { font-family: Overpass, system-ui, sans-serif; background: #eff9f3; border-radius: 18px; padding: 20px; color: #16352a; } .ds-answer h2 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; } .ds-kicker { margin: 0 0 4px; color: #0b8043; font-weight: 700; } .ds-figures { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 14px; } .ds-figures b { display: block; font-size: 25px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: tabular-nums; } .ds-figures div:first-child b { color: #0b8043; } .ds-figures span { color: #557066; font-size: 14px; } .ds-meta { margin: 12px 0 0; color: #557066; font-size: 15px; }"
+    },
+    {
+      "name": "Station Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "One station with its price, tags and update time.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-head\"><h3>GALP, Rua de Santa Catarina</h3><b class=\"ds-price\">1,689 €</b></div><div class=\"ds-tags\"><span class=\"ds-tag\">Aberto 24 h</span><span class=\"ds-tag ds-good\">Mais barato</span></div><p class=\"ds-meta\">Fonte: DGEG · atualizado hoje às 14:10</p></article>",
+      "css": ".ds-card { font-family: Overpass, system-ui, sans-serif; background: #fff; border: 1px solid #dcebe2; border-radius: 18px; padding: 16px; color: #16352a; } .ds-card-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; } .ds-card h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.25; } .ds-price { font-size: 23px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; font-variant-numeric: tabular-nums; } .ds-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; } .ds-tag { font-size: 14px; font-weight: 650; padding: 2px 10px; border-radius: 99px; background: #f1f5f3; } .ds-tag.ds-good { background: #0b8043; color: #fff; } .ds-meta { margin: 10px 0 0; color: #557066; font-size: 15px; }"
+    },
+    {
+      "name": "Notices",
+      "kind": "custom",
+      "refersTo": "notice-warn",
+      "description": "Information, warnings and errors.",
+      "html": "<p class=\"ds-notice\">Os preços são os comunicados pelos postos à DGEG.</p><p class=\"ds-notice ds-warn\">A recolha de preços está atrasada.</p><p class=\"ds-notice ds-error\">Não foi possível carregar o mapa.</p>",
+      "css": ".ds-notice { font-family: Overpass, system-ui, sans-serif; margin: 0 0 10px; padding: 14px 16px; border-radius: 14px; background: #eff9f3; color: #16352a; font-size: 17px; } .ds-notice.ds-warn { background: #fff3dc; color: #8a5200; } .ds-notice.ds-error { background: #fdecea; color: #b3261e; }"
+    },
+    {
+      "name": "Next-week Strip",
+      "kind": "custom",
+      "refersTo": "outlook-strip-down",
+      "description": "Under the header on every screen: should prices go up or down on Monday.",
+      "html": "<details class=\"ds-strip\"><summary><span class=\"ds-mark\" aria-hidden=\"true\">↓</span><span class=\"ds-text\"><strong>Os preços devem descer na segunda-feira</strong><span>Se puder, espere por segunda-feira para abastecer.</span></span><span class=\"ds-more\">Porquê</span></summary><p>Com base no que 7 publicações escreveram sobre os preços de segunda-feira.</p></details>",
+      "css": ".ds-strip { font-family: Overpass, system-ui, sans-serif; background: #eff9f3; border-bottom: 1px solid #dcebe2; color: #16352a; } .ds-strip summary { display: flex; align-items: center; gap: 12px; padding: 10px 16px; cursor: pointer; list-style: none; } .ds-strip summary::-webkit-details-marker { display: none; } .ds-strip summary:hover { background: #d8f2e2; } .ds-strip summary:focus-visible { outline: 3px solid #18a558; outline-offset: -3px; } .ds-mark { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: #0b8043; color: #fff; font-weight: 800; font-size: 19px; } .ds-text { flex: 1; display: grid; line-height: 1.3; } .ds-text strong { font-size: 16px; } .ds-text span { font-size: 15px; color: #35564a; } .ds-more { color: #0b8043; font-weight: 700; font-size: 15px; } .ds-strip p { margin: 0; padding: 0 16px 14px 60px; font-size: 15px; color: #35564a; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Calm Co-driver",
+    "overview": "Atestar sits beside the driver and says one clear thing: where to fill up, and whether to do it now or\nwait. It speaks first and explains only when asked. Every screen opens with that answer in a soft mint\npanel, large and green, and keeps the reasons, sources and details one tap below, in plain\nEuropean Portuguese.\n\nThe look is white paper with mint and a single confident green. It is quiet so the numbers can be\nloud: prices are set big, heavy and tabular, always with their source and time beside them. Colour\nmeans something every time it appears: green is \"cheaper\" or \"go\", amber is \"dearer\" or \"fill up\nfirst\", red is reserved for something wrong. Surfaces stay flat; only things that float above the\npage, such as forms, popups and map controls, lift with one soft, green-tinted shadow.\n\nAtestar must never look like a finance dashboard (dense charts, dark panels, red/green tickers,\npercentages everywhere), a government form (grey, bureaucratic, small text) or a generic SaaS\ntemplate (gradients, glassy cards, stock illustrations, marketing heroes).",
+    "keyCharacteristics": [
+      "One answer first, in a mint panel, before anything else.",
+      "One green, used for meaning, not decoration.",
+      "Big tabular numbers with their source and time.",
+      "Rounded, friendly shapes; pills for choices, soft rectangles for content.",
+      "Flat surfaces; a single soft lift for floating elements.",
+      "Touch targets of at least 44px everywhere."
+    ],
+    "rules": [
+      {
+        "name": "The One Green Rule",
+        "body": "Pump Green is the only action colour. Never add a second accent for buttons,\nlinks or selection.",
+        "section": "colors"
+      },
+      {
+        "name": "The Meaning Rule",
+        "body": "Green means cheaper or go, amber means dearer or fill up first, red means\nsomething is wrong. Never use these colours decoratively.",
+        "section": "colors"
+      },
+      {
+        "name": "The Loud Numbers Rule",
+        "body": "The price is always the heaviest thing in its group. Text around it stays\nregular weight and Ink Soft.",
+        "section": "typography"
+      },
+      {
+        "name": "The Float Only Rule",
+        "body": "Only things that float above the page, or that are selected, get the Lift\nshadow. Static content cards stay flat with a hairline border.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** open every screen with the Answer panel, then the details.",
+      "**Do** show \"Fonte\" and the update time next to every price, in Meta type.",
+      "**Do** keep all touch targets at least 44px tall.",
+      "**Do** use Pump Green (#0b8043) as the only action and selection colour.",
+      "**Do** keep a 3px Leaf (#18a558) focus ring with a 2px offset on everything focusable.",
+      "**Do** respect reduced motion; keep transitions short (0.15 to 0.2s) and only on state changes."
+    ],
+    "donts": [
+      "**Don't** make it look like a finance dashboard: no dark panels, tickers or walls of charts.",
+      "**Don't** make it look like a government form: no grey, cramped, text-heavy layouts or small type.",
+      "**Don't** make it look like a generic SaaS template: no gradients, glass effects, stock illustrations or marketing heroes.",
+      "**Don't** add a dark mode or a second accent colour.",
+      "**Don't** use amber or red decoratively; they mean \"dearer\" and \"something is wrong\".",
+      "**Don't** put the Lift shadow on static content cards."
+    ]
+  }
+}

@@ -38,7 +38,7 @@ export async function trends(root, params, setParams) {
   const brands = h("details", { class: "options brands" }, h("summary", {}, summary), h("div", { class: "options-body" }, h("p", {}, `Escolha até ${MAX_BRANDS} marcas para as comparar.`), brandList));
   const top = h("div", { "aria-live": "polite" }), results = h("div", {});
   const tools = h("div", { class: "tools", hidden: true }, brands, period.el, view.el, source.el);
-  root.append(h("header", { class: "page-head" }, h("h1", {}, "Tendências dos preços"), h("p", {}, "Veja se o combustível está a subir ou a descer, semana a semana, no país, no seu distrito ou no seu concelho.")),
+  root.append(h("header", { class: "page-head" }, h("h1", {}, "Histórico dos preços"), h("p", {}, "Veja se o combustível está a subir ou a descer, semana a semana, no país, no seu distrito ou no seu concelho.")),
     h("form", { class: "across", onsubmit: (e) => e.preventDefault() }, where.el, fuel.el), top, tools, results);
   run();
 
@@ -66,7 +66,7 @@ export async function trends(root, params, setParams) {
       results.replaceChildren(...rest);
       tools.hidden = false;
     } catch (e) {
-      if (mine === turn) { top.replaceChildren(errorBox(e)); results.replaceChildren(); }
+      if (mine === turn) { top.replaceChildren(errorBox(e, e.code === "no_history" && [" Entretanto, veja ", h("a", { href: "#/preco" }, "o que compõe o preço"), " e porque muda à segunda-feira."])); results.replaceChildren(); }
     }
   }
 
