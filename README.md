@@ -165,8 +165,9 @@ Its tests need an empty PostgreSQL in `TEST_POSTGRES_URL`; without one they are 
 
 ## Addresses
 
-- **Suggestions while typing** come from Photon, whose free server is for light use with no guarantees. Each visitor waits for a pause in typing, answers are cached for a day, and the whole site (each server instance) is capped at 90 lookups a minute. With real traffic, run your own Photon or switch to a paid service in `backend/geocode.py`.
-- **Submitted text** falls back to Nominatim when no suggestion was used. Its policy forbids using it while typing.
+- **Suggestions while typing** come from our own list, `backend/addresses.db.gz`: about 286,000 streets, places, postcodes and landmarks of mainland Portugal from OpenStreetMap. Photon, the free service used before, stopped answering the hosted site. The list has no house numbers; with one, the street is suggested, and pressing Enter looks the full address up.
+- **To refresh the list**, once or twice a year: download `portugal-latest.osm.pbf` from [Geofabrik](https://download.geofabrik.de/europe/portugal.html), `pip install osmium shapely` and run `python pipeline/build_addresses.py portugal-latest.osm.pbf` (about 8 minutes). The data is © OpenStreetMap contributors under the ODbL, which requires the credit shown on the site.
+- **Submitted text** goes to Nominatim when no suggestion was used. Its policy forbids using it while typing.
 
 ## How the data works
 

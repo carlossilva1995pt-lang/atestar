@@ -99,7 +99,9 @@ Carlos must see the accuracy results and one live week before the outlook appear
 
 ## Before launch
 
-- Email DGEG, get a new openrouteservice key, check rights to the brand logos, keep Photon use light.
+- Email DGEG and check rights to the brand logos. The openrouteservice key stays the same (Carlos's
+  choice); its free plan does not allow commercial use.
+- Refresh the address list once or twice a year (README, Addresses).
 - Missing logos: Freitas, Nova, BXpress.
 - Check DGEG's time zone after the clocks change on 28 March 2027.
 - Our own price history starts on 15 December 2026. The first full-week comparison is 4 January 2027.

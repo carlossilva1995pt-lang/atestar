@@ -1,25 +1,18 @@
-"""Address -> coordinates, from OpenStreetMap data.
+"""Submitted text -> coordinates, from OpenStreetMap's Nominatim.
 
-- Suggestions while typing: Photon (photon.komoot.io). Its free server is for light
-  use and has no guarantees, so answers are cached and the whole site has a cap.
-- Submitted text: Nominatim. At most 1 request a second, cached, and never used
-  while typing, which its policy forbids. Still works when Photon does not.
+At most 1 request a second, cached, and never used while typing, which its policy
+forbids: suggestions come from our own list, in addresses.py.
 """
 import json
-import logging
 import sqlite3
 import threading
 import time
 import urllib.parse
 import urllib.request
 
-from .cache import RateLimit, TTLCache
 from .config import USER_AGENT
 
-log = logging.getLogger("atestar.geocode")
-
 URL = "https://nominatim.openstreetmap.org/search"
-PHOTON_URL = "https://photon.komoot.io/api/"
 MAINLAND = dict(south=36.9, north=42.2, west=-9.6, east=-6.1)
 
 
@@ -44,27 +37,9 @@ def short_label(item):
     return ", ".join(parts[:3]) or item.get("display_name", "")
 
 
-# Map objects nobody means when typing an address.
-NOT_PLACES = {"platform", "bus_stop", "stop", "census", "historic"}
-
-
-def suggestion(p):
-    """Photon properties -> (title, detail): the street, then where it is."""
-    street = " ".join(filter(None, (p.get("street"), p.get("housenumber"))))
-    title = p.get("name") or street or p.get("locality") or p.get("city") or ""
-    town = " ".join(filter(None, (p.get("postcode"), p.get("city"))))
-    parts = [street, p.get("district") or p.get("locality"), town]
-    if not p.get("city") or p.get("type") == "city":
-        parts = [p.get("county") and f"distrito de {p['county']}"]
-    return title, ", ".join(dict.fromkeys(x for x in parts if x and x != title))
-
-
 class Geocoder:
-    def __init__(self, cache_path, fetch=None, photon=None):
+    def __init__(self, cache_path, fetch=None):
         self._fetch = fetch or self._nominatim
-        self._photon = photon or self._ask_photon
-        self._suggested = TTLCache(24 * 3600, size=5000)
-        self._budget = RateLimit(90, 60)  # all visitors together
         self._lock, self._last = threading.Lock(), 0.0
         self._db = sqlite3.connect(cache_path, check_same_thread=False, isolation_level=None)
         self._db.execute("CREATE TABLE IF NOT EXISTS geocode "
@@ -93,47 +68,6 @@ class Geocoder:
             self._db.execute("INSERT OR REPLACE INTO geocode VALUES (?, ?)",
                              (key, json.dumps(results, ensure_ascii=False)))
             return results
-
-    def suggest(self, text):
-        """Up to 6 addresses for unfinished text: [{title, detail, label, lat, lon}].
-
-        Only a convenience, so any trouble means no suggestions, not an error.
-        """
-        key = " ".join(text.lower().split())
-        found = self._suggested.get(key)
-        if found is not None:
-            return found
-        if not self._budget.allow("all"):
-            return []
-        try:
-            features = self._photon(key)["features"]
-        except (OSError, ValueError, KeyError) as exc:
-            log.warning("suggestions failed: %s", exc)
-            return []
-        found, labels = [], set()
-        for f in features:
-            p, (lon, lat) = f["properties"], f["geometry"]["coordinates"]
-            title, detail = suggestion(p)
-            place = " ".join(filter(None, (p.get("postcode"), p.get("city"))))
-            label = ", ".join(dict.fromkeys(filter(None, (title, place))))
-            if p.get("countrycode") != "PT" or p.get("osm_value") in NOT_PLACES or not title \
-                    or not in_mainland(lat, lon) or (title, detail) in labels:
-                continue
-            labels.add((title, detail))
-            found.append(dict(title=title, detail=detail, label=label,
-                              lat=round(lat, 6), lon=round(lon, 6)))
-        self._suggested.set(key, found[:6])
-        return found[:6]
-
-    @staticmethod
-    def _ask_photon(query):
-        m = MAINLAND
-        params = urllib.parse.urlencode(dict(
-            q=query, limit=12, bbox=f"{m['west']},{m['south']},{m['east']},{m['north']}"))
-        request = urllib.request.Request(f"{PHOTON_URL}?{params}",
-                                         headers={"User-Agent": USER_AGENT})
-        with urllib.request.urlopen(request, timeout=4) as response:
-            return json.load(response)
 
     @staticmethod
     def _nominatim(query):

@@ -7,11 +7,13 @@ from datetime import datetime, timezone
 import pytest
 from fastapi.testclient import TestClient
 
+import build_addresses
 import collector
 import common
 import publish
 from backend import config
 from backend import data as portal
+from backend.addresses import Addresses
 from backend.app import create_app
 from backend.cache import RateLimit, TTLCache
 from backend.geocode import Geocoder
@@ -268,44 +270,68 @@ def test_geocode(make_client):
     assert client.get("/api/geocode", params=dict(q="x")).status_code == 422
 
 
-def feature(lon=-9.24, lat=38.72, **properties):
-    return dict(geometry=dict(coordinates=[lon, lat]), properties=dict(countrycode="PT", **properties))
+def entry(title, municipality, score=10, parish=None, district="Lisboa", code=None, lat=38.72):
+    return build_addresses.Entry(score, title, parish, municipality, district, code, lat, -9.14)
 
 
-STREET = dict(name="Rua General Firmino Miguel", type="street", county="Lisboa")
+@pytest.fixture
+def addresses(tmp_path):
+    build_addresses.write([
+        entry("Almada", "Almada", 90, district="Setúbal"),
+        entry("Almancil", "Loulé", 55, district="Faro"),
+        entry("Rua Garrett", "Lisboa", 30, "Santa Maria Maior", code="1200-204"),
+        entry("Rua Garrett", "Seixal", 20, "Corroios", "Setúbal"),
+        entry("Rua Almeida Garrett", "Lisboa", 25),
+        entry("Rua Doutor Garrett", "Porto", 26, district="Porto"),
+        entry("Praça do Comércio", "Lisboa", 30),
+        entry("Rua 25 de Abril", "Seixal", 12, district="Setúbal"),
+        entry("Rua 25 de Abril", "Seixal", 11, district="Setúbal", lat=38.6),  # shown the same
+        entry("1200-204", "Lisboa", 15),
+    ], tmp_path / "list.db")
+    return Addresses(tmp_path / "list.db")
 
 
-def test_suggestions_tell_same_named_streets_apart():
-    g = Geocoder(":memory:", photon=lambda q: dict(features=[
-        feature(**STREET, district="Carnaxide e Queijas", city="Oeiras", postcode="2790-264"),
-        feature(**STREET, district="Vilãs", city="Mafra", postcode="2640-465"),
-        feature(**STREET, district="Vilãs", city="Mafra", postcode="2640-465"),  # same street, next segment
-        feature(street="Avenida da Liberdade", housenumber="110", type="house", city="Lisboa", postcode="1250-146"),
-        feature(name="Almada", type="city", county="Setúbal"),
-        feature(name="Paragem", osm_value="platform", city="Almada"),
-        feature(lon=-16.9, lat=32.6, name="Funchal", type="city")]))
-    found = g.suggest("rua general")
-    assert [(s["title"], s["detail"]) for s in found] == [
-        ("Rua General Firmino Miguel", "Carnaxide e Queijas, 2790-264 Oeiras"),
-        ("Rua General Firmino Miguel", "Vilãs, 2640-465 Mafra"),
-        ("Avenida da Liberdade 110", "1250-146 Lisboa"), ("Almada", "distrito de Setúbal")]
-    assert found[0]["label"] == "Rua General Firmino Miguel, 2790-264 Oeiras"
-    assert (found[0]["lat"], found[0]["lon"]) == (38.72, -9.24)
+@pytest.mark.parametrize("typed, first", [
+    ("alm", "Almada, distrito de Setúbal"),
+    ("garret", "Rua Garrett, Santa Maria Maior, 1200-204 Lisboa"),
+    ("RUA GARRETT seix", "Rua Garrett, Corroios, Seixal"),
+    ("rua garrett lisboa", "Rua Garrett, Santa Maria Maior, 1200-204 Lisboa"),
+    ("r. garrett 12, lisboa", "Rua Garrett, Santa Maria Maior, 1200-204 Lisboa"),
+    ("r dr garrett", "Rua Doutor Garrett, Porto"),
+    ("pç comercio", "Praça do Comércio, Lisboa"),
+    ("praca do com", "Praça do Comércio, Lisboa"),
+    ("rua 25 de abril 3", "Rua 25 de Abril, Seixal"),
+    ("1200-204", "1200-204, Lisboa"),
+])
+def test_suggestions(addresses, typed, first):
+    found = addresses.suggest(typed)
+    assert f"{found[0]['title']}, {found[0]['detail']}" == first
 
 
-def test_suggestions_are_cached_capped_and_never_fail():
-    calls = []
-    g = Geocoder(":memory:", photon=lambda q: calls.append(q) or dict(features=[feature(name="Faro")]))
-    assert g.suggest("Faro ") == g.suggest("faro") and len(calls) == 1
-    for i in range(200):
-        g.suggest(f"rua {i}")
-    assert len(calls) == 90 and g.suggest("outra rua") == []
+def test_suggestions_are_safe_and_never_repeat(addresses):
+    assert len(addresses.suggest("rua 25 de abril")) == 1
+    assert addresses.suggest("rua garrett")[0]["label"] == "Rua Garrett, 1200-204 Lisboa"
+    for text in ('"', "* OR title:", "de", "   ", "rua NOT (", "💥💥💥", "a" * 200, "1 2 3 4 5"):
+        assert isinstance(addresses.suggest(text), list)
 
-    def down(q):
-        raise OSError("down")
-    client = TestClient(create_app(portal.Data("x"), Geocoder(":memory:", photon=down)))
-    assert client.get("/api/suggest", params=dict(q="Faro")).json() == []
-    assert client.get("/api/suggest", params=dict(q="Fa")).status_code == 422
+
+def test_suggestions_on_the_site(addresses, tmp_path):
+    def client(**extra):
+        return TestClient(create_app(portal.Data("x"), Geocoder(":memory:"), **extra))
+    site = client(addresses=addresses)
+    assert site.get("/api/suggest", params=dict(q="alma")).json()[0]["title"] == "Almada"
+    assert site.get("/api/suggest", params=dict(q="al")).status_code == 422
+    assert client().get("/api/suggest", params=dict(q="alma")).json() == []
+
+
+def test_the_published_list_covers_the_mainland():
+    """The real file: every municipality with a station, and the searches that failed before."""
+    real = Addresses()
+    for typed, first in (("avenida da liberdade", "Lisboa"), ("rua de santa catarina porto", "Porto"),
+                         ("setub", "Setúbal"), ("almada", "Almada"), ("rua da prata", "Lisboa")):
+        assert real.suggest(typed)[0]["label"].endswith(first), typed
+    assert real._db.execute("SELECT COUNT(DISTINCT municipality), COUNT(DISTINCT district) "
+                            "FROM areas").fetchone() == (278, 18)
 
 
 def test_geocode_is_cached():

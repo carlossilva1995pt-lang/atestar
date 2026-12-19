@@ -147,7 +147,8 @@ export function placeField({ id, label, value, locate = true, submit, onpick }) 
       if (place) return place;
       const asked = text();
       if (asked.length < 2) { input.focus(); throw new Error(`Preencha o campo «${label}».`); }
-      const listed = suggested.text === asked && suggested.found.length > 0; // already seen while typing
+      // Already seen while typing. The list has no house numbers, so those are looked up.
+      const listed = suggested.text === asked && suggested.found.length > 0 && !/\S\s+\d+\s*[a-z]?$/i.test(asked);
       const found = listed ? suggested.found : await api("geocode", { q: asked });
       if (!found.length) { input.focus(); list.close(); throw new Error(`Não encontrámos «${asked}» em Portugal continental. Experimente juntar a localidade.`); }
       const [{ lat, lon, label: name }] = found;

@@ -15,6 +15,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from . import config
+from .addresses import Addresses
 from .cache import RateLimit
 from .data import (COUNTERPART, DATA_DELAYED_AFTER, MAIN_FUELS, Data, RemoteData, nearby, parse_utc,
                    price_map, region_summary, regions, station_json)
@@ -35,12 +36,13 @@ def error(status, code, message):
     return HTTPException(status, dict(code=code, message=message))
 
 
-def create_app(data, geocoder, provider=None, now=lambda: datetime.now(timezone.utc), history=None):
+def create_app(data, geocoder, provider=None, now=lambda: datetime.now(timezone.utc), history=None,
+               addresses=None):
     app = FastAPI(title="Atestar", docs_url="/api/docs", openapi_url="/api/openapi.json",
                   redoc_url=None)
     app.add_middleware(GZipMiddleware, minimum_size=1000)
     planner = Planner(provider) if provider else None
-    limits = dict(suggest=RateLimit(60, 60), geocode=RateLimit(20, 60), route=RateLimit(20, 60))
+    limits = dict(suggest=RateLimit(120, 60), geocode=RateLimit(20, 60), route=RateLimit(20, 60))
 
     @app.middleware("http")
     async def headers(request, call_next):
@@ -199,7 +201,7 @@ def create_app(data, geocoder, provider=None, now=lambda: datetime.now(timezone.
     def suggest(request: Request, q: str = Query(min_length=3, max_length=200)):
         """Addresses for text still being typed."""
         limit("suggest", request)
-        return geocoder.suggest(q)
+        return addresses.suggest(q) if addresses else []
 
     @app.get("/api/geocode")
     def geocode(request: Request, q: str = Query(min_length=2, max_length=200)):
@@ -242,7 +244,8 @@ def default_app():
     provider = OpenRouteService(config.ORS_API_KEY, config.ORS_BASE_URL) if config.ORS_API_KEY else None
     data = RemoteData(config.DATA_URL) if config.DATA_URL else Data(config.DB_PATH)
     history = remote_history(config.HISTORY_URL) if config.HISTORY_URL else local_history(config.DB_PATH)
-    return create_app(data, Geocoder(config.CACHE_DB_PATH), provider, history=history)
+    return create_app(data, Geocoder(config.CACHE_DB_PATH), provider, history=history,
+                      addresses=Addresses())
 
 
 def __getattr__(name):
