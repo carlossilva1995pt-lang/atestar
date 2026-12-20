@@ -27,7 +27,7 @@ const ICONS = {
   car: '<path d="M4 16v-3.500l2-5A2 2 0 0 1 7.900 6h8.200a2 2 0 0 1 1.900 1.500l2 5V16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4.500 12h15M6 17v2M18 17v2M7.500 14.500h.1M16.500 14.500h.1"/>',
   back: '<path d="M14.500 6 8.500 12l6 6"/>', next: '<path d="m9.500 6 6 6-6 6"/>',
   down: '<path d="m6 9.500 6 6 6-6"/>',
-  // Station services and payment methods, as DGEG lists them
+  // Station services, as DGEG lists them
   wc: '<circle cx="7" cy="4.500" r="1.800"/><path d="M5 8.500h4V14H8v6.500H6V14H5zM12 3v18"/><circle cx="17" cy="4.500" r="1.800"/><path d="M15.500 8.500h3L20 14h-1.500v6.500h-3V14H14z"/>',
   accessible: '<circle cx="12" cy="4" r="1.800"/><path d="M11 7v6h5l2 6"/><path d="M8 10.500a5.500 5.500 0 1 0 7.800 6"/>',
   baby: '<circle cx="12" cy="8.500" r="4.500"/><path d="M10.300 8h.1M13.700 8h.1M10.600 10.300c.9.600 1.900.600 2.800 0M6.500 21c0-3 2.400-5 5.500-5s5.500 2 5.500 5"/>',
@@ -45,10 +45,6 @@ const ICONS = {
   truck: '<path d="M3 6h11v10H3zM14 9h4l3 3.500V16h-7"/><circle cx="7" cy="17.500" r="1.800"/><circle cx="17" cy="17.500" r="1.800"/>',
   ticket: '<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7.500v1.500M14 11.300v1.400M14 15v1.500"/>',
   toll: '<rect x="4" y="6" width="16" height="12" rx="3"/><path d="m8.500 10 3.500 5 3.500-5"/>',
-  cash: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.500"/><path d="M6.500 9.500h.1M17.500 14.500h.1"/>',
-  card: '<rect x="3" y="5.500" width="18" height="13" rx="2"/><path d="M3 10h18M6.500 15h4"/>',
-  phone: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.500h2"/>',
-  dots: '<circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/>',
   check: '<circle cx="12" cy="12" r="9"/><path d="m8.500 12 2.500 2.500 4.500-5"/>',
 };
 export function icon(name) {

@@ -203,25 +203,27 @@ const SERVICES = {
   "Venda de gasóleo agrícola": ["tractor", "Gasóleo agrícola"], "Venda de gasóleo para aquecimento": ["flame", "Gasóleo de aquecimento"],
   "Descanso de pesados": ["truck", "Descanso para pesados"], "AUTOvoucher": ["ticket", "AUTOvoucher"], "Via verde": ["toll", "Via Verde"],
 };
-const PAYMENTS = { "Dinheiro": ["cash", "Dinheiro"], "Multibanco": ["card", "Cartão Multibanco"], "MbWay": ["phone", "MB WAY"], "Outros": ["dots", "Outros meios"] };
 
-const facility = (table, name) => {
-  const [mark, label] = table[name] || ["check", name];
+const facility = (name) => {
+  const [mark, label] = SERVICES[name] || ["check", name];
   return h("li", {}, icon(mark), h("span", {}, label));
 };
 
-/** What the station offers and how it can be paid, folded: the icons in the summary hint at what is inside. */
+/**
+ * What the station offers, folded: the icons in the summary hint at what is inside.
+ * Payment methods are left out on purpose: DGEG's form starts at "Dinheiro" and most stations
+ * never change it, so it would say that Repsol or Galp stations take only cash.
+ */
 function stationServices(s) {
-  const services = s.services || [], payments = s.payments || [];
-  if (!services.length && !payments.length) return null;
-  const preview = [...services.map((n) => (SERVICES[n] || ["check"])[0]), ...payments.map((n) => (PAYMENTS[n] || ["check"])[0])];
+  const services = s.services || [];
+  if (!services.length) return null;
+  const preview = services.map((n) => (SERVICES[n] || ["check"])[0]);
   return h("details", { class: "facilities" },
     h("summary", {},
-      h("span", { class: "facilities-title" }, "Serviços disponíveis", h("small", {}, ` (${services.length + payments.length})`)),
+      h("span", { class: "facilities-title" }, "Serviços disponíveis", h("small", {}, ` (${services.length})`)),
       h("span", { class: "facilities-peek", "aria-hidden": "true" }, preview.slice(0, 5).map(icon)),
       h("span", { class: "facilities-open" }, h("span", { class: "sr" }, "Mostrar"), icon("down"))),
-    services.length > 0 && h("ul", { class: "facility-list" }, services.map((n) => facility(SERVICES, n))),
-    payments.length > 0 && [h("h4", {}, "Pagamento"), h("ul", { class: "facility-list" }, payments.map((n) => facility(PAYMENTS, n)))],
+    h("ul", { class: "facility-list" }, services.map(facility)),
     h("p", { class: "meta" }, "Segundo o que o posto comunicou à DGEG."));
 }
 const priceTag = (s, fuel) => h("p", { class: "price" }, euros(s.price), h("small", {}, `/${unit(fuel)}`));
