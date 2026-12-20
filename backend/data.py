@@ -97,6 +97,7 @@ class Station:
     direction: Optional[str]
     hours: dict
     services: list
+    payments: list = field(default_factory=list)
     prices: dict = field(default_factory=dict)
 
     @property
@@ -120,7 +121,9 @@ class Snapshot:
                 r["station_type"], r["address"], r["locality"], r["municipality"],
                 r["district"], r["latitude"], r["longitude"], r["direction"],
                 {k: r[f"hours_{k}"] for k in ("weekday", "saturday", "sunday", "holiday")},
-                json.loads(r["services"] or "[]"))
+                json.loads(r["services"] or "[]"),
+                # Older databases have no payment methods.
+                json.loads(r["payment_methods"] or "[]") if "payment_methods" in r.keys() else [])
         for r in conn.execute("SELECT * FROM current_prices"):
             self.stations[r["station_id"]].prices[r["fuel"]] = Price(
                 r["price"], r["valid_from"], r["dgeg_updated_at"])
@@ -274,7 +277,7 @@ def station_json(s, fuel, now, **extra):
         id=s.id, name=s.name, brand=s.brand, address=s.address, locality=s.locality,
         municipality=s.municipality, lat=s.lat, lon=s.lon, on_motorway=s.on_motorway,
         hours=s.hours if any(s.hours.values()) else None, open_now=open_now(s.hours, now),
-        services=s.services, **price_json(s.prices[fuel], now),
+        services=s.services, payments=s.payments, **price_json(s.prices[fuel], now),
         fuels=[dict(id=f, price=p.price, suspect=p.suspect) for f, p in sorted(s.prices.items())],
         **extra)
 

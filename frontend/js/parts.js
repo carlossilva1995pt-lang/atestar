@@ -188,8 +188,41 @@ function stationDetails(s, fuel) {
   return h("details", {}, h("summary", {}, "Outros preços e horário"),
     others.length > 0 && h("dl", {}, others.map((f) => [h("dt", {}, fuelById(f.id)?.name), h("dd", {}, euros(f.price), f.suspect && " (suspeito)")])),
     s.hours && h("dl", {}, Object.entries(DAYS).filter(([k]) => s.hours[k]).map(([k, name]) => [h("dt", {}, name), h("dd", {}, s.hours[k])])),
-    s.services.length > 0 && h("p", {}, s.services.join(", ")),
     h("p", {}, [s.address, s.locality].filter(Boolean).join(", ")));
+}
+
+// DGEG's names, shortened where they are long, and an icon for each. A name DGEG adds later
+// still shows, with a plain tick.
+const SERVICES = {
+  "Loja de Conveniência": ["shop", "Loja de conveniência"], "Cafetaria": ["cup", "Cafetaria"],
+  "Restaurante": ["food", "Restaurante"], "WC": ["wc", "WC"], "WC para deficientes": ["accessible", "WC acessível"],
+  "WC com fraldário": ["baby", "WC com fraldário"], "Multibanco": ["atm", "Caixa Multibanco"],
+  "Calibragem de pneus": ["tyre", "Calibragem de pneus"], "Lavagem": ["wash", "Lavagem"],
+  "Assistência auto": ["tool", "Assistência auto"], "Venda de gás doméstico em garrafas": ["bottle", "Gás em garrafa"],
+  "Venda de carburante de qualidade superior": ["star", "Combustível de qualidade superior"],
+  "Venda de gasóleo agrícola": ["tractor", "Gasóleo agrícola"], "Venda de gasóleo para aquecimento": ["flame", "Gasóleo de aquecimento"],
+  "Descanso de pesados": ["truck", "Descanso para pesados"], "AUTOvoucher": ["ticket", "AUTOvoucher"], "Via verde": ["toll", "Via Verde"],
+};
+const PAYMENTS = { "Dinheiro": ["cash", "Dinheiro"], "Multibanco": ["card", "Cartão Multibanco"], "MbWay": ["phone", "MB WAY"], "Outros": ["dots", "Outros meios"] };
+
+const facility = (table, name) => {
+  const [mark, label] = table[name] || ["check", name];
+  return h("li", {}, icon(mark), h("span", {}, label));
+};
+
+/** What the station offers and how it can be paid, folded: the icons in the summary hint at what is inside. */
+function stationServices(s) {
+  const services = s.services || [], payments = s.payments || [];
+  if (!services.length && !payments.length) return null;
+  const preview = [...services.map((n) => (SERVICES[n] || ["check"])[0]), ...payments.map((n) => (PAYMENTS[n] || ["check"])[0])];
+  return h("details", { class: "facilities" },
+    h("summary", {},
+      h("span", { class: "facilities-title" }, "Serviços disponíveis", h("small", {}, ` (${services.length + payments.length})`)),
+      h("span", { class: "facilities-peek", "aria-hidden": "true" }, preview.slice(0, 5).map(icon)),
+      h("span", { class: "facilities-open" }, h("span", { class: "sr" }, "Mostrar"), icon("down"))),
+    services.length > 0 && h("ul", { class: "facility-list" }, services.map((n) => facility(SERVICES, n))),
+    payments.length > 0 && [h("h4", {}, "Pagamento"), h("ul", { class: "facility-list" }, payments.map((n) => facility(PAYMENTS, n)))],
+    h("p", { class: "meta" }, "Segundo o que o posto comunicou à DGEG."));
 }
 const priceTag = (s, fuel) => h("p", { class: "price" }, euros(s.price), h("small", {}, `/${unit(fuel)}`));
 const goThere = (s, link) => h("a", { class: "primary small", href: link || directions(s), target: "_blank", rel: "noopener" }, "Direções", h("span", { class: "sr" }, ` para ${s.name}`));
@@ -199,7 +232,7 @@ export const named = (s) => h("span", { class: "named" }, logo(s.brand), h("span
 
 /** What follows a station's name, in lists and bubbles. */
 export const stationMore = (s, fuel, { tags = [], body, link, action } = {}) => [
-  h("div", { class: "tags" }, tags, stationTags(s)), body,
+  h("div", { class: "tags" }, tags, stationTags(s)), body, stationServices(s),
   h("div", { class: "card-foot" }, stationDetails(s, fuel), action, s.lat != null && goThere(s, link)), stationTrend(s, fuel)];
 
 /** The contents of a station's bubble on the map: the text scrolls, the directions button stays. */
@@ -208,7 +241,7 @@ export function stationInfo(s, fuel, { tags = [], body, link } = {}) {
     h("p", { class: "meta" }, [s.locality || s.municipality, s.open_now && "aberto agora"].filter(Boolean).join(", ")),
     tidyName(s.name, s.brand) !== s.name && h("p", { class: "meta" }, `Nome registado: ${s.name}`),
     h("p", { class: "meta" }, `Fonte: DGEG. ${since(s.updated_at)}.`), body,
-    h("div", { class: "tags" }, s.on_motorway && h("span", { class: "tag" }, "Autoestrada"), tags, stationTags(s)), stationDetails(s, fuel), stationTrend(s, fuel));
+    h("div", { class: "tags" }, s.on_motorway && h("span", { class: "tag" }, "Autoestrada"), tags, stationTags(s)), stationServices(s), stationDetails(s, fuel), stationTrend(s, fuel));
   const below = h("button", { type: "button", class: "below", hidden: true, onclick: () => text.scrollBy({ top: text.clientHeight * .8, behavior: "smooth" }) }, "Ver mais", icon("next"));
   /** "Ver mais" shows only while there is something further down. */
   function cue() { below.hidden = text.scrollHeight - text.clientHeight - text.scrollTop < 8; }

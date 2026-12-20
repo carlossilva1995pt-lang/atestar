@@ -374,3 +374,24 @@ body .leaflet-popup-content p { margin: 0; } body .leaflet-container a.leaflet-p
 /* Very small phones: two fuels per row, the list on its own row. */
 @media (max-width: 340px) { nav a { letter-spacing: -.02em; } }  /* five tabs keep 13px down to the narrowest phones */
 @media (max-width: 370px) { .fuel .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* A station's services and payment methods: a bordered row with a chevron, so it reads as something to open */
+details.facilities { margin: 10px 0 4px; border: 1.5px solid var(--field-edge); border-radius: 12px; background: #fff; }
+details.facilities > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px 6px 12px; border-radius: 11px; color: var(--ink); font-weight: 700; font-size: 15px; }
+details.facilities > summary::-webkit-details-marker { display: none; }
+details.facilities > summary:hover { background: var(--mint); }
+details.facilities > summary:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.facilities-title small { font-weight: 500; color: var(--soft); font-size: 14px; }
+.facilities-peek { display: flex; gap: 4px; margin-left: auto; color: var(--green); }
+.facilities-peek .icon svg { width: 18px; height: 18px; }
+.facilities-open { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 99px; background: var(--mint2); color: var(--forest); flex: none; }
+.facilities-open .icon { transition: transform .15s; }
+details.facilities[open] .facilities-open .icon { transform: rotate(180deg); }
+details.facilities[open] .facilities-peek { visibility: hidden; }
+details.facilities > :not(summary) { margin-inline: 12px; }
+details.facilities h4 { margin: 10px 12px 4px; font-size: 14px; color: var(--soft); }
+.facility-list { list-style: none; padding: 0; margin: 4px 12px 6px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 12px; }
+.facility-list li { display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 1.25; color: var(--ink); }
+.facility-list .icon { flex: none; display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center; border-radius: 8px; background: var(--mint); color: var(--green); }
+.facility-list .icon svg { width: 19px; height: 19px; }
+details.facilities > .meta { margin: 4px 12px 10px; font-size: 13px; }
