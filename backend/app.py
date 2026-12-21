@@ -9,6 +9,7 @@ import re
 from contextlib import closing
 from datetime import datetime, timezone
 from typing import Literal, Optional
+from urllib.parse import quote
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.gzip import GZipMiddleware
@@ -29,8 +30,20 @@ from .routing import NoRoute, OpenRouteService, RoutingBusy, RoutingError
 
 log = logging.getLogger("atestar")
 
-CSP = ("default-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; "
+CSP = ("default-src 'self'; img-src 'self' data: https://basemaps.cartocdn.com https://tile.openstreetmap.org; "
        "style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'")
+
+
+OSM = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+
+
+def map_tiles(key):
+    """Where the maps' background comes from, and the credit it requires."""
+    if key:
+        return dict(url="https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key="
+                    + quote(key, safe=""), attribution=OSM + ', © <a href="https://carto.com/attributions">CARTO</a>',
+                    max_zoom=20)
+    return dict(url="https://tile.openstreetmap.org/{z}/{x}/{y}.png", attribution=OSM, max_zoom=19)
 
 
 def error(status, code, message):
@@ -39,7 +52,7 @@ def error(status, code, message):
 
 
 def create_app(data, geocoder, provider=None, now=lambda: datetime.now(timezone.utc), history=None,
-               addresses=None, taxes=None):
+               addresses=None, taxes=None, tiles_key=""):
     taxes = taxes or costs.load()
     app = FastAPI(title="Atestar", docs_url="/api/docs", openapi_url="/api/openapi.json",
                   redoc_url=None)
@@ -157,6 +170,11 @@ def create_app(data, geocoder, provider=None, now=lambda: datetime.now(timezone.
         snap = current(fuel)
         return dict(**price_map(snap, fuel, now()), last_update=snap.run["seen_at"])
 
+    @app.get("/api/tiles")
+    def map_source():
+        """The tile address for the maps. Not cached, so a replaced key takes effect at once."""
+        return map_tiles(tiles_key)
+
     @app.get("/api/station/{station_id}")
     def station(station_id: int, fuel: int):
         snap = current(fuel)
@@ -265,7 +283,7 @@ def default_app():
     data = RemoteData(config.DATA_URL) if config.DATA_URL else Data(config.DB_PATH)
     history = remote_history(config.HISTORY_URL) if config.HISTORY_URL else local_history(config.DB_PATH)
     return create_app(data, Geocoder(config.CACHE_DB_PATH), provider, history=history,
-                      addresses=Addresses())
+                      addresses=Addresses(), tiles_key=config.CARTO_KEY)
 
 
 def __getattr__(name):

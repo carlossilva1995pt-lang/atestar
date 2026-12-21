@@ -16,3 +16,5 @@ services:
     envVars:
       - key: ORS_API_KEY
         sync: false  # typed into Render, never stored here
+      - key: CARTO_BASEMAPS_KEY
+        sync: false  # public in tile addresses, but kept out of the repo all the same
