@@ -35,7 +35,3 @@ ORS_API_KEY = os.environ.get("ORS_API_KEY") or ""
 ORS_BASE_URL = os.environ.get("ORS_BASE_URL") or "https://api.heigit.org/openrouteservice"
 USER_AGENT = os.environ.get("ATESTAR_USER_AGENT") or \
     "Atestar/0.1 (public fuel-price tool; +https://github.com/carlossilva1995pt-lang/atestar)"
-# Map tiles. CARTO's key is public by design: it goes in every tile address the browser asks
-# for, and CARTO's terms forbid serving their tiles through our own server. Without it, the
-# maps use OpenStreetMap's own tiles, which are fine for testing but not for real traffic.
-CARTO_KEY = os.environ.get("CARTO_BASEMAPS_KEY") or ""

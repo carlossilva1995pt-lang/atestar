@@ -324,20 +324,6 @@ def test_suggestions_on_the_site(addresses, tmp_path):
     assert client().get("/api/suggest", params=dict(q="alma")).json() == []
 
 
-def test_map_tiles_come_from_carto_once_there_is_a_key():
-    def client(**extra):
-        return TestClient(create_app(portal.Data("x"), Geocoder(":memory:"), **extra))
-    plain = client().get("/api/tiles")
-    assert plain.json()["url"].startswith("https://tile.openstreetmap.org/")
-    keyed = client(tiles_key="abc+/ 1").get("/api/tiles").json()
-    assert keyed["url"].startswith("https://basemaps.cartocdn.com/rastertiles/voyager/")
-    assert keyed["url"].endswith("?key=abc%2B%2F%201")  # escaped, so it can't change the address
-    assert "CARTO" in keyed["attribution"] and "OpenStreetMap" in keyed["attribution"]
-    assert plain.headers["Cache-Control"] == "no-cache"  # a replaced key works at once
-    csp = plain.headers["Content-Security-Policy"]
-    assert "https://basemaps.cartocdn.com" in csp and "https://tile.openstreetmap.org" in csp
-
-
 def test_the_published_list_covers_the_mainland():
     """The real file: every municipality with a station, and the searches that failed before."""
     real = Addresses()

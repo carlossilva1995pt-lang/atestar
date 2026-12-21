@@ -268,10 +268,6 @@ export function stationCard(s, fuel, { line, tags } = {}) {
 
 // --- map ---
 
-// OpenStreetMap's own tiles, if the server can't say which to use.
-let source = { url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", max_zoom: 19,
-  attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' };
-
 let leaflet;
 export function loadLeaflet() {
   const load = (tag, props) => new Promise((resolve, reject) => {
@@ -279,13 +275,12 @@ export function loadLeaflet() {
   });
   // Both first: without its styles the map would spill over the page.
   leaflet ??= Promise.all([load("link", { rel: "stylesheet", href: "vendor/leaflet/leaflet.css" }),
-    load("script", { src: "vendor/leaflet/leaflet.js" }),
-    api("tiles").then((s) => { source = s; }, () => {})]).then(() => window.L);
+    load("script", { src: "vendor/leaflet/leaflet.js" })]).then(() => window.L);
   return leaflet;
 }
 
-export const tiles = (L, credit = "") => L.tileLayer(source.url, {
-  maxZoom: source.max_zoom, attribution: source.attribution + credit });
+export const tiles = (L, credit = "") => L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' + credit });
 
 export const MAINLAND = [[36.9, -9.55], [42.1, -6.15]];
 
